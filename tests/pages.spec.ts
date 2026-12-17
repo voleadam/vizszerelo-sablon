@@ -55,10 +55,13 @@ for(const [route,layout] of Object.entries(layouts)) {
 }
 
 for(const [index, title] of ["Vízszerelés","Gázszerelés","Fűtésszerelés"].entries()) {
-  test(title+" · részletező, GYIK és előtöltés",async({page})=>{
+  test(title+" · részletező, GYIK és előtöltés",async({page,isMobile})=>{
     await page.emulateMedia({reducedMotion:"reduce"})
     await page.goto(index === 0 ? "/" : "/szolgaltatasok")
-    await page.locator("#szolgaltatasok .service").nth(index).click()
+    const card = page.locator("#szolgaltatasok article").nth(index)
+    if (isMobile) await card.getByRole("button").tap()
+    else await card.hover()
+    await card.getByRole("link", {name: title + " részletei"}).click()
     await expect(page.locator("h1")).toHaveText(title)
     await expect(page.locator("#quote-service")).toHaveValue(title)
     await expect(page.locator("details")).toHaveCount(5)

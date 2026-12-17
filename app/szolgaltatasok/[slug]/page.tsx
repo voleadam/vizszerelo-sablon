@@ -47,8 +47,8 @@ export default async function ServicePage({params}: Props) {
         {gas && <p>Gázszerelői adatok · {company.gasLicense}</p>}
       </div>
       <div>
-        {service.body.map(([heading, paragraph]) =>
-          <article key={heading}><h3>{heading}</h3><p>{paragraph}</p></article>
+        {service.body.map(([heading, paragraph, id]) =>
+          <article key={heading} id={id}><h3>{heading}</h3><p>{paragraph}</p></article>
         )}
       </div>
     </section>

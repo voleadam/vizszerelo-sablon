@@ -1,0 +1,108 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.6vw, 22px);
+}
+
+.card {
+  --pad: clamp(22px, 2.3vw, 32px);
+  display: grid;
+  position: relative;
+  perspective: 2000px;
+}
+
+.flip {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform .6s cubic-bezier(.76, 0, .24, 1);
+}
+
+.card[data-open=true] .flip { transform: rotateY(180deg); }
+
+/* A két oldal közös rácscellája a hosszabb szöveghez is igazodik. */
+.front, .back {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 360px;
+  padding: var(--pad);
+  border-radius: var(--radius);
+  backface-visibility: hidden;
+  overflow-wrap: anywhere;
+}
+
+.front { background: var(--color-mist); color: var(--color-navy); }
+.front p { margin: 14px 0 24px; }
+.symbol {
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 72px;
+  margin: 0 0 24px -8px;
+  color: white;
+  background: radial-gradient(#1069dc40 1px, transparent 1.2px) center / 8px 8px;
+}
+.symbol::before, .symbol svg { grid-area: 1 / 1; }
+.symbol::before {
+  content: "";
+  width: 52px;
+  height: 52px;
+  background: var(--color-blue);
+  border-radius: 14px;
+  box-shadow: 4px 4px #b5d8ff;
+  transform: rotate(45deg);
+}
+.symbol svg { position: relative; }
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  font-weight: 750;
+  font-size: 15px;
+  color: #0759bd;
+}
+
+.back {
+  position: relative;
+  transform: rotateY(180deg);
+  background: var(--color-navy);
+  color: white;
+}
+.back h3 { padding-right: 32px; }
+.back ul { display: grid; gap: 9px; margin: 22px 0 26px; }
+.back li { display: flex; gap: 12px; line-height: 1.4; }
+.back li::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: calc(.7em - 4px);
+  background: #81c5ff;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+.back .action { color: #94d2ff; padding-block: 12px; margin-bottom: -12px; }
+.back .action:hover { text-decoration: underline; text-underline-offset: 4px; }
+.back .action:focus-visible { outline-color: #94d2ff; }
+
+/* Az álló gomb fókusza a kártya fordulása közben is megmarad. */
+.toggle { position: absolute; inset: 0; z-index: 1; border-radius: var(--radius); }
+.toggle[aria-expanded=true] {
+  inset: calc(var(--pad) - 8px) calc(var(--pad) - 12px) auto auto;
+  width: 44px;
+  height: 44px;
+  outline-color: #94d2ff;
+}
+.close { position: absolute; top: calc(var(--pad) + 4px); right: var(--pad); }
+
+@media (max-width: 1030px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .front, .back { min-height: 310px; }
+  .back ul { gap: 7px; margin-block: 18px; }
+}

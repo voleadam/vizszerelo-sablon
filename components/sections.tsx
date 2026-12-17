@@ -1,11 +1,13 @@
 import type { ReactNode } from "react"
 import Image from "next/image"
-import { ArrowRight, ArrowUp, ArrowUpRight, BadgeCheck, CalendarDays, ClipboardList, Clock, Mail, MapPin, Phone, Plus } from "lucide-react"
+import { ArrowRight, ArrowUp, BadgeCheck, CalendarDays, ClipboardList, Clock, Mail, MapPin, Phone, Plus } from "lucide-react"
 import { company, links, questions, services } from "@/app/content"
 import { ButtonContent, Logo, Tag } from "./ui"
 import { Call } from "./call"
 import { QuoteProvider, QuoteForm } from "./quote"
 import { RatingLink } from "./home-sections"
+
+export { ServiceCards } from "./service-cards"
 
 export function InnerPage({children, service}: {children: ReactNode; service?: string}) {
   return <main className="inner" id="tartalom">
@@ -41,24 +43,6 @@ export function Intro({tag, title, text, image, rating, action, href = "#ajanlat
       <Image src={"/kepek/" + image + ".webp"} alt="" width={1448} height={1086} preload sizes="(max-width:760px) 94vw, 600px"/>
       <span className="caption">Illusztráció</span>
     </div>}
-  </section>
-}
-
-export function ServiceCards() {
-  return <section className="wrap listing" id="szolgaltatasok">
-    <div className="center">
-      <Tag>Szolgáltatások</Tag>
-      <h2>Szerelési munkák</h2>
-      <p>Nézze meg, mikor érdemes szerelőt hívni, és mi szükséges az ajánlatkéréshez.</p>
-    </div>
-    <div className="frame service-grid">
-      {services.map(service => <a key={service.slug} href={"/szolgaltatasok/" + service.slug} className="service">
-        <div className="photo"><Image src={`/kepek/${service.image}.webp`} width={1448} height={1086} sizes="(max-width: 760px) 96vw, 390px" alt="" /></div>
-        <h3>{service.title}</h3>
-        <p>{service.text}</p>
-        <span className="circle"><ArrowUpRight size={20}/></span>
-      </a>)}
-    </div>
   </section>
 }
 

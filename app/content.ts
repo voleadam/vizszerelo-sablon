@@ -21,10 +21,10 @@ export const links = [
 ]
 
 export const services = [
-  { slug: "vizszereles", title: "Vízszerelés", image: "viz", text: "Csaptelep és WC-tartály cseréje, szivárgás javítása a mosogató vagy a mosdó alatt." },
-  { slug: "gazszereles", title: "Gázszerelés", image: "gaz", text: "Gázkészülék cseréjénél írja meg a jelenlegi készülék típusát és azt, hogy hová kerülne az új." },
-  { slug: "futesszereles", title: "Fűtésszerelés", image: "futes", text: "Radiátorok és szelepek cseréje. Ha csak az egyik szoba marad hideg, ezt is jelezze." },
-]
+  { slug: "vizszereles", title: "Vízszerelés" },
+  { slug: "gazszereles", title: "Gázszerelés" },
+  { slug: "futesszereles", title: "Fűtésszerelés" },
+] as const
 
 export const projects = ["Fürdőszoba-felújítás", "Konyha átalakítása", "Házépítés", "Vízbekötés"]
 export const choices = [...services.map(s => s.title), ...projects, "Egyéb munka"]

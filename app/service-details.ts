@@ -4,7 +4,7 @@ export type ServiceInfo = {
   urgent: string
   hint: string
   heading: string
-  body: [string, string][]
+  body: [heading: string, paragraph: string, id?: string][]
   faq: [string, string][]
   examples: string[]
 }
@@ -19,7 +19,8 @@ export const details: Record<string, ServiceInfo> = {
     body: [
       ["Szivárgás a szekrényben", "Ha csak a medence leengedésekor jelenik meg a víz, először a szifont és a lefolyó csatlakozásait nézzük meg. Ha éjjel is nedves lesz a szekrény, a bekötőcsöveket és az elzárókat is ellenőrizzük."],
       ["Javítás vagy csere", "Előfordul, hogy egy tömítés cseréje elég. Ha a szifon teste repedt, megmérjük a helyét, hogy az új darab a fiók mögött is elférjen. A végén teleengedjük a medencét, majd leengedés közben ellenőrizzük a kötéseket."],
-      ["Felújítás előtt", "Ha a mosogató másik falra kerül, még a konyhabútor megrendelése előtt nézzük meg a vízvezeték és a lefolyó útját. A tervezett gépek helyét is jelölje az alaprajzon."],
+      ["Fürdőszoba-felújítás", "Ha a kád helyére zuhanyzót tervez, még a burkolás előtt ellenőrizzük, hol fér el a lefolyó. A csap és a mosdó magasságát a kiválasztott szerelvényekhez igazítjuk.", "furdoszoba"],
+      ["Konyhai vízszerelés", "Ha a mosogató másik falra kerül, még a konyhabútor megrendelése előtt nézzük meg a vízvezeték és a lefolyó útját. A tervezett gépek helyét is jelölje az alaprajzon.", "konyha"],
     ],
     faq: [
       ["Mit írjak, ha a falon látok egy nedves foltot?", "Írja meg, melyik helyiségben van, változik-e a mérete, és mi található a fal másik oldalán. A folt helyéből önmagában még nem derül ki, hol szivárog a víz."],
@@ -59,7 +60,7 @@ export const details: Record<string, ServiceInfo> = {
     body: [
       ["Egyetlen hideg szoba", "Megnézzük, hogyan melegszik a többi radiátor, majd ellenőrizzük a hideg radiátor szelepét és a víz áramlását. A vizsgálat után tudjuk megmondani, elég-e a beállítás, vagy alkatrész kell."],
       ["Radiátorcsere", "A radiátor szélességén túl a csövek távolsága és az ablakpárkány magassága is számít. Megmérjük a rendelkezésre álló helyet, és egyeztetjük, szükséges-e a csövek áthelyezése."],
-      ["Új fűtési kör", "Padlófűtéshez az alaprajzon jelöljük ki a fűtendő felületeket. A csövek helyét és a padló rétegeit a betonozás előtt kell összehangolni a többi kivitelezővel."],
+      ["Padlófűtés", "Az alaprajzon jelöljük ki a fűtendő felületeket. A csövek helyét és a padló rétegeit a betonozás előtt kell összehangolni a többi kivitelezővel.", "padlofutes"],
     ],
     faq: [
       ["Mit mondjak, ha csak az egyik radiátor hideg?", "Melyik szobában van, mikor kezdődött a hiba, és melegszik-e a radiátor egy része? Azt is jelezze, ha nemrég szereltek a rendszeren."],
