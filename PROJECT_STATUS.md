@@ -20,7 +20,7 @@ Közös rögzített fejléc, mobilmenü és lábléc minden oldalon. A Munkáink
 
 ## Főoldali előnysáv
 
-A [nyitókép alatti sávban](http://127.0.0.1:3030/#elonyok) a [PlumbFix](https://plumb-fix.framer.website/) mintáját követve balra rövid leírás áll, jobbra hat ikonos előny fut. Mobilon a leírás felülre kerül. A sor kattintással, érintéssel, Enterrel vagy szóközzel megállítható és újraindítható. Csökkentett mozgásnál az összes elem egyszerre olvasható. A belső oldalak megtartották a három hivatkozást.
+A [nyitókép alatti sávban](http://127.0.0.1:3030/#elonyok) a [PlumbFix](https://plumb-fix.framer.website/) mintáját követve balra rövid leírás áll, jobbra hat ikonos előny fut. Mobilon a leírás felülre kerül. A sor leállítógomb nélkül fut. Csökkentett mozgásnál az összes elem egyszerre olvasható. A belső oldalak megtartották a három hivatkozást.
 
 A [magyar mintaszövegek](components/benefits-ticker.tsx) a vállalt szolgáltatások szerint pontosítandók. [Asztali kép](docs/elonezet/elonyok-1328.png) · [Mobilkép](docs/elonezet/elonyok-390.png) · [Playwright-ellenőrzés](tests/benefits.spec.ts)
 

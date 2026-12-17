@@ -1,5 +1,4 @@
 import { BadgeCheck, CalendarCheck, ClipboardList, PhoneCall, Ruler, Wrench } from "lucide-react"
-import { TickerControl } from "./ticker-control"
 import styles from "./benefits-ticker.module.css"
 
 const benefits = [
@@ -25,7 +24,6 @@ export function BenefitsTicker() {
           </ul>)}
         </div>
       </div>
-      <TickerControl label="Előnyök" className={styles.control} />
     </div>
   </section>
 }

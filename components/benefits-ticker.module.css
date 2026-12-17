@@ -68,32 +68,6 @@
   color: white;
 }
 
-.control {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  border-radius: 8px;
-}
-
-.control svg {
-  background: white;
-  color: var(--color-blue);
-  box-sizing: content-box;
-  padding: 8px;
-  border-radius: 50%;
-  opacity: 0;
-  transition: opacity .2s;
-}
-
-.control:is(:focus-visible, [data-paused=true]) svg { opacity: 1; }
-.ticker:has([data-paused=true]) .track { animation-play-state: paused; }
-
-@media (hover: hover) {
-  .control:hover svg { opacity: 1; }
-}
-
 @media (max-width: 1199px) {
   .strip p { font-size: 15px; }
   .track li { font-size: 17px; }
@@ -108,7 +82,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .control, .track ul[aria-hidden=true] { display: none; }
+  .track ul[aria-hidden=true] { display: none; }
   .window { mask-image: none; }
   .track { animation: none; width: auto; }
   .track ul { flex-wrap: wrap; gap: 16px 32px; padding: 0; }
