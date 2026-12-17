@@ -202,16 +202,24 @@ test("Az értékelési piszkozat másolható és nem lesz belőle közzétett v�
   await expect(page.locator("#velemenyek")).not.toContainText("Playwright ellenőrzés")
 })
 
-test("A két véleménysáv ellentétes irányban fut és billentyűvel megállítható", async ({page}) => {
+test("A két véleménysáv ellentétes irányban fut külön leállítógomb nélkül", async ({page}) => {
   await page.goto("/#velemenyek")
   const tracks = page.locator(".ticker-track")
   await expect(tracks).toHaveCount(2)
   await expect(tracks.first()).toHaveCSS("animation-direction","normal")
   await expect(tracks.last()).toHaveCSS("animation-direction","reverse")
-  const pause = page.getByRole("button",{name:"Vélemények megállítása"})
-  await expect(pause).toBeEnabled()
-  await pause.press("Enter")
+  await expect(page.locator("#velemenyek button")).toHaveCount(0)
+  await page.locator("#velemenyek .text-link").focus()
   for (const track of await tracks.all()) await expect(track).toHaveCSS("animation-play-state","paused")
-  await page.getByRole("button",{name:"Vélemények folytatása"}).press("Space")
-  for (const track of await tracks.all()) await expect(track).toHaveCSS("animation-play-state","running")
+})
+
+test("A sötétkék blokkok mindkét sarkában SVG pontminta van", async ({page}) => {
+  for (const url of ["/", "/szolgaltatasok/vizszereles"]) {
+    await page.goto(url)
+    const panels = page.locator(".dark")
+    await expect(panels).toHaveCount(url === "/" ? 9 : 2)
+    for (const panel of await panels.all()) {
+      await expect(panel).toHaveCSS("background-image", /pontok-bal\.svg.*pontok-jobb\.svg/)
+    }
+  }
 })

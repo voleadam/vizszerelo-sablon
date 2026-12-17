@@ -89,7 +89,26 @@ header .button-icon { width: 32px; height: 32px; }
 .service h3 { margin: 24px 14px 0; }
 .service p { margin: 11px 14px 0; }
 :is(.service,.project):is(:hover,:focus-visible) .circle { background: var(--color-blue); color: white; }
-.dark, .frame > .dark { background: var(--color-navy); color: white; }
+/* A háttérként használt SVG-k követik a sarkok lekerekítését. */
+.dark, .frame > .dark {
+  background:
+    url(/kepek/pontok-bal.svg) left bottom / var(--dots-left, min(30%, 124px)) auto no-repeat,
+    url(/kepek/pontok-jobb.svg) right top / var(--dots-right, min(16%, 98px)) auto no-repeat,
+    var(--color-navy);
+  color: white;
+}
+#egyeztetes {
+  --dots-left: min(40%, calc(var(--gap) * 1.65));
+  --dots-right: min(21%, 170px);
+}
+.contact > .dark {
+  --dots-left: min(48%, 220px);
+  --dots-right: min(21%, 108px);
+}
+@media (max-width: 760px) {
+  .contact > .dark { --dots-left: 110px; }
+  .inner > .urgent.dark { padding-bottom: 42px; }
+}
 .dark p { color: #dae3ef; }
 .dark .tag span { color: #68b7ff; }
 .split { display: grid; grid-template-columns: 1fr 1.04fr; gap: 7%; }
@@ -293,9 +312,8 @@ details p { padding: 0 24px 24px; }
 .ticker-group { display: flex; align-items: center; gap: 24px; padding-right: 24px; }
 .ticker .review-card { width: min(342px, 84vw); }
 @keyframes reviews-scroll { to { transform: translateX(-50%); } }
-.review-actions { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 24px; font-size: 14px; }
-.ticker-control { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-mist); color: var(--color-blue); }
-.testimonials:has([data-paused=true]) .ticker-track { animation-play-state: paused; }
+.testimonials .text-link { margin-top: 24px; font-size: 14px; }
+.testimonials:focus-within .ticker-track { animation-play-state: paused; }
 @media (hover: hover) {
   .ticker:hover .ticker-track { animation-play-state: paused; }
 }
@@ -307,6 +325,6 @@ details p { padding: 0 24px 24px; }
 @media (prefers-reduced-motion: reduce) {
   .ticker { overflow-x: auto; mask-image: none; scroll-snap-type: x mandatory; }
   .ticker-track { animation: none; }
-  .ticker-group[aria-hidden=true], .ticker-control { display: none; }
+  .ticker-group[aria-hidden=true] { display: none; }
   .ticker .review-card { scroll-snap-align: start; }
 }

@@ -33,7 +33,7 @@ export function ServiceCard({title, front, children}: Props) {
       onClick={() => setOpen(!open)} />
     <div className={styles.flip}>
       <div className={styles.front} inert={open} aria-hidden={open}>{front}</div>
-      <div className={styles.back} id={id} inert={!open} aria-hidden={!open}>{children}</div>
+      <div className={`${styles.back} dark`} id={id} inert={!open} aria-hidden={!open}>{children}</div>
     </div>
   </article>
 }

@@ -68,8 +68,8 @@
 .back {
   position: relative;
   transform: rotateY(180deg);
-  background: var(--color-navy);
-  color: white;
+  --dots-left: 22%;
+  --dots-right: 17%;
 }
 .back h3 { padding-right: 32px; }
 .back ul { display: grid; gap: 9px; margin: 22px 0 26px; }
