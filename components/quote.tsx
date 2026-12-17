@@ -1,5 +1,7 @@
 "use client"
 
+import {ClientButton} from "./client-button"
+
 import { createContext, useContext, useState, type FormEvent, type ReactNode } from "react"
 import { ArrowDown, ArrowUpRight, Bath, CookingPot, House, Pipette, ChevronDown, Copy } from "lucide-react"
 import { choices, projects } from "@/app/content"
@@ -39,8 +41,8 @@ function errorFor(key: Key, value: string) {
   }
 }
 
-export function QuoteProvider({children}: {children: ReactNode}) {
-  const [fields, setFields] = useState(initial)
+export function QuoteProvider({children, service = ""}: {children: ReactNode; service?: string}) {
+  const [fields, setFields] = useState({...initial, service})
   const [errors, setErrors] = useState<Errors>({})
   const [notice, setNotice] = useState("")
   function change(key: Key, value: string) {
@@ -105,12 +107,12 @@ export function QuickQuote() {
     document.getElementById("quote-contact")?.focus({preventScroll: true})
   }
   return <>
-    <button className="button navy" aria-expanded={open} aria-controls="rovid-ajanlat" onClick={() => setOpen(!open)}>
+    <ClientButton className="button navy" aria-expanded={open} aria-controls="rovid-ajanlat" onClick={() => setOpen(!open)}>
       <ButtonContent icon={<ArrowDown />}>Ajánlatot kérek</ButtonContent>
-    </button>
+    </ClientButton>
     <form id="rovid-ajanlat" hidden={!open} className="quick" aria-label="Rövid ajánlatkérő" noValidate onSubmit={proceed}>
       <JobFields short />
-      <button className="button"><ButtonContent>Tovább</ButtonContent></button>
+      <ClientButton className="button"><ButtonContent>Tovább</ButtonContent></ClientButton>
     </form>
   </>
 }
@@ -125,23 +127,23 @@ export function TownPicker({towns}: {towns: string[]}) {
   }
   return <form className="town-picker" aria-label="Kiszállási helyszín" onSubmit={proceed} noValidate>
     {towns.length > 0 && <div className="town-list">
-      {towns.map(town => <button key={town} type="button" aria-pressed={fields.town === town}
-        onClick={() => change("town",town)}>{town}</button>)}
+      {towns.map(town => <ClientButton key={town} type="button" aria-pressed={fields.town === town}
+        onClick={() => change("town",town)}>{town}</ClientButton>)}
     </div>}
     <label htmlFor="town">Település, kerület</label>
     <div className="town-row">
       <input id="town" required maxLength={160} autoComplete="address-level2" value={fields.town}
         aria-invalid={!!errors.town} aria-describedby={errors.town ? "town-error" : undefined}
         onChange={event => change("town",event.target.value)} />
-      <button className="button"><ButtonContent>Az ajánlatkérőhöz</ButtonContent></button>
+      <ClientButton className="button"><ButtonContent>Az ajánlatkérőhöz</ButtonContent></ClientButton>
     </div>
     {errors.town && <span className="error" id="town-error">{errors.town}</span>}
   </form>
 }
 
-export function Choice({title, children, className}: {title: string; children: ReactNode; className: string}) {
+export function Choice({title, children, className, label}: {title: string; children: ReactNode; className: string; label?: string}) {
   const { change } = useQuote()
-  return <a className={className} href="#ajanlat" aria-label={title + " – ajánlatkérés"}
+  return <a className={className} href="#ajanlat" aria-label={(label || title) + " – ajánlatkérés"}
     onClick={() => change("service", title)}>
     {children}<span className="circle"><ArrowUpRight size={20} /></span>
   </a>
@@ -181,7 +183,24 @@ export function QuoteForm() {
     <Field name="contact" label="Telefonszám vagy e-mail-cím" placeholder="Adja meg az elérhetőségét" />
     <Field name="message" label="A hiba vagy a tervezett munka" placeholder="Például a mosogató alatt csöpög a szifon, amikor leengedem a vizet." />
     <p className="note">Ebben az előnézetben kimásolhatja a kitöltött ajánlatkérést. Az űrlap nem küld adatot a szerelőnek.</p>
-    <button className="button"><ButtonContent icon={<Copy />}>Ajánlatkérés másolása</ButtonContent></button>
+    <ClientButton className="button"><ButtonContent icon={<Copy />}>Ajánlatkérés másolása</ButtonContent></ClientButton>
     <p role="status">{notice}</p>
+    <a className="text-link note" href="/adatkezeles" target="_blank" rel="noopener">Adatkezelési tájékoztató</a>
+  </form>
+}
+
+export function ServiceForm({gas}: {gas: boolean}) {
+  const {validate} = useQuote()
+  function proceed(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!validate(["town","message"])) return focusError(event.currentTarget)
+    location.hash = "ajanlat"
+    document.getElementById("quote-contact")?.focus({preventScroll:true})
+  }
+  return <form className="service-form" aria-label="Munka részletei" noValidate onSubmit={proceed}>
+    <h3>{gas ? "Tervezett gázszerelés" : "Időpont-egyeztetés"}</h3>
+    <Field name="town" label="Település" placeholder="Hol lenne a munka?" short />
+    <Field name="message" label={gas ? "Milyen átalakítást tervez?" : "Mi a probléma?"} short />
+    <ClientButton className="button"><ButtonContent>Tovább az ajánlatkéréshez</ButtonContent></ClientButton>
   </form>
 }

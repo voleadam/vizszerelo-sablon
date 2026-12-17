@@ -1,5 +1,7 @@
 "use client"
 
+import {ClientButton} from "./client-button"
+
 import { Phone, X } from "lucide-react"
 import { useId, useRef } from "react"
 import { company } from "@/app/content"
@@ -16,14 +18,14 @@ export function Call({light = false}: {light?: boolean}) {
   }
 
   return <>
-    <button className={style} type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>{content}</button>
+    <ClientButton className={style} type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>{content}</ClientButton>
     <dialog ref={dialog} aria-labelledby={id} onClick={e => {
       if (e.target === e.currentTarget) dialog.current?.close()
     }}>
       <div>
-        <button className="close" aria-label="Bezárás" type="button" onClick={() => dialog.current?.close()}><X /></button>
+        <ClientButton className="close" aria-label="Bezárás" type="button" onClick={() => dialog.current?.close()}><X /></ClientButton>
         <h2 id={id}>Telefonos egyeztetés</h2>
-        <p>Ez a főoldal előnézete. Telefonszám még nincs megadva, így hívás nem indul.</p>
+        <p>Ez a weboldal előnézete. Telefonszám még nincs megadva, így hívás nem indul.</p>
         <a className="button" href="#ajanlat" onClick={() => dialog.current?.close()}><ButtonContent>Az ajánlatkérőhöz</ButtonContent></a>
       </div>
     </dialog>

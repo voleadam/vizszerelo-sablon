@@ -1,11 +1,13 @@
 "use client"
 
+import {ClientButton} from "./client-button"
+
 import { ArrowLeft, ArrowRight, Copy, Quote, Star } from "lucide-react"
 import { useState, type FormEvent } from "react"
 import type { Review } from "@/app/content"
 import { ButtonContent } from "./ui"
 
-function ReviewDraft() {
+export function ReviewDraft() {
   const [stars, setStars] = useState(0)
   const [text, setText] = useState("")
   const [notice, setNotice] = useState("")
@@ -43,7 +45,7 @@ function ReviewDraft() {
         onChange={event => {setText(event.target.value); setNotice("")}}/>
     </div>
     <p className="note">Az előnézetben csak másolni tudja a véleményt. Az oldal nem teszi közzé.</p>
-    <button className="button navy"><ButtonContent icon={<Copy />}>Vélemény másolása</ButtonContent></button>
+    <ClientButton className="button navy"><ButtonContent icon={<Copy />}>Vélemény másolása</ButtonContent></ClientButton>
     <p role="status">{notice}</p>
   </form>
 }
@@ -55,16 +57,16 @@ export function ReviewPanel({items}: {items: Review[]}) {
   return <div className="review-panel">
     <div aria-live="polite">
       <Quote size={36}/>
-      <p className="score">{review.stars} / 5</p>
+      <p className="score">{review.stars} / 5 <span className="sample">Mintavélemény</span></p>
       <blockquote>{review.text}</blockquote>
       <p>{review.author} · {review.job}</p>
     </div>
     {items.length > 1 && <div className="flex items-center gap-3">
-      <button className="tile" aria-label="Előző vélemény"
-        onClick={() => setIndex((index + items.length - 1) % items.length)}><ArrowLeft/></button>
+      <ClientButton className="tile" aria-label="Előző vélemény"
+        onClick={() => setIndex((index + items.length - 1) % items.length)}><ArrowLeft/></ClientButton>
       {index + 1} / {items.length}
-      <button className="tile" aria-label="Következő vélemény"
-        onClick={() => setIndex((index + 1) % items.length)}><ArrowRight/></button>
+      <ClientButton className="tile" aria-label="Következő vélemény"
+        onClick={() => setIndex((index + 1) % items.length)}><ArrowRight/></ClientButton>
     </div>}
   </div>
 }

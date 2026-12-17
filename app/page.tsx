@@ -1,14 +1,13 @@
 import Image from "next/image"
-import { ArrowDown, CalendarDays, ClipboardList, MapPin, MessageCircle, PhoneCall, Plus, Ruler, Wrench } from "lucide-react"
-import { Header } from "@/components/header"
+import { ArrowDown, MapPin, MessageCircle, Ruler, Wrench } from "lucide-react"
+import { Benefits, Contact, FinalCTA, Questions, ServiceCards } from "@/components/sections"
 import { About, Pricing, RatingLink, ServiceArea, Testimonials, WorkGallery } from "@/components/home-sections"
 import { Call } from "@/components/call"
-import { ButtonContent, Logo, Tag } from "@/components/ui"
-import { Choice, ProjectPicker, QuickQuote, QuoteForm, QuoteProvider } from "@/components/quote"
-import { company, links, questions, services } from "./content"
+import { ButtonContent, Tag } from "@/components/ui"
+import { ProjectPicker, QuickQuote, QuoteProvider } from "@/components/quote"
 
 export const metadata = {
-  title: company.name + " | Víz-, gáz- és fűtésszerelés",
+  title: "Víz-, gáz- és fűtésszerelés",
   description: "Egyeztessen telefonon a javításról, vagy készítsen ajánlatkérést víz-, gáz- és fűtésszerelési munkákhoz.",
   robots: { index: false, follow: false },
 }
@@ -19,7 +18,7 @@ function Hero() {
       <div className="hero-links">
         <a className="location" href="#kiszallas">
           <span><MapPin size={16}/></span>
-          {company.towns.length ? company.towns.slice(0, 2).join(", ") : "Kiszállási terület"}
+          Kiszállási terület
           <ArrowDown size={15}/>
         </a>
         <RatingLink />
@@ -32,36 +31,6 @@ function Hero() {
       <Image src="/kepek/hero.webp" alt="" width={1536} height={1024} unoptimized preload />
     </div>
   </section>
-}
-
-const highlights = [
-  { icon: PhoneCall, text: "Telefonos hibabejelentés", href: "#kapcsolat" },
-  { icon: ClipboardList, text: "Munkadíj és anyagköltség", href: "#arak" },
-  { icon: CalendarDays, text: "Kiszállás egyeztetéssel", href: "#kiszallas" },
-]
-
-function Services() {
-  return <>
-    <section className="highlights wrap" id="elonyok" aria-label="Előnyök és tudnivalók">
-      {highlights.map(({icon: Icon, text, href}) => <a href={href} key={href}>
-        <span className="tile"><Icon size={21}/></span>{text}
-      </a>)}
-    </section>
-    <section className="wrap section" id="szolgaltatasok">
-      <div className="center">
-        <Tag>Szolgáltatások</Tag>
-        <h2>Szerelési munkák</h2>
-        <p>Válassza ki, mire kér ajánlatot.</p>
-      </div>
-      <div className="frame service-grid">
-        {services.map(service => <Choice key={service.image} title={service.title} className="service">
-          <div className="photo"><Image src={`/kepek/${service.image}.webp`} width={1448} height={1086} sizes="(max-width: 760px) 96vw, 390px" alt="" /></div>
-          <h3>{service.title}</h3>
-          <p>{service.text}</p>
-        </Choice>)}
-      </div>
-    </section>
-  </>
 }
 
 const steps = [
@@ -100,71 +69,21 @@ function Planning() {
   </>
 }
 
-function Contact() {
-  return <div className="wrap">
-    <section id="kapcsolat" className="contact frame">
-      <div className="dark">
-        <Tag>Kapcsolat</Tag>
-        <h2>Javításhoz hívjon minket</h2>
-        <p>Nem kell tudnia, melyik alkatrész hibás. Elég, ha elmondja, mit tapasztal és mióta.</p>
-        {company.phone && <p className="number">{company.phone}</p>}
-        <Call light />
-      </div>
-      <QuoteForm />
-    </section>
-  </div>
-}
-
-function Questions() {
-  return <section className="wrap section faq" id="gyik">
-    <div><Tag>Gyakori kérdések</Tag><h2>Hibabejelentés és ajánlatkérés</h2></div>
-    <div className="frame">
-      {questions.map(([question, answer]) => <details key={question} name="faq">
-        <summary>{question}<span className="circle"><Plus size={19}/></span></summary>
-        <p>{answer}</p>
-      </details>)}
-    </div>
-  </section>
-}
-
-function Footer() {
-  return <footer className="wrap">
-    <section className="sky final" id="felujitas">
-      <h2>Fürdőszobát újít fel?</h2>
-      <p>Írja meg, mi kerül új helyre, és mikorra tervezi a bontást.</p>
-      <a className="button navy" href="#tervezes"><ButtonContent>Munka kiválasztása</ButtonContent></a>
-    </section>
-    <div className="bottom">
-      <Logo />
-      <nav aria-label="Lábléc">
-        {links.concat([
-          ["Ügyfélvélemények", "#velemenyek"], ["Egyeztetés", "#egyeztetes"],
-          ["Projektválasztó", "#tervezes"], ["Munkáink", "#munkaink"], ["Árak", "#arak"],
-        ]).map(([label, href]) => <a key={href} href={href}>{label}</a>)}
-      </nav>
-      <a href="#kezdolap" className="back">Az oldal tetejére <ArrowDown className="rotate-180" size={16}/></a>
-    </div>
-  </footer>
-}
-
 export default function Home() {
-  return <div id="kezdolap">
-    <a className="skip" href="#tartalom">Ugrás a tartalomra</a>
-    <Header />
-    <main id="tartalom">
-      <QuoteProvider>
-        <Hero />
-        <Services />
-        <Testimonials />
-        <Planning />
-        <WorkGallery />
-        <ServiceArea />
-        <Pricing />
-        <Contact />
-      </QuoteProvider>
-      <About />
-      <Questions />
-    </main>
-    <Footer />
-  </div>
+  return <main id="tartalom">
+    <QuoteProvider>
+      <Hero />
+      <Benefits />
+      <ServiceCards />
+      <Testimonials />
+      <Planning />
+      <WorkGallery />
+      <ServiceArea />
+      <Pricing />
+      <Contact />
+    </QuoteProvider>
+    <About />
+    <Questions />
+    <FinalCTA home />
+  </main>
 }

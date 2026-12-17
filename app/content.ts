@@ -1,21 +1,29 @@
-export const company: { name: string; phone: string; towns: string[] } = {
+// A sablonban minden itt szereplő üzleti adat cserélendő.
+export const company = {
   name: "VízPont",
-  phone: process.env.NEXT_PUBLIC_PHONE?.trim() || "",
-  towns: [],
+  legalName: "[Vállalkozás hivatalos neve]",
+  phone: process.env.NEXT_PUBLIC_PHONE?.trim() || "+36 XX XXX XXXX",
+  email: "info@vizpont.example",
+  address: "[Irányítószám, település, utca és házszám]",
+  hours: "Hétfő–péntek 8–17 óráig",
+  towns: ["Budapest", "Budaörs", "Érd", "Törökbálint", "Diósd"],
+  warranty: "[garancia időtartama és feltételei]",
+  availability: "[várható kiszállási idő]",
+  gasLicense: "[gázszerelő neve, jogosultsága és nyilvántartási száma]",
 }
 
 export const links = [
-  ["Szolgáltatások", "#szolgaltatasok"],
-  ["Rólunk", "#rolunk"],
-  ["Kiszállás", "#kiszallas"],
-  ["Gyakori kérdések", "#gyik"],
-  ["Kapcsolat", "#kapcsolat"],
+  ["Szolgáltatások", "/szolgaltatasok"],
+  ["Rólunk", "/rolunk"],
+  ["Munkáink", "/munkaink"],
+  ["Árak", "/arak"],
+  ["Kapcsolat", "/kapcsolat"],
 ]
 
 export const services = [
-  { title: "Vízszerelés", image: "viz", text: "Csaptelep és WC-tartály cseréje, szivárgás javítása a mosogató vagy a mosdó alatt." },
-  { title: "Gázszerelés", image: "gaz", text: "Gázkészülék cseréjénél írja meg a jelenlegi készülék típusát és azt, hogy hová kerülne az új." },
-  { title: "Fűtésszerelés", image: "futes", text: "Radiátorok és szelepek cseréje. Ha csak az egyik szoba marad hideg, ezt is jelezze." },
+  { slug: "vizszereles", title: "Vízszerelés", image: "viz", text: "Csaptelep és WC-tartály cseréje, szivárgás javítása a mosogató vagy a mosdó alatt." },
+  { slug: "gazszereles", title: "Gázszerelés", image: "gaz", text: "Gázkészülék cseréjénél írja meg a jelenlegi készülék típusát és azt, hogy hová kerülne az új." },
+  { slug: "futesszereles", title: "Fűtésszerelés", image: "futes", text: "Radiátorok és szelepek cseréje. Ha csak az egyik szoba marad hideg, ezt is jelezze." },
 ]
 
 export const projects = ["Fürdőszoba-felújítás", "Konyha átalakítása", "Házépítés", "Vízbekötés"]
@@ -31,14 +39,19 @@ export const questions = [
 ]
 
 export type Review = {
+  service: string
   author: string
   job: string
   text: string
   stars: 1 | 2 | 3 | 4 | 5
 }
 
-// Csak közzétételre jóváhagyott véleményekből számítunk átlagot.
-export const reviews: Review[] = []
+// Fiktív szövegek a lapozó bemutatásához. Az oldalon mindenhol mintaként jelölendők.
+export const reviews: Review[] = [
+  {service: "Vízszerelés", author: "Minta Anna", job: "Csaptelepcsere", stars: 5, text: "A mosogató alatt minden reggel állt egy kis víz. A csere után együtt engedtük tele a medencét, hogy lássuk, száraz marad-e a szekrény."},
+  {service: "Fűtésszerelés", author: "Minta Tamás", job: "Radiátorcsere", stars: 4, text: "Az ablak alá alacsonyabb radiátort szerettünk volna. Még a rendelés előtt kiderült, hogy az újhoz a csövet is arrébb kell vinni."},
+  {service: "Gázszerelés", author: "Minta Júlia", job: "Gázkészülék cseréje", stars: 5, text: "Már az első telefon előtt felírtam a régi készülék típusát. A helyszínen átbeszéltük, mi fér el a konyhaszekrény mellett."},
+]
 
 export const workExamples = [
   {
@@ -62,11 +75,31 @@ export const workExamples = [
     service: "Házépítés",
     description: "A fűtéscsövek lefektetése a helyiségek alaprajza szerint.",
   },
+  {
+    title: "Radiátorszelep cseréje", image: "/kepek/futes.webp", service: "Fűtésszerelés",
+    alt: "Termosztatikus szelep egy ablak alatti radiátoron",
+    description: "Új szelep és termosztátfej a nappali radiátorán.",
+  },
+  {
+    title: "Fali kazán bekötése", image: "/kepek/gaz.webp", service: "Gázszerelés",
+    alt: "Fali kazán csatlakozásai",
+    description: "A régi készülék helyén a vezetékek hozzáigazítása az új kazánhoz.",
+  },
+  {
+    title: "Mosdószifon javítása", image: "/kepek/viz.webp", service: "Vízszerelés",
+    alt: "Mosdó alatti szifon szerelése",
+    description: "A szivárgó tömítés cseréje és a lefolyó ellenőrzése.",
+  },
 ]
 
-export const references: (typeof workExamples[number] & {location: string})[] = []
-
-export const prices: {title: string; amount: string; terms: string}[] = []
+export const prices = [
+  {service: "Vízszerelés", title: "Csaptelep cseréje", amount: "XX XXX Ft / db", terms: "A régi csap leszerelése és az új felszerelése. A csaptelep ára külön tétel."},
+  {service: "Gázszerelés", title: "Készülékcsere felmérése", amount: "XX XXX Ft / alkalom", terms: "A készülék helyének és a meglévő csatlakozásoknak az ellenőrzése. A szerelés külön munka."},
+  {service: "Fűtésszerelés", title: "Radiátor cseréje", amount: "XX XXX Ft / db", terms: "Csere a meglévő csatlakozási pontokon. A radiátor, a szelepek és a csőátalakítás külön tétel."},
+  {service: "Vízszerelés", title: "Szifon cseréje", amount: "XX XXX Ft / db", terms: "A régi szifon bontása és az új bekötése. A szifon árát külön kell számolni."},
+  {service: "Gázszerelés", title: "Gázvezeték áthelyezése", amount: "Felmérés alapján", terms: "A nyomvonal és az érintett csatlakozások alapján. A tervezés és az ügyintézés díja külön egyeztetendő."},
+  {service: "Fűtésszerelés", title: "Radiátorszelep cseréje", amount: "XX XXX Ft / db", terms: "A szelep cseréjének munkadíja. Az alkatrész és a rendszer esetleges leürítése külön tétel."},
+]
 export const pricingFactors = [
   {
     title: "Kiszállás",

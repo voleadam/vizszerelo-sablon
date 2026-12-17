@@ -1,11 +1,15 @@
 "use client"
 
+import {ClientButton} from "./client-button"
+
 import { useEffect, useRef, useState } from "react"
+import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { links } from "@/app/content"
 import { ButtonContent, Logo } from "./ui"
 
 export function Header() {
+  const path = usePathname()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
@@ -15,7 +19,7 @@ export function Header() {
     return () => window.removeEventListener("scroll", update)
   }, [])
   const toggle = useRef<HTMLButtonElement>(null)
-  return <header data-scrolled={scrolled} className={open ? "expanded" : ""}
+  return <header data-home={path === "/"} data-scrolled={scrolled} className={open ? "expanded" : ""}
     onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
     }}
@@ -30,13 +34,13 @@ export function Header() {
     }}>
     <div className="wrap flex items-center justify-between">
       <Logo />
-      <button ref={toggle} type="button" className="menu" aria-label={open ? "Menü bezárása" : "Menü megnyitása"}
+      <ClientButton ref={toggle} type="button" className="menu" aria-label={open ? "Menü bezárása" : "Menü megnyitása"}
         aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>
         {open ? <X /> : <Menu />}
-      </button>
+      </ClientButton>
       <nav id="nav" aria-label="Főmenü">
-        <div>{links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div>
-        <a className="button" href="#ajanlat"><ButtonContent>Ajánlatkérés</ButtonContent></a>
+        <div>{links.map(([label, href]) => <a key={href} href={href} aria-current={path === href ? "page" : undefined}>{label}</a>)}</div>
+        <a className="button" href={path === "/adatkezeles" ? "/kapcsolat#ajanlat" : "#ajanlat"}><ButtonContent>Ajánlatkérés</ButtonContent></a>
       </nav>
     </div>
   </header>

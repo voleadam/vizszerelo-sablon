@@ -1,4 +1,4 @@
-# A főoldal illusztrációi
+# A weboldal illusztrációi
 
 A beépített ImageGen eszközzel készültek. A WebP-fájlok a public/kepek mappában vannak. Egyik kép sem ügyfélreferencia vagy csapatfotó. A jármű felirata a mintanévhez tartozik.
 
@@ -37,3 +37,19 @@ A single realistic commercial editorial photo, 4:3 landscape frame. A neat water
 ## szerszamok.webp
 
 A single realistic commercial editorial photo, 4:3 landscape frame. An open professional navy canvas plumber's tool bag on light wooden floor next to a white vanity in a sunny Hungarian apartment. Close detailed photograph, slightly from above of neat red handled adjustable water pump pliers and blue and yellow handled screwdrivers in the pockets, a few copper pipe fittings beside the bag, soft natural shadows. Plumber still life. No people. Natural daylight, soft shadows, authentic textured materials, harmonious airy warm white and oak palette, stylish but real details, 50mm lens, beautiful rich color, professional home services editorial, subject centered in middle with room to crop. No people, text, graphics, logos, borders or watermark.
+
+## csapat.webp
+
+A single realistic commercial editorial photo, 4:3 landscape frame. Two approachable Hungarian plumbing professionals talking and smiling at one another, one seasoned man with greying brown hair and trimmed stubble, one in his early thirties with short wavy brown hair. Both in simple dark navy work polos and navy cargo pants, one carrying a blue toolbox. Next to an open side door of a clean white plumber's service van, tools visible, sunny suburban Central European driveway with green trees. Medium shot, waist up, both people near the center, natural expressions. Plain unbranded clothing and vehicle. Natural daylight, soft shadows, authentic textured materials, harmonious airy warm white and navy palette, stylish but real details, 50mm lens, beautiful rich color, professional home services editorial, subject centered in middle with room to crop to square. No text, graphics, logos, borders or watermark.
+
+## csapcsere.webp
+
+A single realistic commercial editorial photo, 4:3 landscape frame. A young Hungarian plumber in his thirties, short wavy dark brown hair, trimmed stubble, dark navy work polo, installing a shiny curved chrome faucet over a stainless kitchen sink. His hands are adjusting the base of the faucet, his eyes focused on the work. Warm modern sunlit European apartment kitchen, white tiles and natural oak. Chest up candid shot showing hands, face and faucet. Natural daylight, soft shadows, authentic textured materials, harmonious airy warm white and navy palette, stylish but real details, 50mm lens, beautiful rich color, professional home services editorial, subject centered in middle with room to crop to square. No text, graphics, logos, borders or watermark.
+
+## keszulek.webp
+
+A single realistic commercial editorial photo, 4:3 landscape frame. A Hungarian gas technician in a navy polo, seen from behind and slightly to one side, with short dark hair, in a bright utility room. He is inspecting an unbranded white wall-mounted gas boiler on light gray tile, neatly fitted copper piping below, with the cover closed. He is holding a tablet. No visible screen contents. A medium shot. Natural daylight, soft shadows, authentic textured materials, harmonious airy warm white and navy palette, stylish but real details, 50mm lens, beautiful rich color, professional home services editorial, subject centered in middle with room to crop to square. No text, graphics, logos, borders or watermark.
+
+## radiator.webp
+
+A single realistic commercial editorial photo, 4:3 landscape frame. A Hungarian heating engineer with short brown hair and stubble wearing a plain navy polo kneeling beside a white steel panel radiator below a large window in a bright Central European apartment. He is examining the thermostat valve, carefully focused on it. Light oak flooring, clean warm tones, green trees outside, medium shot. Natural daylight, soft shadows, authentic textured materials, harmonious airy warm white and navy palette, stylish but real details, 50mm lens, beautiful rich color, professional home services editorial, subject centered in middle with room to crop to square. No text, graphics, logos, borders or watermark.

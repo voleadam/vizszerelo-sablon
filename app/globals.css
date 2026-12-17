@@ -143,8 +143,6 @@ details[open] .circle { transform: rotate(45deg); background: var(--color-navy);
 details p { padding: 0 24px 24px; }
 .final { padding: 70px 20px; text-align: center; border-radius: 30px; }
 .final p { color: var(--color-navy); margin-bottom: 24px; }
-.bottom { padding: 56px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; font-weight: 600; }
-.bottom .logo { font-size: 30px; }
 
 /* Értékelések */
 .hero-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 21px; }
@@ -195,9 +193,7 @@ details p { padding: 0 24px 24px; }
 .about { align-items: center; border-bottom: 1px solid #dfe5ec; }
 .about img { border-radius: var(--radius); width: 100%; }
 .about p + p { margin-top: 15px; }
-.bottom nav { display: grid; grid-template-columns: repeat(5, auto); gap: 14px clamp(14px, 1.8vw, 28px); }
 @media (max-width: 1140px) {
-  .bottom nav { grid-template-columns: repeat(3, auto); }
   .town-row { flex-direction: column; }
 }
 
@@ -222,7 +218,6 @@ details p { padding: 0 24px 24px; }
   .contact, .faq { grid-template-columns: 1fr 1.4fr; }
   .service h3, .service p { margin-inline: 5px; }
   .pair { grid-template-columns: 1fr; }
-  .bottom { flex-wrap: wrap; font-size: 14px; }
 }
 @media (max-width: 760px) {
   :root { --radius: 17px; }
@@ -252,8 +247,6 @@ details p { padding: 0 24px 24px; }
   summary { padding: 16px; font-size: 16px; }
   details p { padding: 0 16px 20px; }
   .final { padding: 48px 20px; }
-  .bottom { flex-direction: column; align-items: flex-start; padding-block: 40px; }
-  .bottom nav { display: grid; grid-template-columns: auto auto; gap: 18px; }
 }
 @media (max-width: 600px) {
   .location, .rating-link { font-size: 13px; gap: 5px; padding-right: 9px; }
