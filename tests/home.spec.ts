@@ -33,7 +33,10 @@ test("Navigáció, mobilmenü és a hat kérdés billentyűzettel", async ({page
     await expect(menu).toHaveAttribute("aria-expanded","false")
     await menu.click()
   }
-  await page.locator("header").getByText("Gyakori kérdések").click()
+  await page.locator("header").getByText("Rólunk").click()
+  await expect(page).toHaveURL(/\/rolunk$/)
+  if (isMobile) await expect(page.locator("#nav")).toBeHidden()
+  await page.locator("footer").getByText("Gyakori kérdések").click()
   await expect(page.locator("#gyik h2")).toBeInViewport()
   if (isMobile) await expect(page.locator("#nav")).toBeHidden()
   const items = page.locator("details")
@@ -69,11 +72,11 @@ test("Hívógombok és az előnézeti ablak",async({page})=>{
   }
 })
 
-test("Szolgáltatások és projektek előtöltése", async({page})=>{
+test("Projektek előtöltése", async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"})
   await page.goto("/")
-  const cards = page.locator("#szolgaltatasok .service,.project")
-  await expect(cards).toHaveCount(7)
+  const cards = page.locator(".project")
+  await expect(cards).toHaveCount(4)
   for(const card of await cards.all()){
     const title = await card.locator("h3, :scope > span:not(.circle)").innerText()
     await card.click()
@@ -144,7 +147,8 @@ test("Sitemap szerinti sorrend és új szakaszok", async ({page}) => {
   await expect(page.locator("#arak dt")).toHaveCount(3)
   await expect(page.locator("#rolunk img")).toBeVisible()
   await page.locator("#rolunk a").click()
-  await expect(page.locator("#egyeztetes h2")).toBeInViewport()
+  await expect(page).toHaveURL(/\/rolunk$/)
+  await expect(page.locator("#tortenet h2")).toBeVisible()
 })
 
 test("A munkapéldák és a település együtt kerülnek az ajánlatkérőbe", async({page})=>{
@@ -158,10 +162,10 @@ test("A munkapéldák és a település együtt kerülnek az ajánlatkérőbe", 
     await expect(page.locator("#quote-service")).toHaveValue(service)
   }
   const area = page.getByRole("form", {name:"Kiszállási helyszín"})
-  await area.getByRole("button").click()
+  await area.locator(".town-row button").click()
   await expect(area.getByText("Adja meg a települést.")).toBeVisible()
   await area.locator("input").fill("Tesztváros")
-  await area.getByRole("button").click()
+  await area.locator(".town-row button").click()
   await expect(page.locator("#quote-town")).toHaveValue("Tesztváros")
   await expect(page.locator("#quote-service")).toHaveValue("Házépítés")
   await expect(page.locator("#quote-contact")).toBeFocused()
@@ -176,9 +180,19 @@ test("Az értékelési piszkozat másolható és nem lesz belőle közzétett v�
     }})
   })
   await page.goto("/")
-  await page.locator("#nyito").getByText("Értékelések").click()
+  await page.emulateMedia({reducedMotion:"reduce"})
+  await page.locator(".rating-link").click()
+  await expect(page.locator("#velemenyek")).toBeInViewport()
+  const current = page.locator("blockquote")
+  const first = await current.innerText()
+  await page.getByLabel("Következő vélemény").click()
+  await expect(current).not.toHaveText(first)
+  await page.getByLabel("Előző vélemény").click()
+  await expect(current).toHaveText(first)
+  await page.getByText("Összes vélemény").click()
+  await expect(page).toHaveURL(/\/velemenyek$/)
   const draft = page.getByRole("form",{name:"Vélemény írása"})
-  await expect(draft).toBeInViewport()
+  await draft.scrollIntoViewIfNeeded()
   await draft.getByRole("button").click()
   await expect(draft.getByRole("status")).toContainText("Válasszon csillagot")
   await draft.getByLabel("3 csillag").check()
@@ -189,5 +203,5 @@ test("Az értékelési piszkozat másolható és nem lesz belőle közzétett v�
   await draft.getByRole("button").click()
   await expect(draft.getByRole("status")).toContainText("kimásolta")
   expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe("4/5 – Playwright ellenőrzés")
-  await expect(page.locator("#velemenyek")).toContainText("Még nincs közzétett vélemény")
+  await expect(page.locator("#velemenyek")).not.toContainText("Playwright ellenőrzés")
 })
