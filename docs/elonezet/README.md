@@ -1,5 +1,7 @@
 # Képernyőképek
 
+Ügyfélvélemények · [Asztali nézet](velemenysav-1270.png) · [Mobilnézet](velemenysav-390.png)
+
 | Oldal | Asztali | Mobil |
 | --- | --- | --- |
 | [Főoldal](http://127.0.0.1:3030/) | [1440 px](desktop-full.jpg) | [390 px](mobile-full.jpg) |

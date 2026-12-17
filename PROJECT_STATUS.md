@@ -18,12 +18,18 @@ Elkészült a 11 oldalas, magyar nyelvű sablon. A sitemap feltételes részei i
 
 Közös rögzített fejléc, mobilmenü és lábléc minden oldalon. A Munkáink és az Árak menüpont a mintatartalommal is elérhető. A települések a főoldalon maradtak. A gázszivárgási hivatkozás az [MVM hibabejelentő listájára](https://www.mvmnext.hu/foldgaz/Egyetemes-Szolgaltatas/Ugyintezes/ugyfelkapcsolat/gazszivargas-bejelentes) mutat. A mellette lévő űrlap tervezett gázszereléshez használható.
 
+## Ügyfélvélemények
+
+A [CorePlumb mintája](https://plumbers-template.framer.website/) alapján kilenc oldalon két ellentétes irányú, folyamatos véleménysáv fut. Az egérmutató alatti sor megáll, a szünet gomb mindkét sort vezérli. Csökkentett mozgás mellett a sorok kézzel görgethetők. Az [összes vélemény oldalán](http://127.0.0.1:3030/velemenyek) ugyanezek a kártyák álló rácsban olvashatók.
+
+A nyolc mintavéleményhez tartozó portrék a portrek.webp képen vannak. A portrait mező balról jobbra, soronként, nullától számozva jelöli a képet. Nyolcnál kevesebb bejegyzésnél a közös szakasz is álló rácsra vált. [Asztali kép](docs/elonezet/velemenysav-1270.png) · [Mobilkép](docs/elonezet/velemenysav-390.png)
+
 ## Tartalomcsere és élesítés
 
 - **[app/content.ts](app/content.ts)** – cégnév, hivatalos név, cím, e-mail, fogadási idő, települések, várható kiszállás, garancia, jogosultságok. A működő nyilvános telefonszámot a helyi `.env.local` fájlban a `NEXT_PUBLIC_PHONE` változóval lehet beállítani, majd újraindítani vagy újraépíteni az alkalmazást. Minta esetén a hívás gomb csak tájékoztatást ad.
 - **Szolgáltatások** – az előnézet a három fő kategóriát használja. A vállalt munkák, képesítések, SOS elérhetőség, folyamatok és válaszok szakmai ellenőrzése szükséges. A részleteket az [app/service-details.ts](app/service-details.ts) tartalmazza. A történet és a munkatársak a [Rólunk oldalon](app/rolunk/page.tsx) cserélhetők.
 - **Árak** – az app/content.ts prices és pricingFactors listái, valamint a [közös árblokk](components/home-sections.tsx) kiszállási, minimumdíj- és felármezői várnak tényleges összegekre és az adózás, a munkadíj, az anyagköltség és a garancia pontos feltételeire.
-- **Vélemények és fotók** – az app/content.ts reviews és workExamples tömbjei fiktív minták. Az átlag a mintákból számolódik. Csak engedélyezett ügyfélidézetekkel, valós munkákkal és saját fotókkal élesíthető. A 13 [WebP-illusztráció](public/kepek) a beépített ImageGennel készült, a [képpromptok](docs/kepek.md) elmentve. A furgonon is szerepel a mintanév. Jóváhagyás után az érintett mintajelöléseket és az előnézeti láblécszöveget is frissíteni kell.
+- **Vélemények és fotók** – az app/content.ts reviews és workExamples tömbjei fiktív minták. Az átlag a mintákból számolódik. Csak engedélyezett ügyfélidézetekkel, valós munkákkal és saját fotókkal élesíthető. A 14 [WebP-illusztráció](public/kepek) a beépített ImageGennel készült, a [képpromptok](docs/kepek.md) elmentve. A furgonon is szerepel a mintanév. Jóváhagyás után az érintett mintajelöléseket és az előnézeti láblécszöveget is frissíteni kell.
 - **Kapcsolat** – a szolgáltatásoldali rövid űrlap átadja a helyszínt és a leírást a részletes űrlapnak. A főoldali projektválasztó, a munkakártyák és a településválasztó is előtölt. Jelenleg a böngészőben lehet másolni a piszkozatokat. Nincs feltöltés, üzenetküldés vagy véleményközzététel. Szükséges a fogadó rendszer, címzett, szerveroldali ellenőrzés, visszaélés elleni védelem és a kézbesítési próba. Fotómezőt a csatolmánykezelés bekötésekor kell felvenni.
 - **Adatkezelés** – a [tervezet](app/adatkezeles/page.tsx) kitöltendő a végleges folyamatok, adatkezelő, szolgáltatók és kapcsolattartók szerint. A jogi szöveg és a tényleges adatkezelés jóváhagyása még hiányzik.
 - **Közzététel** – domain, tárhely, végleges márka és tartalom, éles ellenőrzés, majd az indexelési tiltás feloldása. Az éles telepítéshez külön engedély szükséges. A két eredeti Markdown-forrás változatlanul a munkamappában maradt.
@@ -41,7 +47,7 @@ npm run dev -- --hostname 127.0.0.1 --port 3030
 
 Külön terminálban futtatható az `npm run check`, az `npm run build` és az `npm test -- --workers=2`. A Playwright szükség esetén elindítja a fejlesztői szervert. Friss képernyőképek minden útvonalról a test-results könyvtárban készülnek. A fizikai készüléken, valódi telefonszámmal és éles fogadó rendszerrel végzett ellenőrzés még hátravan.
 
-Az utolsó ellenőrzéskor a TypeScript és a build hibamentes volt, mind a 44 Playwright-teszt sikerült. A [képernyőképek jegyzéke](docs/elonezet/README.md) mind a 11 oldal asztali és mobilnézetét tartalmazza. A teszt ellenőrzi a szakaszok sorrendjét, a képek betöltését, a vízszintes túlfutást, a belső útvonalakat, a GYIK-et, a mobilmenüt, a véleménylapozót és az előtöltést. Lassabb betöltésnél a gombok idő előtti kattintása újratöltést okozott, ezt a ClientButton komponens javítja.
+Az utolsó ellenőrzéskor a TypeScript és a build hibamentes volt, a végleges futásban mind a 46 Playwright-teszt sikerült. Az első futásnál a mobilos munkakártya egyszer üresen hagyta az ajánlatkérő szolgáltatásmezőjét, az ismétléskor ez nem jelentkezett. A [képernyőképek jegyzéke](docs/elonezet/README.md) mind a 11 oldal asztali és mobilnézetét tartalmazza. A teszt ellenőrzi a szakaszok sorrendjét, a képek betöltését, a vízszintes túlfutást, a belső útvonalakat, a GYIK-et, a mobilmenüt, a véleménysávok irányát, megállítását és a csökkentett mozgást és az előtöltést. Lassabb betöltésnél a gombok idő előtti kattintása újratöltést okozott, ezt a ClientButton komponens javítja.
 
 ## Források
 
