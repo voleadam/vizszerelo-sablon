@@ -101,7 +101,7 @@ export function QuickQuote() {
   function proceed(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!validate(["service", "town"])) return focusError(event.currentTarget)
-    location.hash = "kapcsolat"
+    location.hash = "ajanlat"
     document.getElementById("quote-contact")?.focus({preventScroll: true})
   }
   return <>
@@ -113,6 +113,30 @@ export function QuickQuote() {
       <button className="button"><ButtonContent>Tovább</ButtonContent></button>
     </form>
   </>
+}
+
+export function TownPicker({towns}: {towns: string[]}) {
+  const { fields, change, validate, errors } = useQuote()
+  function proceed(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!validate(["town"])) return focusError(event.currentTarget)
+    location.hash = "ajanlat"
+    document.getElementById(fields.service ? "quote-contact" : "quote-service")?.focus({preventScroll:true})
+  }
+  return <form className="town-picker" aria-label="Kiszállási helyszín" onSubmit={proceed} noValidate>
+    {towns.length > 0 && <div className="town-list">
+      {towns.map(town => <button key={town} type="button" aria-pressed={fields.town === town}
+        onClick={() => change("town",town)}>{town}</button>)}
+    </div>}
+    <label htmlFor="town">Település, kerület</label>
+    <div className="town-row">
+      <input id="town" required maxLength={160} autoComplete="address-level2" value={fields.town}
+        aria-invalid={!!errors.town} aria-describedby={errors.town ? "town-error" : undefined}
+        onChange={event => change("town",event.target.value)} />
+      <button className="button"><ButtonContent>Az ajánlatkérőhöz</ButtonContent></button>
+    </div>
+    {errors.town && <span className="error" id="town-error">{errors.town}</span>}
+  </form>
 }
 
 export function Choice({title, children, className}: {title: string; children: ReactNode; className: string}) {

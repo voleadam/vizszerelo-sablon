@@ -56,7 +56,7 @@ header .wrap { height: 86px; }
 .logo { display: inline-flex; align-items: center; color: #082954; font-weight: 800; font-size: 37px; letter-spacing: -.069em; line-height: 1.1; gap: 7px; }
 .logo svg { width: .56em; height: .87em; }
 header nav { display: contents; }
-header nav div { display: flex; gap: clamp(20px, 2.4vw, 40px); font-weight: 650; }
+header nav div { display: flex; gap: clamp(16px, 2vw, 32px); font-weight: 650; }
 nav a:not(.button), .back { transition: color .18s; }
 nav a:not(.button):hover,.back:hover { color: #044fb0; }
 header .button { font-size: 15px; min-height: 44px; padding: 6px 6px 6px 16px; }
@@ -67,7 +67,7 @@ header .button-icon { width: 32px; height: 32px; }
 .sky { background: linear-gradient(180deg, #a8ebff55, #e7fbffac 48%), url(/kepek/hero.webp) center top / 100% 300% no-repeat; }
 .hero { overflow: hidden; }
 .intro { text-align: center; position: relative; z-index: 1; padding-top: clamp(130px, 10.4vw, 160px); }
-.location { display: inline-flex; color: white; align-items: center; gap: 9px; background: var(--color-navy); padding: 4px 13px 4px 4px; font-size: 14px; font-weight: 600; border-radius: 50px; margin-bottom: 21px; }
+.location { display: inline-flex; color: white; align-items: center; gap: 9px; background: var(--color-navy); padding: 4px 13px 4px 4px; font-size: 14px; font-weight: 600; border-radius: 50px; }
 .location span { width: 31px; height: 26px; border-radius: 22px; background: var(--color-blue); }
 .location > svg { transition: transform .18s; }
 .location:hover > svg { transform: translateY(2px); }
@@ -104,10 +104,8 @@ header .button-icon { width: 32px; height: 32px; }
 .project .circle { background: var(--color-mist); top: 17px; right: 17px; }
 
 /* Kapcsolat */
-.area { display: flex; gap: 24px; align-items: center; margin-bottom: 34px; }
-.area h2, .quote h3 { font-size: 28px; }
-.area p { margin-top: 6px; max-width: 600px; }
-.area .button { margin-left: auto; }
+.area h2 { font-size: clamp(28px, 2.7vw, 38px); }
+.quote h3 { font-size: 28px; }
 .contact { grid-template-columns: 2fr 3fr; }
 .contact > div, .quote { padding: clamp(26px, 3.4vw, 52px); }
 .contact .dark p { max-width: 355px; }
@@ -148,6 +146,61 @@ details p { padding: 0 24px 24px; }
 .bottom { padding: 56px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; font-weight: 600; }
 .bottom .logo { font-size: 30px; }
 
+/* Értékelések */
+.hero-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 21px; }
+.rating-link { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 13px; border-radius: 50px; background: #ffffffc4; color: var(--color-navy); font-size: 14px; font-weight: 650; }
+.rating-link:hover { background: white; }
+.rating-link svg:first-child { color: var(--color-blue); }
+.feedback, .pricing { display: grid; grid-template-columns: 2fr 3fr; gap: 7%; }
+.feedback { padding-bottom: var(--gap); align-items: center; }
+.feedback > div:first-child p:not(.tag) { margin-top: 16px; }
+.review-panel, .review-draft { display: grid; gap: 18px; padding: clamp(22px, 3vw, 42px); }
+.review-draft legend, .review-panel blockquote, .score { font-size: clamp(21px, 1.8vw, 26px); font-weight: 650; line-height: 1.3; letter-spacing: -.035em; }
+.review-panel svg, .score { color: var(--color-blue); }
+.review-panel button svg { color: white; }
+.review-panel blockquote { margin-block: 20px; }
+.review-draft button { justify-self: start; }
+.review-draft [role=status]:empty { display: none; }
+.stars { display: flex; margin-top: 10px; margin-left: -8px; color: var(--color-blue); }
+.stars label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
+.stars input { position: absolute; inset: 0; height: 100%; opacity: 0; cursor: pointer; }
+.stars svg { pointer-events: none; }
+.stars label:has(:focus-visible) { outline: 2px solid; border-radius: 8px; }
+.stars label:hover svg { transform: scale(1.12); }
+
+/* Munkák és kiszállás */
+.gallery { padding-bottom: var(--gap); }
+.gallery h2 { max-width: 700px; margin-bottom: clamp(24px, 3vw, 44px); }
+.work-card .photo img { aspect-ratio: 1.4; }
+.work-card h3 { font-size: clamp(20px, 1.75vw, 24px); }
+.caption { position: absolute; top: 24px; left: 24px; background: white; border-radius: 24px; padding: 7px 12px; font-size: 13px; font-weight: 650; }
+.area { display: grid; grid-template-columns: auto 1fr 1.25fr; gap: 24px; align-items: center; border-radius: var(--radius); padding: clamp(30px, 4vw, 56px); }
+.area > .tile { align-self: start; }
+.area .tag { margin-bottom: 10px; }
+.town-picker { min-width: 0; }
+.town-picker label { display: block; font-size: 15px; margin-bottom: 9px; }
+.town-list, .town-row { display: flex; gap: 10px; }
+.town-list { flex-wrap: wrap; margin-bottom: 18px; }
+.town-list button { background: #ffffff24; padding: 8px 14px; border-radius: 12px; }
+.town-list [aria-pressed=true] { background: white; color: var(--color-navy); }
+.town-row input { color: var(--color-ink); min-width: 0; }
+.town-picker .error { color: #ffcdca; }
+
+/* Árak és bemutatkozás */
+.pricing .button, .about .button { margin-top: 26px; }
+.pricing dt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 22px; font-weight: 650; letter-spacing: -.03em; }
+.pricing strong { color: var(--color-blue); }
+.pricing dd { margin-top: 8px; color: var(--color-muted); line-height: 1.56; }
+.pricing dl > div + div { border-top: 1px solid #dfe5ec; margin-top: 22px; padding-top: 22px; }
+.about { align-items: center; border-bottom: 1px solid #dfe5ec; }
+.about img { border-radius: var(--radius); width: 100%; }
+.about p + p { margin-top: 15px; }
+.bottom nav { display: grid; grid-template-columns: repeat(5, auto); gap: 14px clamp(14px, 1.8vw, 28px); }
+@media (max-width: 1140px) {
+  .bottom nav { grid-template-columns: repeat(3, auto); }
+  .town-row { flex-direction: column; }
+}
+
 @media (max-width: 990px) {
   html { scroll-padding-top: 84px; }
   header .wrap { height: 72px; }
@@ -164,6 +217,8 @@ details p { padding: 0 24px 24px; }
   .tile { width: 40px; height: 40px; }
   .project-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .split { gap: 4%; }
+  .area { grid-template-columns: 1fr 1fr; }
+  .area > .tile { display:none; }
   .contact, .faq { grid-template-columns: 1fr 1.4fr; }
   .service h3, .service p { margin-inline: 5px; }
   .pair { grid-template-columns: 1fr; }
@@ -179,6 +234,9 @@ details p { padding: 0 24px 24px; }
   .highlights { flex-direction: column; align-items: flex-start; padding-block: 26px; font-size: 16px; }
   .highlights a { gap: 15px; }
   .frame { padding: 7px; gap: 7px; border-radius: calc(var(--radius) + 7px); }
+  .area, .feedback, .pricing { grid-template-columns: 1fr; gap: 28px; }
+  .area { padding: 26px 20px; }
+  .about img { order: 2; }
   .service-grid,.contact,.faq,.split { grid-template-columns: 1fr; }
   .faq,.split { gap: 32px; }
   .service { padding-bottom: 22px; }
@@ -186,10 +244,6 @@ details p { padding: 0 24px 24px; }
   .service h3 { margin-top: 17px; font-size: 25px; }
   .photo img { aspect-ratio: 1.5; }
   .meeting { aspect-ratio: 1.2; }
-  .area { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; }
-  .area .button { margin-left: 0; grid-column: 2; justify-self: start; }
-  .area h2 { font-size: 25px; }
-  .area p { margin-top: 12px; }
   .quote,.contact > div { padding: 28px 20px; }
   .contact h2 { font-size: 30px; }
   .project { padding: 18px 13px; font-size: 16px; overflow-wrap: anywhere; }
@@ -202,6 +256,8 @@ details p { padding: 0 24px 24px; }
   .bottom nav { display: grid; grid-template-columns: auto auto; gap: 18px; }
 }
 @media (max-width: 600px) {
+  .location, .rating-link { font-size: 13px; gap: 5px; padding-right: 9px; }
+  .rating-link { padding-left: 9px; }
   .actions { display: grid; grid-template-columns: minmax(0,1fr); max-width: 340px; }
   .actions > .button { width: 100%; }
   .quick:not([hidden]) { grid-template-columns: 1fr; }
@@ -215,8 +271,9 @@ details p { padding: 0 24px 24px; }
   :root { --edge: 16px; }
   .quote,.contact > div { padding: 22px 14px; }
   .button { font-size: 15px; gap: 10px; }
-  .area .button { grid-column: 1 / -1; }
   h2 { font-size: 30px; }
+  .hero-links a > svg:last-child { display: none; }
+  .review-draft { padding-inline: 14px; }
   .project-grid { grid-template-columns: 1fr; }
   .project { display: flex; align-items: center; gap: 14px; }
   .project > svg { margin-bottom: 0; }

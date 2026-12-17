@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { ArrowDown, CalendarDays, ClipboardList, MapPin, MessageCircle, PhoneCall, Plus, Ruler, Wrench } from "lucide-react"
 import { Header } from "@/components/header"
+import { About, Pricing, RatingLink, ServiceArea, Testimonials, WorkGallery } from "@/components/home-sections"
 import { Call } from "@/components/call"
 import { ButtonContent, Logo, Tag } from "@/components/ui"
 import { Choice, ProjectPicker, QuickQuote, QuoteForm, QuoteProvider } from "@/components/quote"
@@ -13,13 +14,16 @@ export const metadata = {
 }
 
 function Hero() {
-  return <section className="hero sky" aria-labelledby="headline">
+  return <section className="hero sky" id="nyito" aria-labelledby="headline">
     <div className="intro wrap">
-      <a className="location" href="#kiszallas">
-        <span><MapPin size={16}/></span>
-        {company.towns.length ? company.towns.slice(0, 2).join(", ") : "Kiszállási terület"}
-        <ArrowDown size={15}/>
-      </a>
+      <div className="hero-links">
+        <a className="location" href="#kiszallas">
+          <span><MapPin size={16}/></span>
+          {company.towns.length ? company.towns.slice(0, 2).join(", ") : "Kiszállási terület"}
+          <ArrowDown size={15}/>
+        </a>
+        <RatingLink />
+      </div>
       <h1 id="headline">Víz-, gáz- és fűtésszerelés</h1>
       <p>Ha szivárog a víz vagy hideg marad a radiátor, hívjon minket. Felújításhoz töltse ki az ajánlatkérőt.</p>
       <div className="actions"><Call /><QuickQuote /></div>
@@ -32,17 +36,17 @@ function Hero() {
 
 const highlights = [
   { icon: PhoneCall, text: "Telefonos hibabejelentés", href: "#kapcsolat" },
-  { icon: ClipboardList, text: "Ajánlatkérés felújításhoz", href: "#tervezes" },
+  { icon: ClipboardList, text: "Munkadíj és anyagköltség", href: "#arak" },
   { icon: CalendarDays, text: "Kiszállás egyeztetéssel", href: "#kiszallas" },
 ]
 
 function Services() {
   return <>
-    <div className="highlights wrap">
+    <section className="highlights wrap" id="elonyok" aria-label="Előnyök és tudnivalók">
       {highlights.map(({icon: Icon, text, href}) => <a href={href} key={href}>
         <span className="tile"><Icon size={21}/></span>{text}
       </a>)}
-    </div>
+    </section>
     <section className="wrap section" id="szolgaltatasok">
       <div className="center">
         <Tag>Szolgáltatások</Tag>
@@ -98,13 +102,6 @@ function Planning() {
 
 function Contact() {
   return <div className="wrap">
-    <section id="kiszallas" className="area">
-      <span className="tile"><MapPin /></span>
-      <div><h2>Kiszállási terület</h2>
-        <p>{company.towns.length ? company.towns.join(", ") : "Írja meg, melyik településre kér szerelőt. Ha van kerület, azt is adja meg."}</p>
-      </div>
-      <a href="#ajanlat" className="button navy"><ButtonContent>Megadom a helyszínt</ButtonContent></a>
-    </section>
     <section id="kapcsolat" className="contact frame">
       <div className="dark">
         <Tag>Kapcsolat</Tag>
@@ -132,14 +129,19 @@ function Questions() {
 
 function Footer() {
   return <footer className="wrap">
-    <div className="sky final">
+    <section className="sky final" id="felujitas">
       <h2>Fürdőszobát újít fel?</h2>
       <p>Írja meg, mi kerül új helyre, és mikorra tervezi a bontást.</p>
       <a className="button navy" href="#tervezes"><ButtonContent>Munka kiválasztása</ButtonContent></a>
-    </div>
+    </section>
     <div className="bottom">
       <Logo />
-      <nav aria-label="Lábléc" className="flex flex-wrap gap-6">{links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav>
+      <nav aria-label="Lábléc">
+        {links.concat([
+          ["Ügyfélvélemények", "#velemenyek"], ["Egyeztetés", "#egyeztetes"],
+          ["Projektválasztó", "#tervezes"], ["Munkáink", "#munkaink"], ["Árak", "#arak"],
+        ]).map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+      </nav>
       <a href="#kezdolap" className="back">Az oldal tetejére <ArrowDown className="rotate-180" size={16}/></a>
     </div>
   </footer>
@@ -153,9 +155,14 @@ export default function Home() {
       <QuoteProvider>
         <Hero />
         <Services />
+        <Testimonials />
         <Planning />
+        <WorkGallery />
+        <ServiceArea />
+        <Pricing />
         <Contact />
       </QuoteProvider>
+      <About />
       <Questions />
     </main>
     <Footer />
