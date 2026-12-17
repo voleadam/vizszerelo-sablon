@@ -2,7 +2,7 @@ import Image from "next/image"
 import { ArrowDown, MapPin, MessageSquareText, Star } from "lucide-react"
 import { company, prices, pricingFactors, reviews, workExamples } from "@/app/content"
 import { Choice, TownPicker } from "./quote"
-import { TickerControl } from "./reviews"
+import { TickerControl } from "./ticker-control"
 import { ButtonContent, Tag } from "./ui"
 
 const average = reviews.length
@@ -51,7 +51,7 @@ export function Testimonials({service}: {service?: string}) {
       </div> : items.map(item => <ReviewCard key={item.author} review={item}/>)}
     </div>)}
     <div className="review-actions">
-      {animated && <TickerControl/>}
+      {animated && <TickerControl label="Vélemények" />}
       <a className="text-link" href="/velemenyek">Összes vélemény →</a>
     </div>
   </section>

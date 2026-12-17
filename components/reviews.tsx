@@ -2,7 +2,7 @@
 
 import {ClientButton} from "./client-button"
 
-import { Copy, Pause, Play, Star } from "lucide-react"
+import { Copy, Star } from "lucide-react"
 import { useState, type FormEvent } from "react"
 import { ButtonContent } from "./ui"
 
@@ -47,14 +47,4 @@ export function ReviewDraft() {
     <ClientButton className="button navy"><ButtonContent icon={<Copy />}>Vélemény másolása</ButtonContent></ClientButton>
     <p role="status">{notice}</p>
   </form>
-}
-
-export function TickerControl() {
-  const [paused, setPaused] = useState(false)
-  const Icon = paused ? Play : Pause
-  return <ClientButton type="button" className="ticker-control" data-paused={paused}
-    aria-label={paused ? "Vélemények folytatása" : "Vélemények megállítása"}
-    onClick={() => setPaused(!paused)}>
-    <Icon size={16} fill="currentColor" />
-  </ClientButton>
 }

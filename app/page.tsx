@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { ArrowDown, MapPin, MessageCircle, Ruler, Wrench } from "lucide-react"
-import { Benefits, Contact, FinalCTA, Questions, ServiceCards } from "@/components/sections"
+import { Contact, FinalCTA, Questions, ServiceCards } from "@/components/sections"
+import { BenefitsTicker } from "@/components/benefits-ticker"
 import { About, Pricing, RatingLink, ServiceArea, Testimonials, WorkGallery } from "@/components/home-sections"
 import { Call } from "@/components/call"
 import { ButtonContent, Tag } from "@/components/ui"
@@ -73,7 +74,7 @@ export default function Home() {
   return <main id="tartalom">
     <QuoteProvider>
       <Hero />
-      <Benefits />
+      <BenefitsTicker />
       <ServiceCards />
       <Testimonials />
       <Planning />

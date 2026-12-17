@@ -1,0 +1,115 @@
+.strip {
+  display: grid;
+  grid-template-columns: 270px 1px minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  padding-block: 32px;
+  border-bottom: 1px solid #e6e6e6;
+  letter-spacing: -.01em;
+}
+
+.strip p {
+  grid-column: 1;
+  grid-row: 1;
+  color: #595959;
+  font-weight: 450;
+  text-wrap: pretty;
+  line-height: 1.4;
+}
+
+.strip::before {
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  height: 48px;
+  background: #e6e6e6;
+}
+
+.ticker { position: relative; }
+.window {
+  overflow: clip;
+  mask-image: linear-gradient(90deg, transparent, black 12.5%, black 87.5%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 50s linear -1.1s infinite;
+}
+
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+.track ul {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding-right: 48px;
+  min-height: 48px;
+}
+
+.track li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #141414;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 550;
+}
+
+.track span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #2176ec;
+  color: white;
+}
+
+.control {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  border-radius: 8px;
+}
+
+.control svg {
+  background: white;
+  color: var(--color-blue);
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.control:is(:focus-visible, [data-paused=true]) svg { opacity: 1; }
+.ticker:has([data-paused=true]) .track { animation-play-state: paused; }
+
+@media (hover: hover) {
+  .control:hover svg { opacity: 1; }
+}
+
+@media (max-width: 1199px) {
+  .strip p { font-size: 15px; }
+  .track li { font-size: 17px; }
+}
+
+@media (max-width: 760px) {
+  .strip { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 24px; }
+  .strip::before { display: none; }
+  .strip p { font-size: 14px; }
+  .track li { font-size: 16px; }
+  .track { animation-delay: -6s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control, .track ul[aria-hidden=true] { display: none; }
+  .window { mask-image: none; }
+  .track { animation: none; width: auto; }
+  .track ul { flex-wrap: wrap; gap: 16px 32px; padding: 0; }
+}
