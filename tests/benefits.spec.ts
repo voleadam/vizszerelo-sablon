@@ -8,9 +8,12 @@ test("A főoldali előnysáv leírása áll, az ikonok balra futnak és megáll�
   await expect(strip.getByRole("listitem")).toHaveCount(6)
   await page.evaluate(() => document.fonts.ready)
   const text = strip.locator("p")
-  const intro = await text.boundingBox()
-  const ticker = await control.boundingBox()
-  if (!intro || !ticker) throw new Error("Hiányzik az előnysáv vagy a leírás.")
+  // A horgonylinkre görgetés közben is ugyanabban a képkockában mérjünk.
+  const [intro, ticker] = await strip.locator("p, button").evaluateAll(elements =>
+    elements.map(el => {
+      const {x, y, width, height} = el.getBoundingClientRect()
+      return {x, y, width, height}
+    }))
   if (isMobile) expect(intro.y + intro.height).toBeLessThan(ticker.y)
   else expect(intro.x + intro.width).toBeLessThan(ticker.x)
 
