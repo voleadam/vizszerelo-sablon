@@ -5,7 +5,7 @@
 - A megosztott komponenseket és adatokat egy helyen tartsd. Külső bekötéshez a titkok szerveroldali környezeti változóba kerüljenek. Személyes adat ne kerüljön naplóba vagy URL-be.
 - Beküldési sikert csak a fogadó rendszer visszaigazolása után mutass. Ellenőrizd a magyar hibaüzeneteket, a billentyűzetes használatot, a mobilos és asztali nézetet.
 - Használd az npm zárolófájlt. Átadás előtt futtasd az npm run check, npm run build és npm test parancsokat.
-- A saját változtatásokat külön, érthető angol üzenetű commitokba rendezd. Push, merge, destruktív Git-művelet vagy éles telepítés előtt kérj külön jóváhagyást.
+- A saját változtatásokat külön, érthető angol üzenetű commitokba rendezd. A felhasználó kérésére minden módosítással járó feladat végén, sikeres ellenőrzés után töltsd fel a feladathoz tartozó commitokat az origin/main ágra normál push művelettel, majd ellenőrizd a távoli commit azonosítóját. Merge, force push, más destruktív Git-művelet vagy éles telepítés előtt kérj külön jóváhagyást.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
