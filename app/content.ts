@@ -40,17 +40,23 @@ export const questions = [
 
 export type Review = {
   service: string
+  portrait: number
   author: string
   job: string
   text: string
   stars: 1 | 2 | 3 | 4 | 5
 }
 
-// Fiktív szövegek a lapozó bemutatásához. Az oldalon mindenhol mintaként jelölendők.
+// Fiktív szövegek a véleménysáv bemutatásához. Az oldalon mindenhol mintaként jelölendők.
 export const reviews: Review[] = [
-  {service: "Vízszerelés", author: "Minta Anna", job: "Csaptelepcsere", stars: 5, text: "A mosogató alatt minden reggel állt egy kis víz. A csere után együtt engedtük tele a medencét, hogy lássuk, száraz marad-e a szekrény."},
-  {service: "Fűtésszerelés", author: "Minta Tamás", job: "Radiátorcsere", stars: 4, text: "Az ablak alá alacsonyabb radiátort szerettünk volna. Még a rendelés előtt kiderült, hogy az újhoz a csövet is arrébb kell vinni."},
-  {service: "Gázszerelés", author: "Minta Júlia", job: "Gázkészülék cseréje", stars: 5, text: "Már az első telefon előtt felírtam a régi készülék típusát. A helyszínen átbeszéltük, mi fér el a konyhaszekrény mellett."},
+  {service: "Vízszerelés", portrait: 0, author: "Varga Anna", job: "Csaptelepcsere", stars: 5, text: "A mosogató alatt minden reggel állt egy kis víz. A csere után együtt engedtük tele a medencét, hogy lássuk, száraz marad-e a szekrény."},
+  {service: "Fűtésszerelés", portrait: 1, author: "Kiss Tamás", job: "Radiátorcsere", stars: 4, text: "Az ablak alá alacsonyabb radiátort szerettünk volna. Még a rendelés előtt kiderült, hogy az újhoz a csövet is arrébb kell vinni."},
+  {service: "Gázszerelés", portrait: 2, author: "Szabó Júlia", job: "Gázkészülék cseréje", stars: 5, text: "Már az első telefon előtt felírtam a régi készülék típusát. A helyszínen átbeszéltük, mi fér el a konyhaszekrény mellett."},
+  {service: "Vízszerelés", portrait: 3, author: "Sipos Gábor", job: "WC-tartály", stars: 5, text: "Egész éjjel csorgott a víz a tartályból. Elég volt egy szelepet kicserélni, és végre csend van a lakásban."},
+  {service: "Fűtésszerelés", portrait: 4, author: "Farkas Katalin", job: "Fűtésjavítás", stars: 5, text: "A gyerekszobában mindig két fokkal hidegebb volt, mint a nappaliban. A beállítás óta mindkét szobában egyformán meleg van."},
+  {service: "Vízszerelés", portrait: 5, author: "Tóth Péter", job: "Lefolyócsere", stars: 5, text: "A régi szifontól alig fért el valami a mosdó alatt. Az újat hátrébb tették, így már a felső fiókot is be tudjuk tolni."},
+  {service: "Gázszerelés", portrait: 6, author: "Simon Réka", job: "Tűzhelycsere", stars: 5, text: "A költözés napjára beszéltük meg a tűzhely bekötését. Érkezés előtt telefonáltak, estére már az új konyhában főztünk."},
+  {service: "Vízszerelés", portrait: 7, author: "Bíró András", job: "Fürdőfelújítás", stars: 5, text: "Kádról zuhanyzóra váltottunk. Még burkolás előtt megmutatták, hová kerül a csap, így egy kicsit feljebb kérhettük."},
 ]
 
 export const workExamples = [

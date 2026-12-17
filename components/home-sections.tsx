@@ -2,7 +2,7 @@ import Image from "next/image"
 import { ArrowDown, MapPin, MessageSquareText, Star } from "lucide-react"
 import { company, prices, pricingFactors, reviews, workExamples } from "@/app/content"
 import { Choice, TownPicker } from "./quote"
-import { ReviewPanel } from "./reviews"
+import { TickerControl } from "./reviews"
 import { ButtonContent, Tag } from "./ui"
 
 const average = reviews.length
@@ -20,21 +20,40 @@ export function RatingLink() {
   </a>
 }
 
+export function ReviewCard({review}: {review: typeof reviews[number]}) {
+  const position = (review.portrait % 3) * 50 + "% " + Math.floor(review.portrait / 3) * 50 + "%"
+  return <figure className="review-card">
+    <div role="img" aria-label={review.stars + " csillag az 5-ből"} className="review-stars">
+      {[1,2,3,4,5].map(i => <Star key={i} size={14} fill={i <= review.stars ? "currentColor" : "none"} />)}
+    </div>
+    <blockquote>{review.text}</blockquote>
+    <figcaption>
+      <span className="review-photo" style={{backgroundPosition:position}} />
+      <div><strong>{review.author}</strong><small>Mintavélemény · {review.job}</small></div>
+    </figcaption>
+  </figure>
+}
+
 export function Testimonials({service}: {service?: string}) {
   const ordered = service ? [...reviews].sort((a,b) => Number(b.service === service) - Number(a.service === service)) : reviews
-  return <section id="velemenyek" className="wrap feedback">
-    <div>
-      <Tag>Ügyfélvélemények</Tag>
-      <h2>Ügyfeleink tapasztalatai</h2>
-      {average
-        ? <p className="score">{average} / 5 · {reviews.length} mintavélemény</p>
-        : <>
-          <p>Írja meg, mit javítottunk, és mi az, amin legközelebb változtatna.</p>
-          <p className="note">Még nincs közzétett vélemény.</p>
-        </>}
+  const split = Math.ceil(ordered.length / 2)
+  const animated = ordered.length >= 8
+  const rows = animated ? [ordered.slice(0,split), ordered.slice(split)] : [ordered]
+  return <section id="velemenyek" className="wrap testimonials" aria-labelledby="review-title">
+    <p className="review-label">Ügyfélvélemények</p>
+    <h2 id="review-title">Rólunk mondták</h2>
+    <p>{ordered.length ? "Tapasztalatok a kisebb javításoktól a teljes fürdőszoba felújításáig." : "Még nincs közzétett vélemény."}</p>
+    {rows.map((items,index) => <div key={index} className={animated ? "ticker" : "review-grid"}>
+      {animated ? <div className="ticker-track" style={{animationDuration: items.length * 36.6 + "s"}}>
+        {[false,true].map(copy => <div className="ticker-group" key={String(copy)} aria-hidden={copy}>
+          {items.map(item => <ReviewCard key={item.author} review={item}/>)}
+        </div>)}
+      </div> : items.map(item => <ReviewCard key={item.author} review={item}/>)}
+    </div>)}
+    <div className="review-actions">
+      {animated && <TickerControl/>}
       <a className="text-link" href="/velemenyek">Összes vélemény →</a>
     </div>
-    <div className="frame"><ReviewPanel items={ordered}/></div>
   </section>
 }
 

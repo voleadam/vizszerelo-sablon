@@ -2,9 +2,8 @@
 
 import {ClientButton} from "./client-button"
 
-import { ArrowLeft, ArrowRight, Copy, Quote, Star } from "lucide-react"
+import { Copy, Pause, Play, Star } from "lucide-react"
 import { useState, type FormEvent } from "react"
-import type { Review } from "@/app/content"
 import { ButtonContent } from "./ui"
 
 export function ReviewDraft() {
@@ -50,23 +49,12 @@ export function ReviewDraft() {
   </form>
 }
 
-export function ReviewPanel({items}: {items: Review[]}) {
-  const [index, setIndex] = useState(0)
-  const review = items[index]
-  if (!review) return <ReviewDraft />
-  return <div className="review-panel">
-    <div aria-live="polite">
-      <Quote size={36}/>
-      <p className="score">{review.stars} / 5 <span className="sample">Mintavélemény</span></p>
-      <blockquote>{review.text}</blockquote>
-      <p>{review.author} · {review.job}</p>
-    </div>
-    {items.length > 1 && <div className="flex items-center gap-3">
-      <ClientButton className="tile" aria-label="Előző vélemény"
-        onClick={() => setIndex((index + items.length - 1) % items.length)}><ArrowLeft/></ClientButton>
-      {index + 1} / {items.length}
-      <ClientButton className="tile" aria-label="Következő vélemény"
-        onClick={() => setIndex((index + 1) % items.length)}><ArrowRight/></ClientButton>
-    </div>}
-  </div>
+export function TickerControl() {
+  const [paused, setPaused] = useState(false)
+  const Icon = paused ? Play : Pause
+  return <ClientButton type="button" className="ticker-control" data-paused={paused}
+    aria-label={paused ? "Vélemények folytatása" : "Vélemények megállítása"}
+    onClick={() => setPaused(!paused)}>
+    <Icon size={16} fill="currentColor" />
+  </ClientButton>
 }

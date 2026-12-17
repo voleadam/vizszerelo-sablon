@@ -152,11 +152,8 @@ details p { padding: 0 24px 24px; }
 .feedback, .pricing { display: grid; grid-template-columns: 2fr 3fr; gap: 7%; }
 .feedback { padding-bottom: var(--gap); align-items: center; }
 .feedback > div:first-child p:not(.tag) { margin-top: 16px; }
-.review-panel, .review-draft { display: grid; gap: 18px; padding: clamp(22px, 3vw, 42px); }
-.review-draft legend, .review-panel blockquote, .score { font-size: clamp(21px, 1.8vw, 26px); font-weight: 650; line-height: 1.3; letter-spacing: -.035em; }
-.review-panel svg, .score { color: var(--color-blue); }
-.review-panel button svg { color: white; }
-.review-panel blockquote { margin-block: 20px; }
+.review-draft { display: grid; gap: 18px; padding: clamp(22px, 3vw, 42px); }
+.review-draft legend { font-size: clamp(21px, 1.8vw, 26px); font-weight: 650; line-height: 1.3; letter-spacing: -.035em; }
 .review-draft button { justify-self: start; }
 .review-draft [role=status]:empty { display: none; }
 .stars { display: flex; margin-top: 10px; margin-left: -8px; color: var(--color-blue); }
@@ -275,4 +272,41 @@ details p { padding: 0 24px 24px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+}
+
+.testimonials { max-width: 1072px; padding-bottom: var(--gap); text-align: center; }
+.review-label { color: var(--color-blue); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+.testimonials h2 { font-size: clamp(32px,4vw,40px); font-weight: 800; margin-top: 6px; }
+.testimonials h2 + p { font-size: 14px; font-weight: 600; margin: 10px auto 36px; text-wrap: balance; }
+.review-grid { display: grid; gap: 24px; }
+.review-card { display: grid; gap: 16px; padding: 17px; border-radius: 14px; border: 1px solid #e0e8e8; text-align: left; background: white; font-size: 14px; }
+.review-stars { display: flex; color: #f9b222; }
+.review-stars svg { stroke-linejoin: miter; }
+.review-card blockquote { color: #596570; font-size: 15px; font-weight: 600; line-height: 1.45; letter-spacing: -.01em; }
+.review-card figcaption { display: flex; align-items: center; gap: 12px; align-self: end; }
+.review-card small { display: block; color: #68717b; font-size: 12px; }
+.review-photo { flex: none; width: 44px; height: 44px; border-radius: 50%; background: url(/kepek/portrek.webp) 0 0 / 300% 300%; }
+.ticker { overflow: clip; mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); }
+.ticker + .ticker { margin-top: 24px; }
+.ticker-track { display: flex; width: max-content; animation: reviews-scroll linear -11s infinite; }
+.ticker + .ticker .ticker-track { animation-direction: reverse; animation-delay: -12s; }
+.ticker-group { display: flex; align-items: center; gap: 24px; padding-right: 24px; }
+.ticker .review-card { width: min(342px, 84vw); }
+@keyframes reviews-scroll { to { transform: translateX(-50%); } }
+.review-actions { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 24px; font-size: 14px; }
+.ticker-control { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-mist); color: var(--color-blue); }
+.testimonials:has([data-paused=true]) .ticker-track { animation-play-state: paused; }
+@media (hover: hover) {
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .ticker { margin-inline: calc(-1 * var(--edge)); mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent); }
+  .ticker-track { animation-delay: -34.6s; translate: calc(50vw - min(171px, 42vw)) 0; }
+  .ticker + .ticker .ticker-track { animation-delay: -34.6s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker { overflow-x: auto; mask-image: none; scroll-snap-type: x mandatory; }
+  .ticker-track { animation: none; }
+  .ticker-group[aria-hidden=true], .ticker-control { display: none; }
+  .ticker .review-card { scroll-snap-align: start; }
 }

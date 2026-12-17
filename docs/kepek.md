@@ -53,3 +53,9 @@ A single realistic commercial editorial photo, 4:3 landscape frame. A Hungarian 
 ## radiator.webp
 
 A single realistic commercial editorial photo, 4:3 landscape frame. A Hungarian heating engineer with short brown hair and stubble wearing a plain navy polo kneeling beside a white steel panel radiator below a large window in a bright Central European apartment. He is examining the thermostat valve, carefully focused on it. Light oak flooring, clean warm tones, green trees outside, medium shot. Natural daylight, soft shadows, authentic textured materials, harmonious airy warm white and navy palette, stylish but real details, 50mm lens, beautiful rich color, professional home services editorial, subject centered in middle with room to crop to square. No text, graphics, logos, borders or watermark.
+
+## portrek.webp
+
+Fiktív portrék az ügyfélvéleményekhez, 3 × 3-as rácsban.
+
+Square contact sheet, exactly 3 columns by 3 rows, 9 equal square edge-to-edge headshot photographs with NO gutters, no text, no borders. Each tile is one different friendly ordinary Hungarian adult, head centered with shoulders, face fills 60% of tile, natural smiles, realistic casual candid profile photos with different light backgrounds. Top row: brunette woman 36 outdoors, grey-haired man 60 in blue shirt on grey, blonde woman 42 warm orange backdrop. Middle: dark-haired man 32 light background, grayscale lady 50, grayscale young man 28. Bottom: redhead woman 31 garden, smiling bearded man 46 white wall, older woman 65 short grey hair. Exact 3x3 regular grid.
