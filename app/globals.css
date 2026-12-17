@@ -314,9 +314,6 @@ details p { padding: 0 24px 24px; }
 @keyframes reviews-scroll { to { transform: translateX(-50%); } }
 .testimonials .text-link { margin-top: 24px; font-size: 14px; }
 .testimonials:focus-within .ticker-track { animation-play-state: paused; }
-@media (hover: hover) {
-  .ticker:hover .ticker-track { animation-play-state: paused; }
-}
 @media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
   .ticker { margin-inline: calc(-1 * var(--edge)); mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent); }
   .ticker-track { animation-delay: -34.6s; translate: calc(50vw - min(171px, 42vw)) 0; }
