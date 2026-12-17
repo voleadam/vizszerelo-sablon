@@ -72,7 +72,7 @@ test("Hívógombok és az előnézeti ablak",async({page})=>{
 test("Szolgáltatások és projektek előtöltése", async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"})
   await page.goto("/")
-  const cards = page.locator(".service,.project")
+  const cards = page.locator("#szolgaltatasok .service,.project")
   await expect(cards).toHaveCount(7)
   for(const card of await cards.all()){
     const title = await card.locator("h3, :scope > span:not(.circle)").innerText()
@@ -132,4 +132,62 @@ test("Sikertelen másoláskor megmarad a beírt szöveg", async({page})=>{
   await quote.locator("button").click()
   await expect(quote.getByRole("status")).toContainText("nem engedte a másolást")
   await expect(quote.locator("textarea")).toHaveValue("Szivárog a víz.")
+})
+
+test("Sitemap szerinti sorrend és új szakaszok", async ({page}) => {
+  await page.goto("/")
+  const ids = await page.locator("section").evaluateAll(sections => sections.map(section => section.id))
+  expect(ids).toEqual([
+    "nyito", "elonyok", "szolgaltatasok", "velemenyek", "egyeztetes", "tervezes",
+    "munkaink", "kiszallas", "arak", "kapcsolat", "rolunk", "gyik", "felujitas",
+  ])
+  await expect(page.locator("#arak dt")).toHaveCount(3)
+  await expect(page.locator("#rolunk img")).toBeVisible()
+  await page.locator("#rolunk a").click()
+  await expect(page.locator("#egyeztetes h2")).toBeInViewport()
+})
+
+test("A munkapéldák és a település együtt kerülnek az ajánlatkérőbe", async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"})
+  await page.goto("/#munkaink")
+  const work = page.locator(".work-card")
+  const services = ["Fürdőszoba-felújítás", "Konyha átalakítása", "Házépítés"]
+  for (const [index, service] of services.entries()) {
+    await expect(work.nth(index)).toContainText("Illusztráció")
+    await work.nth(index).click()
+    await expect(page.locator("#quote-service")).toHaveValue(service)
+  }
+  const area = page.getByRole("form", {name:"Kiszállási helyszín"})
+  await area.getByRole("button").click()
+  await expect(area.getByText("Adja meg a települést.")).toBeVisible()
+  await area.locator("input").fill("Tesztváros")
+  await area.getByRole("button").click()
+  await expect(page.locator("#quote-town")).toHaveValue("Tesztváros")
+  await expect(page.locator("#quote-service")).toHaveValue("Házépítés")
+  await expect(page.locator("#quote-contact")).toBeFocused()
+})
+
+test("Az értékelési piszkozat másolható és nem lesz belőle közzétett vélemény", async({page})=>{
+  await page.addInitScript(() => {
+    let clipboard = ""
+    Object.defineProperty(navigator, "clipboard", {value: {
+      writeText: async (value: string) => {clipboard = value},
+      readText: async () => clipboard,
+    }})
+  })
+  await page.goto("/")
+  await page.locator("#nyito").getByText("Értékelések").click()
+  const draft = page.getByRole("form",{name:"Vélemény írása"})
+  await expect(draft).toBeInViewport()
+  await draft.getByRole("button").click()
+  await expect(draft.getByRole("status")).toContainText("Válasszon csillagot")
+  await draft.getByLabel("3 csillag").check()
+  await expect(draft.getByLabel("3 csillag")).toBeChecked()
+  await draft.getByLabel("3 csillag").press("ArrowRight")
+  await expect(draft.getByLabel("4 csillag")).toBeChecked()
+  await draft.locator("textarea").fill("Playwright ellenőrzés")
+  await draft.getByRole("button").click()
+  await expect(draft.getByRole("status")).toContainText("kimásolta")
+  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe("4/5 – Playwright ellenőrzés")
+  await expect(page.locator("#velemenyek")).toContainText("Még nincs közzétett vélemény")
 })
