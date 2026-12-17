@@ -32,9 +32,15 @@ Az ikon, a cím és a rövid bevezető helyén rámutatásra, koppintásra, Ente
 
 [Asztali kép](docs/elonezet/szolgaltataskartyak-1340.png) · [Mobilkép](docs/elonezet/szolgaltataskartyak-390.png) · [Playwright-ellenőrzés](tests/service-cards.spec.ts)
 
+## Sötétkék kártyák
+
+Az egyeztetési, kiszállási, SOS- és kapcsolati blokkok, valamint a szolgáltatáskártyák hátoldalai közös SVG-hátteret használnak. A bal alsó és a jobb felső pontminta mérete a kártyához igazodik. [Asztali kép](docs/elonezet/pontminta-1270.png) · [Mobilkép](docs/elonezet/pontminta-390.png)
+
 ## Ügyfélvélemények
 
-A [CorePlumb mintája](https://plumbers-template.framer.website/) alapján kilenc oldalon két ellentétes irányú, folyamatos véleménysáv fut. Az egérmutató alatti sor megáll, a szünet gomb mindkét sort vezérli. Csökkentett mozgás mellett a sorok kézzel görgethetők. Az [összes vélemény oldalán](http://127.0.0.1:3030/velemenyek) ugyanezek a kártyák álló rácsban olvashatók.
+A „Rólunk mondták” szakaszból kikerült a leállítógomb. Az „Összes vélemény” hivatkozás megmaradt.
+
+A [CorePlumb mintája](https://plumbers-template.framer.website/) alapján kilenc oldalon két ellentétes irányú, folyamatos véleménysáv fut. Az egérmutató alatti sor megáll. A hivatkozásra lépve mindkét sor megáll. Csökkentett mozgás mellett a sorok kézzel görgethetők. Az [összes vélemény oldalán](http://127.0.0.1:3030/velemenyek) ugyanezek a kártyák álló rácsban olvashatók.
 
 A nyolc mintavéleményhez tartozó portrék a portrek.webp képen vannak. A portrait mező balról jobbra, soronként, nullától számozva jelöli a képet. Nyolcnál kevesebb bejegyzésnél a közös szakasz is álló rácsra vált. [Asztali kép](docs/elonezet/velemenysav-1270.png) · [Mobilkép](docs/elonezet/velemenysav-390.png)
 
@@ -61,7 +67,7 @@ npm run dev -- --hostname 127.0.0.1 --port 3030
 
 Külön terminálban futtatható az `npm run check`, az `npm run build` és az `npm test -- --workers=2`. A Playwright szükség esetén elindítja a fejlesztői szervert. Friss képernyőképek minden útvonalról a test-results könyvtárban készülnek. A fizikai készüléken, valódi telefonszámmal és éles fogadó rendszerrel végzett ellenőrzés még hátravan.
 
-A szolgáltatáskártyák ellenőrzésekor a TypeScript és a build hibamentes volt. Az elkülönített helyi builden mind az 54 Playwright-teszt sikerült. Az előnysáv helyzetét görgetés közben egyetlen képkockán belül mérjük. A fejlesztői szerveren a munkagalériából indított előtöltés egyszer üres maradt, az ismétlés sikerült. A [képernyőképek jegyzéke](docs/elonezet/README.md) mind a 11 oldal asztali és mobilnézetét tartalmazza. A teszt ellenőrzi a szakaszok sorrendjét, a képek betöltését, a vízszintes túlfutást, a belső útvonalakat, a GYIK-et, a mobilmenüt, a véleménysávok irányát, megállítását és a csökkentett mozgást és az előtöltést. Lassabb betöltésnél a gombok idő előtti kattintása újratöltést okozott, ezt a ClientButton komponens javítja.
+Az SVG-hátterek és a véleménysáv módosítása után a TypeScript és a build hibamentes volt. Az elkülönített helyi builden mind az 56 Playwright-teszt sikerült. Az előnysáv helyzetét görgetés közben egyetlen képkockán belül mérjük. A fejlesztői szerveren a munkagalériából indított előtöltés asztali és mobilméretben is üres maradt, az elkülönített builden mindkét méretben működött. A [képernyőképek jegyzéke](docs/elonezet/README.md) mind a 11 oldal asztali és mobilnézetét tartalmazza. A teszt ellenőrzi a szakaszok sorrendjét, a képek betöltését, a vízszintes túlfutást, a belső útvonalakat, a GYIK-et, a mobilmenüt, a véleménysávok irányát, megállítását és a csökkentett mozgást és az előtöltést. Lassabb betöltésnél a gombok idő előtti kattintása újratöltést okozott, ezt a ClientButton komponens javítja.
 
 ## Források
 
