@@ -2,6 +2,8 @@
 
 Főoldali előnysáv · [Asztali nézet](elonyok-1328.png) · [Mobilnézet](elonyok-390.png)
 
+Szolgáltatáskártyák · [Asztali nézet](szolgaltataskartyak-1340.png) · [Mobilnézet](szolgaltataskartyak-390.png)
+
 Ügyfélvélemények · [Asztali nézet](velemenysav-1270.png) · [Mobilnézet](velemenysav-390.png)
 
 | Oldal | Asztali | Mobil |

@@ -7,7 +7,7 @@ Elkészült a 11 oldalas, magyar nyelvű sablon. A sitemap feltételes részei i
 | Oldal | Tartalom |
 | --- | --- |
 | [Főoldal](http://127.0.0.1:3030/) | Nyitóblokk hívással, rövid űrlappal és értékelési összesítéssel, előnyök, szolgáltatások, vélemények, munkafolyamat, projektválasztó, munkák, települések, árak, kapcsolat, bemutatkozás, hat GYIK és záró felhívás. |
-| [Szolgáltatások](http://127.0.0.1:3030/szolgaltatasok) | Három kategória a részletezőkre vezető kártyákkal, előnyök, díjak, vélemények, ajánlatkérő, munkák és záró felhívás. |
+| [Szolgáltatások](http://127.0.0.1:3030/szolgaltatasok) | Hat átfordítható kártya, előnyök, díjak, vélemények, ajánlatkérő, munkák és záró felhívás. |
 | [Vízszerelés](http://127.0.0.1:3030/szolgaltatasok/vizszereles) · [Gázszerelés](http://127.0.0.1:3030/szolgaltatasok/gazszereles) · [Fűtésszerelés](http://127.0.0.1:3030/szolgaltatasok/futesszereles) | Saját nyitókép és szöveg, SOS, rövid űrlap, hiba és megoldás, előnyök, saját díjtételek, oldalanként öt külön kérdés és válasz, vélemények, előtöltött kapcsolatfelvétel, kapcsolódó munkák, záró felhívás. |
 | [Rólunk](http://127.0.0.1:3030/rolunk) | Nyitóblokk, háromrészes cégtörténet, szakemberek, jogosultság helye, előnyök, vélemények, kapcsolat, munkák, záró felhívás. |
 | [Munkáink](http://127.0.0.1:3030/munkaink) | Nyitóblokk, hat képes munkapélda, előnyök, ügyfélvélemények, kapcsolat. |
@@ -23,6 +23,14 @@ Közös rögzített fejléc, mobilmenü és lábléc minden oldalon. A Munkáink
 A [nyitókép alatti sávban](http://127.0.0.1:3030/#elonyok) a [PlumbFix](https://plumb-fix.framer.website/) mintáját követve balra rövid leírás áll, jobbra hat ikonos előny fut. Mobilon a leírás felülre kerül. A sor kattintással, érintéssel, Enterrel vagy szóközzel megállítható és újraindítható. Csökkentett mozgásnál az összes elem egyszerre olvasható. A belső oldalak megtartották a három hivatkozást.
 
 A [magyar mintaszövegek](components/benefits-ticker.tsx) a vállalt szolgáltatások szerint pontosítandók. [Asztali kép](docs/elonezet/elonyok-1328.png) · [Mobilkép](docs/elonezet/elonyok-390.png) · [Playwright-ellenőrzés](tests/benefits.spec.ts)
+
+## Szolgáltatáskártyák
+
+A [főoldalon](http://127.0.0.1:3030/#szolgaltatasok) és a Szolgáltatások oldalon a [Handy minta](https://handymandy.framer.website/) alapján hat közös kártya jelenik meg. A víz-, gáz- és fűtésszerelés saját oldalra vezet. A fürdőszoba-felújítás, a konyhai vízszerelés és a padlófűtés linkje közvetlenül a kapcsolódó leírást nyitja meg a meglévő részletezőkön.
+
+Az ikon, a cím és a rövid bevezető helyén rámutatásra, koppintásra, Enterre vagy szóközre megjelenik a munkák listája és a „Részletek” link. A bezáráshoz az X vagy az Escape használható. Csökkentett mozgás mellett a váltás azonnali. A [kártyák mintaszövegeit](components/service-cards.tsx) a ténylegesen vállalt munkákhoz kell igazítani.
+
+[Asztali kép](docs/elonezet/szolgaltataskartyak-1340.png) · [Mobilkép](docs/elonezet/szolgaltataskartyak-390.png) · [Playwright-ellenőrzés](tests/service-cards.spec.ts)
 
 ## Ügyfélvélemények
 
@@ -53,7 +61,7 @@ npm run dev -- --hostname 127.0.0.1 --port 3030
 
 Külön terminálban futtatható az `npm run check`, az `npm run build` és az `npm test -- --workers=2`. A Playwright szükség esetén elindítja a fejlesztői szervert. Friss képernyőképek minden útvonalról a test-results könyvtárban készülnek. A fizikai készüléken, valódi telefonszámmal és éles fogadó rendszerrel végzett ellenőrzés még hátravan.
 
-Az előnysáv ellenőrzésekor a TypeScript és a build hibamentes volt. Mind az 54 Playwright-teszt sikerült a párhuzamosan készülő szolgáltatáskártyák tesztjeivel együtt. A [képernyőképek jegyzéke](docs/elonezet/README.md) mind a 11 oldal asztali és mobilnézetét tartalmazza. A teszt ellenőrzi a szakaszok sorrendjét, a képek betöltését, a vízszintes túlfutást, a belső útvonalakat, a GYIK-et, a mobilmenüt, a véleménysávok irányát, megállítását és a csökkentett mozgást és az előtöltést. Lassabb betöltésnél a gombok idő előtti kattintása újratöltést okozott, ezt a ClientButton komponens javítja.
+A szolgáltatáskártyák ellenőrzésekor a TypeScript és a build hibamentes volt. Az elkülönített helyi builden mind az 54 Playwright-teszt sikerült. Az előnysáv helyzetét görgetés közben egyetlen képkockán belül mérjük. A fejlesztői szerveren a munkagalériából indított előtöltés egyszer üres maradt, az ismétlés sikerült. A [képernyőképek jegyzéke](docs/elonezet/README.md) mind a 11 oldal asztali és mobilnézetét tartalmazza. A teszt ellenőrzi a szakaszok sorrendjét, a képek betöltését, a vízszintes túlfutást, a belső útvonalakat, a GYIK-et, a mobilmenüt, a véleménysávok irányát, megállítását és a csökkentett mozgást és az előtöltést. Lassabb betöltésnél a gombok idő előtti kattintása újratöltést okozott, ezt a ClientButton komponens javítja.
 
 ## Források
 
