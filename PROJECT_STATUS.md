@@ -1,6 +1,50 @@
-# Projektállapot
+# Projektállapot · 2026. december 17.
 
-## 1. mérföldkő – főoldal
-Az üres Git-tárolóban beállítva a Next.js App Router, a szigorú TypeScript, a Tailwind CSS és a Playwright. A GitHub CLI hitelesítése működik, távoli tároló nincs beállítva.
+**Az első mérföldkő átnézésre kész.** Az egyetlen elkészült oldal a [főoldal](http://127.0.0.1:3030/). [Asztali képernyőkép](docs/elonezet/desktop-full.jpg) · [Mobil képernyőkép](docs/elonezet/mobile-full.jpg)
 
-Hiányzik a cégnév, a telefonszám, az elérhetőségi idő, a kiszállási terület, a vállalt munkák és jogosultságok megerősítése, az adatkezelési tájékoztató és a fogadó rendszer. A főoldal átnézéséig más oldal nem készül.
+Az aloldalak fejlesztése a főoldal jóváhagyására vár. A helyi Git-tárolóban nincs távoli cím. A GitHub CLI bejelentkezése ellenőrizve. Nem történt push vagy telepítés. A két, már a munkamappában lévő Markdown-forrás változatlan, nincs a saját commitokban.
+
+## Indítás másik gépen
+
+Node.js 24 és npm 11 alatt ellenőrizve. A forrásfájlok mellett a package-lock.json és a public/kepek könyvtár is szükséges. A fejlesztői és a tesztszerver ugyanazt a helyi címet használhatja.
+
+```sh
+npm ci
+npx playwright install chromium --only-shell
+npm run dev -- --hostname 127.0.0.1 --port 3030
+```
+
+Külön terminálban futtatható az `npm run check`, az `npm run build` és az `npm test`. A teszt szükség esetén elindítja a fejlesztői szervert. Az éles mód helyi ellenőrzésére build után az `npm start` használható.
+
+## Mi működik
+
+- A sürgős hibával érkező a nyitóblokkban találja a hívógombot. A tervezett munkához az „Ajánlatot kérek” gomb nyitja le a rövid űrlapot. A szolgáltatás és a település átkerül a részletes űrlapba.
+- Rögzített navigáció, mobilmenü, három szolgáltatáskártya, egyeztetési szempontok, négy projektválasztó, kiszállási szakasz, kapcsolat, hat lenyitható kérdés, záró felhívás és lábléc. A kártyák jelenleg előválasztják a munkát. A végleges szolgáltatásoldalak elkészültekor a részletezőkre is szükség lesz.
+- A telefonszám hiányában a hívógomb tájékoztatást ad. Jóváhagyott szám a helyi `.env.local` fájlban a `NEXT_PUBLIC_PHONE` változóval állítható be, majd újraindítás vagy új build kell. Ez nyilvános adat lesz. Valós hívás nem történt.
+- Az ajánlatkérő ellenőrzi a mezőket, és a látogató kérésére a vágólapra másolja a szöveget. A mezők tartalma csak az oldal memóriájában marad az újratöltésig. Nincs háttérben küldés, csatolmány, sikeres beküldést jelző üzenet vagy adatbázis. A keresőindexelés letiltva.
+
+## Döntések és források
+
+Next.js 16 App Router, React 19, szigorú TypeScript, Tailwind CSS 4 és Lucide. A Turbopack CSS-feldolgozásánál a helyi portnyitás hibát adott, ezért az indítás és a build is Webpacket használ. Az oldal szerverkomponens, csak az interaktív elemek használnak kliensoldali állapotot. Egyszerű CSS-átmenetek, csökkentett mozgás támogatása. Összetett animációhoz még nincs tartalom.
+
+A VízPont ideiglenes mintanév. Helyben betöltött Manrope, tengerészkék és élénk kék, világos kártyák, saját [illusztrációk és képpromptok](docs/kepek.md). A furgonon is szerepel a mintanév. Az öt kép illusztráció, csapat- és referenciaképként nem használható.
+
+A sorrend a viz-gaz-sitemap.rtf alapján készült. A [PlumbFix](https://plumb-fix.framer.website/) főoldalát, bemutatkozását, kapcsolati és hat szolgáltatásoldalát mindkét nézetben ellenőriztem. A négy csatolt kép az elrendezéshez szolgált támpontként. A magyar szöveget a kutatási brief, a [CopywritingCrew útmutató](https://copywritingcrew.com/website-copywriting-secrets-to-boost-your-traffic-and-sales-in-2022/) és az ai-szag-mentesitesi-brief.rtf alapján szerkesztettem át. A forrásmappa neve vizsszerelo-sablon az ongoing-sites könyvtárban.
+
+## Hiányzó adatok és bekötések
+
+| Terület | Ami még szükséges |
+| --- | --- |
+| Arculat és cég | Végleges név, logó, céges és nyilvános kapcsolati adatok, a feliratos kép cseréje vagy jóváhagyása. |
+| Telefon és kiszállás | Telefonszám, e-mail, fogadási idő, települések és kerületek, ügyelet és sürgős esetek feltételei. A településlista helye az app/content.ts fájlban a company.towns tömb. |
+| Munkák | A szolgáltatások, a négy projekttípus, a munkafolyamat és a GYIK szakmai jóváhagyása. Különösen a gázszerelés pontos köre, jogosultságai, vállalt készüléktípusok. |
+| Díjak és feltételek | Közölhető árak, áfa, anyagköltség, kiszállás, minimumdíj, felárak, garancia, igazolt vállalási idők. Jelenleg nincs konkrét ár vagy ígéret. |
+| Bemutatkozás | Valós cégtörténet, szakemberek, használható fotók, munkareferenciák, előtte–utána képpárok, hiteles vélemények és publikálási engedélyek. Az ezekre épülő blokkok rejtve maradnak az anyagok beérkezéséig. |
+| Űrlap | Jóváhagyott adatkezelési tájékoztató és hivatkozásai, fogadó rendszer, címzett, szerveroldali ellenőrzés, levélszemét elleni védelem, tényleges kézbesítési próba. Fotó csak csatolmányt kezelő bekötéssel. |
+| Közzététel | Távoli GitHub-tároló kiválasztása, domain és tárhely, végleges tartalom jóváhagyása. A push és a telepítés külön engedélyhez kötött. |
+
+## Ellenőrzés
+
+Az `npm run check` és az `npm run build` sikeres. A Playwright Chromium 12 tesztje sikeres 1440 × 960 és 390 × 844 méreten. A teszt 12 szélességen vizsgálta a vízszintes túlfutást 320 és 1920 px között. A teljes képernyőképek mellett a nyitott rövid űrlapot is átnéztem. Az ellenőrzések lefedik a képek betöltését, a navigációt, a mobilmenüt, a GYIK billentyűzetes használatát, a hívás előnézetét, az előtöltést és a magyar mezőhibákat. A másolás sikerét és tiltását szimulált vágólappal teszteltem. Fizikai mobilon és éles címzettel még nincs ellenőrizve.
+
+**Következő lépés** a főoldal megjelenésének és szövegének átnézése. Jóváhagyás után következhetnek a vállalt szolgáltatások részletezői és a többi aloldal.

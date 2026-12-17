@@ -1,0 +1,135 @@
+import {expect, test} from "@playwright/test"
+
+test("Főoldal és képek", async ({page},testInfo) => {
+  const errors: string[] = []
+  page.on("pageerror", e => errors.push(e.message))
+  await page.goto("/")
+  await expect(page.locator("h1")).toHaveText("Víz-, gáz- és fűtésszerelés")
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    await Promise.all([...document.images].map(img => {
+      img.loading = "eager"
+      return img.decode()
+    }))
+  })
+  const file = "test-results/" + testInfo.project.name
+  await page.screenshot({path:file + ".jpg", quality:92})
+  await page.screenshot({path:file + "-full.jpg", quality:87,fullPage:true})
+  expect(errors).toEqual([])
+  for (const width of [320,360,375,390,430,600,768,990,1024,1280,1440,1920]) {
+    await page.setViewportSize({width,height:844})
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth), String(width)).toBe(width)
+  }
+})
+
+test("Navigáció, mobilmenü és a hat kérdés billentyűzettel", async ({page,isMobile}) => {
+  await page.emulateMedia({reducedMotion:"reduce"})
+  await page.goto("/")
+  if (isMobile) {
+    const menu = page.locator("header button")
+    await menu.click()
+    await expect(menu).toHaveAttribute("aria-expanded","true")
+    await page.keyboard.press("Escape")
+    await expect(menu).toHaveAttribute("aria-expanded","false")
+    await menu.click()
+  }
+  await page.locator("header").getByText("Gyakori kérdések").click()
+  await expect(page.locator("#gyik h2")).toBeInViewport()
+  if (isMobile) await expect(page.locator("#nav")).toBeHidden()
+  const items = page.locator("details")
+  await expect(items).toHaveCount(6)
+  for(const item of await items.all()) {
+    await item.locator("summary").press("Enter")
+    await expect(item.locator("p")).toBeVisible()
+    await expect(page.locator("details[open]")).toHaveCount(1)
+  }
+  await items.last().locator("summary").click()
+  await expect(page.locator("details[open]")).toHaveCount(0)
+  for (const link of await page.locator('a[href^="#"]').all()) {
+    const id = await link.getAttribute("href")
+    await expect(page.locator(id!)).toHaveCount(1)
+  }
+})
+
+test("Hívógombok és az előnézeti ablak",async({page})=>{
+  await page.goto("/")
+  const buttons = page.getByText("Hívom a szerelőt", {exact:true})
+  await expect(buttons).toHaveCount(2)
+  for (const button of await buttons.all()) {
+    if(await button.getAttribute("href")) {
+      await expect(button).toHaveAttribute("href",/^tel:\+?\d{8,15}$/)
+      continue
+    }
+    await button.click()
+    const dialog = page.getByRole("dialog")
+    await expect(dialog).toContainText("hívás nem indul")
+    await page.keyboard.press("Escape")
+    await expect(dialog).toBeHidden()
+    await expect(button).toBeFocused()
+  }
+})
+
+test("Szolgáltatások és projektek előtöltése", async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"})
+  await page.goto("/")
+  const cards = page.locator(".service,.project")
+  await expect(cards).toHaveCount(7)
+  for(const card of await cards.all()){
+    const title = await card.locator("h3, :scope > span:not(.circle)").innerText()
+    await card.click()
+    await expect(page.locator("#quote-service")).toHaveValue(title)
+    await expect(page.locator("#quote-service")).toBeInViewport()
+  }
+})
+
+test("Rövid űrlap, magyar hibák és másolás adatküldés nélkül", async({page,context})=>{
+  await context.addInitScript(() => {
+    let clipboard = ""
+    Object.defineProperty(navigator, "clipboard", {value: {
+      writeText: async (value: string) => {clipboard = value},
+      readText: async () => clipboard,
+    }})
+  })
+  await page.goto("/")
+  await page.getByRole("button",{name:"Ajánlatot kérek"}).click()
+  const quick = page.locator(".quick")
+  await quick.scrollIntoViewIfNeeded()
+  await page.screenshot({path:"test-results/" + test.info().project.name + "-quick.jpg",quality:88})
+  await quick.getByText("Tovább").click()
+  await expect(quick.getByText("Válassza ki a munkát.")).toBeVisible()
+  await expect(quick.getByText("Adja meg a települést.")).toBeVisible()
+  await quick.getByLabel("Szolgáltatás").selectOption("Vízszerelés")
+  await quick.getByLabel("Település").fill("Tesztváros")
+  await quick.getByText("Tovább").click()
+  const quote = page.locator(".quote")
+  await expect(quote.getByLabel("Szolgáltatás")).toHaveValue("Vízszerelés")
+  await expect(quote.getByLabel("Település")).toHaveValue("Tesztváros")
+  const contact = page.locator("#quote-contact")
+  await expect(contact).toBeFocused()
+  await expect(contact).toBeInViewport()
+  await contact.fill("hibas@")
+  await quote.locator("button").click()
+  await expect(quote.getByText("Adjon meg egy telefonszámot vagy e-mail-címet.")).toBeVisible()
+  await expect(quote.getByText("Írja le röviden, milyen munkáról van szó.")).toBeVisible()
+  await contact.fill("proba@example.com")
+  await quote.locator("textarea").fill("Folyik a csap.")
+  const posts:string[]=[]
+  page.on("request", r=>{if(r.method()==="POST") posts.push(r.url())})
+  await quote.locator("button").click()
+  await expect(quote.getByRole("status")).toContainText("vágólapra került")
+  expect(await page.evaluate(()=>navigator.clipboard.readText())).toContain("Folyik a csap.")
+  expect(posts).toEqual([])
+})
+
+test("Sikertelen másoláskor megmarad a beírt szöveg", async({page})=>{
+  await page.addInitScript(()=>Object.defineProperty(navigator, "clipboard", {value:undefined}))
+  await page.goto("/#ajanlat")
+  const quote = page.locator(".quote")
+  await quote.locator("select").selectOption("Egyéb munka")
+  await quote.getByLabel("Település").fill("Tesztváros")
+  await quote.getByLabel("Telefonszám vagy e-mail-cím").fill("+36 00 000 0000")
+  await quote.locator("textarea").fill("Szivárog a víz.")
+  await quote.locator("button").click()
+  await expect(quote.getByRole("status")).toContainText("nem engedte a másolást")
+  await expect(quote.locator("textarea")).toHaveValue("Szivárog a víz.")
+})
