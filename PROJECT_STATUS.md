@@ -1,6 +1,12 @@
-# Projektállapot · 2026. december 17.
+# Projektállapot · 2026. december 18.
 
 Elkészült a 11 oldalas, magyar nyelvű sablon. A sitemap feltételes részei is láthatók. A hiányzó adatokat a kérésnek megfelelően cserélhető minták helyettesítik. Az előnézet helyben fut, a keresőindexelés letiltva. Éles adatfogadás és közzététel nem történt.
+
+## Szolgáltatásoldalak és címkék · fix/service-sticky-visuals
+
+A kiinduló commit a közös `ce438a761aedb96943abcab13ea38ac8f8d87e99`. A részletezőkön a hero után balra a szolgáltatás leírása és az SOS tájékoztatás, jobbra a rövid űrlap látható. A gázoldalon a vészhelyzeti tájékoztatás és az MVM-link megelőzi a szerelési leírást. Az űrlap, valamint a GYIK, a Történetünk és az Árak oldal díjlistája melletti bevezető 761 px-től a fejléc alatt marad a saját oszloppárjának végéig. Mobilon a tartalom egymás alatt olvasható.
+
+A [14 előnézet és az összeillesztési útmutató](docs/elonezet/sticky/README.md) bemutatja a Tag és a ServiceIcon használatát, a licenceket és az űrlap adatátadását. Az új képek az érintett szakaszoknál felülírják a korábbi teljes oldalas előnézetek látványát.
 
 ## Oldalak és szakaszok
 
@@ -16,7 +22,7 @@ Elkészült a 11 oldalas, magyar nyelvű sablon. A sitemap feltételes részei i
 | [Vélemények](http://127.0.0.1:3030/velemenyek) | Mintakártyák, csillagválasztó, másolható véleménypiszkozat, kapcsolat. |
 | [Adatkezelési tájékoztató](http://127.0.0.1:3030/adatkezeles) | Hét témakört tartalmazó tervezet a láblécből és az ajánlatkérőből elérhetően. A végleges szöveg jóváhagyásra vár. |
 
-Közös rögzített fejléc, mobilmenü és lábléc minden oldalon. A Munkáink és az Árak menüpont a mintatartalommal is elérhető. A települések a főoldalon maradtak. A gázszivárgási hivatkozás az [MVM hibabejelentő listájára](https://www.mvmnext.hu/foldgaz/Egyetemes-Szolgaltatas/Ugyintezes/ugyfelkapcsolat/gazszivargas-bejelentes) mutat. A mellette lévő űrlap tervezett gázszereléshez használható.
+Közös rögzített fejléc, mobilmenü és lábléc minden oldalon. A Munkáink és az Árak menüpont a mintatartalommal is elérhető. A települések a főoldalon maradtak. A gázszivárgási hivatkozás az [MVM hibabejelentő listájára](https://www.mvmnext.hu/foldgaz/Egyetemes-Szolgaltatas/Ugyintezes/ugyfelkapcsolat/gazszivargas-bejelentes) mutat. A mellette lévő űrlap csak tervezett gázszereléshez használható.
 
 ## Főoldali előnysáv
 
@@ -50,7 +56,7 @@ A nyolc mintavéleményhez tartozó portrék a portrek.webp képen vannak. A por
 - **Szolgáltatások** – az előnézet a három fő kategóriát használja. A vállalt munkák, képesítések, SOS elérhetőség, folyamatok és válaszok szakmai ellenőrzése szükséges. A részleteket az [app/service-details.ts](app/service-details.ts) tartalmazza. A történet és a munkatársak a [Rólunk oldalon](app/rolunk/page.tsx) cserélhetők.
 - **Árak** – az app/content.ts prices és pricingFactors listái, valamint a [közös árblokk](components/home-sections.tsx) kiszállási, minimumdíj- és felármezői várnak tényleges összegekre és az adózás, a munkadíj, az anyagköltség és a garancia pontos feltételeire.
 - **Vélemények és fotók** – az app/content.ts reviews és workExamples tömbjei fiktív minták. Az átlag a mintákból számolódik. Csak engedélyezett ügyfélidézetekkel, valós munkákkal és saját fotókkal élesíthető. A 14 [WebP-illusztráció](public/kepek) a beépített ImageGennel készült, a [képpromptok](docs/kepek.md) elmentve. A furgonon is szerepel a mintanév. Jóváhagyás után az érintett mintajelöléseket és az előnézeti láblécszöveget is frissíteni kell.
-- **Kapcsolat** – a szolgáltatásoldali rövid űrlap átadja a helyszínt és a leírást a részletes űrlapnak. A főoldali projektválasztó, a munkakártyák és a településválasztó is előtölt. Jelenleg a böngészőben lehet másolni a piszkozatokat. Nincs feltöltés, üzenetküldés vagy véleményközzététel. Szükséges a fogadó rendszer, címzett, szerveroldali ellenőrzés, visszaélés elleni védelem és a kézbesítési próba. Fotómezőt a csatolmánykezelés bekötésekor kell felvenni.
+- **Kapcsolat** – a szolgáltatásoldali rövid űrlap átadja a helyszínt, a megadott elérhetőséget és a leírást a részletes űrlapnak. A főoldali projektválasztó, a munkakártyák és a településválasztó is előtölt. Jelenleg a böngészőben lehet másolni a piszkozatokat. Nincs feltöltés, üzenetküldés vagy véleményközzététel. Szükséges a fogadó rendszer, címzett, szerveroldali ellenőrzés, visszaélés elleni védelem és a kézbesítési próba. Fotómezőt a csatolmánykezelés bekötésekor kell felvenni.
 - **Adatkezelés** – a [tervezet](app/adatkezeles/page.tsx) kitöltendő a végleges folyamatok, adatkezelő, szolgáltatók és kapcsolattartók szerint. A jogi szöveg és a tényleges adatkezelés jóváhagyása még hiányzik.
 - **Közzététel** – domain, tárhely, végleges márka és tartalom, éles ellenőrzés, majd az indexelési tiltás feloldása. Az éles telepítéshez külön engedély szükséges. A két eredeti Markdown-forrás változatlanul a munkamappában maradt.
 - **GitHub** – a helyi `main` ág a [voleadam/vizszerelo-sablon nyilvános tároló main ágát](https://github.com/voleadam/vizszerelo-sablon/tree/main) követi. A felhasználó a feladatok végén kéri az ellenőrzött projektmódosítások feltöltését és a távoli commit visszaellenőrzését.
@@ -67,7 +73,7 @@ npm run dev -- --hostname 127.0.0.1 --port 3030
 
 Külön terminálban futtatható az `npm run check`, az `npm run build` és az `npm test -- --workers=2`. A Playwright szükség esetén elindítja a fejlesztői szervert. Friss képernyőképek minden útvonalról a test-results könyvtárban készülnek. A fizikai készüléken, valódi telefonszámmal és éles fogadó rendszerrel végzett ellenőrzés még hátravan.
 
-Az SVG-hátterek és a véleménysáv módosítása után a TypeScript és a build hibamentes volt. Az elkülönített helyi builden mind az 56 Playwright-teszt sikerült. Az előnysáv helyzetét görgetés közben egyetlen képkockán belül mérjük. A fejlesztői szerveren a munkagalériából indított előtöltés asztali és mobilméretben is üres maradt, az elkülönített builden mindkét méretben működött. A [képernyőképek jegyzéke](docs/elonezet/README.md) mind a 11 oldal asztali és mobilnézetét tartalmazza. A teszt ellenőrzi a szakaszok sorrendjét, a képek betöltését, a vízszintes túlfutást, a belső útvonalakat, a GYIK-et, a mobilmenüt, a véleménysávok irányát, megállítását és a csökkentett mozgást és az előtöltést. Lassabb betöltésnél a gombok idő előtti kattintása újratöltést okozott, ezt a ClientButton komponens javítja.
+A saját ág TypeScript-ellenőrzése és buildje hibamentes volt. Az elkülönített helyi builden mind a 70 Playwright-teszt sikerült (`PLAYWRIGHT_PORT=3143 npm test -- --workers=2`). A [görgetési tesztek](tests/sticky.spec.ts) ellenőrzik a rögzítés határait és a mobilos sorrendet. Az előnysáv helyzetét görgetés közben egyetlen képkockán belül mérjük. Egy korábbi ellenőrzéskor a fejlesztői szerveren a munkagalériából indított előtöltés asztali és mobilméretben is üres maradt, az elkülönített builden mindkét méretben működött. A [képernyőképek jegyzéke](docs/elonezet/README.md) mind a 11 oldal asztali és mobilnézetét tartalmazza. A teszt ellenőrzi a szakaszok sorrendjét, a képek betöltését, a vízszintes túlfutást, a belső útvonalakat, a GYIK-et, a mobilmenüt, a véleménysávok irányát, megállítását és a csökkentett mozgást és az előtöltést. Lassabb betöltésnél a gombok idő előtti kattintása újratöltést okozott, ezt a ClientButton komponens javítja.
 
 ## Források
 
