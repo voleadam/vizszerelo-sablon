@@ -5,6 +5,9 @@ test("Főoldal és képek", async ({page},testInfo) => {
   page.on("pageerror", e => errors.push(e.message))
   await page.goto("/")
   await expect(page.locator("h1")).toHaveText("Víz-, gáz- és fűtésszerelés")
+  await expect(page.locator(".lead > img")).toHaveAttribute("src", /hero-munka\.webp/)
+  await expect(page.locator("#felujitas")).toHaveCSS("background-image", /final-cta-original\.webp/)
+  expect((await page.request.get("/kepek/final-cta-original.webp")).ok()).toBe(true)
   await expect(page.locator(".sos-form button")).toBeEnabled()
   await page.evaluate(async () => {
     await document.fonts.ready
@@ -176,7 +179,7 @@ test("A fotók forrásai billentyűzettel elérhetők", async ({page}) => {
   await page.goto("/")
   const credits = page.locator("footer details")
   await credits.locator("summary").press("Enter")
-  await expect(credits.getByText("Kitchen Faucet in Sunlight.jpg")).toBeVisible()
-  await expect(credits.locator('a[href^="https://commons.wikimedia.org/wiki/File:"]')).toHaveCount(4)
-  await expect(credits.locator('a[href^="https://creativecommons.org/licenses/"]')).toHaveCount(4)
+  await expect(credits.getByText("Underfloor heating pipes.jpg")).toBeVisible()
+  await expect(credits.locator('a[href^="https://commons.wikimedia.org/wiki/File:"]')).toHaveCount(2)
+  await expect(credits.locator('a[href^="https://creativecommons.org/licenses/"]')).toHaveCount(2)
 })

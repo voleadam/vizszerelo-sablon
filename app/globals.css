@@ -166,8 +166,7 @@ summary::-webkit-details-marker { display:none; }
 summary .circle { background: var(--color-mist); width: 32px; height: 32px; }
 details[open] .circle { transform: rotate(45deg); background: var(--color-navy); color: white; }
 details p { padding: 0 24px 24px; }
-.final { padding: 70px 20px; text-align: center; border-radius: 30px; position: relative; isolation: isolate; overflow: hidden; background: #e7fbff; }
-.final > img { z-index: -1; object-fit: cover; opacity: .1; }
+.final { padding: 70px 20px; text-align: center; border-radius: 30px; background: linear-gradient(180deg, #a8ebff55, #e7fbffac 48%), url(/kepek/final-cta-original.webp) center top / 100% 300% no-repeat; }
 .final p { color: var(--color-navy); margin-bottom: 24px; }
 
 /* Értékelések */

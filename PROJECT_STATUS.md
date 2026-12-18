@@ -192,3 +192,7 @@ A gyorsűrlap mezői küldés közben és visszaigazolás után csak olvashatók
 ## SEO a Netlify buildben
 
 A Production környezetben a SEO_ORIGIN a jóváhagyott HTTPS-cím útvonal nélkül. Enélkül nincs canonical. Az indexelés engedélyezéséhez ezen felül SEO_INDEXING=true és a Netlify által adott CONTEXT=production szükséges. Módosítás után új build kell. Más esetben noindex marad, a sitemap üres, a robots.txt engedi a noindex kiolvasását. Az adatkezelési tervezet mindig noindex, a sitemapből kimarad.
+
+## Képi finomítás
+
+A főoldali nyitókép tág konyhafelújítási jelenetet mutat. A csapközelik helyére csőszerelés, felújítási részletek, illetve tágabb konyha- és mosókonyhaképek kerültek. A közös zárókártyához visszakerült az eredeti generált illusztráció külön fájlként, a kiszállási fotó változatlan. Az aktív [fotóforrásokat](docs/kepek.md) és [galériaképeket](docs/galeria-kepek.md) a két jegyzék tartalmazza.

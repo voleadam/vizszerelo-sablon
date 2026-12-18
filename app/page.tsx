@@ -17,7 +17,7 @@ export const metadata = {
 
 function Hero() {
   return <section className="lead" id="nyito" aria-labelledby="headline">
-    <Image src="/kepek/egyeztetes.webp" alt="" fill sizes="100vw" preload />
+    <Image src="/kepek/hero-munka.webp" alt="" fill sizes="100vw" preload />
     <div className="wrap">
       <div className="lead-copy">
         <div>
@@ -54,7 +54,7 @@ function Planning() {
           )}</ol>
         </div>
         <div className="meeting">
-          <Image src="/kepek/viz.webp" alt="" fill sizes="(max-width: 760px) 100vw, 640px" className="object-cover" />
+          <Image src="/kepek/csoillesztes.webp" alt="" fill sizes="(max-width: 760px) 100vw, 640px" className="object-cover" />
         </div>
       </div>
     </section>

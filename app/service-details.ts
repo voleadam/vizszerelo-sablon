@@ -11,7 +11,7 @@ export type ServiceInfo = {
 
 export const details: Record<string, ServiceInfo> = {
   vizszereles: {
-    photo: "csapcsere",
+    photo: "falban-futo-csovek",
     lead: "Csöpög a csap, átázott a fal, vagy új helyre kerülne a mosogató? Javításhoz és a vízvezetékek átalakításához is kereshet minket.",
     urgent: "Folyik a víz a csőből?",
     hint: "Telefonon mondja meg, hol látja a vizet, és hogy folyamatosan folyik-e. Csőtörésnél ne várjon írásos válaszra.",

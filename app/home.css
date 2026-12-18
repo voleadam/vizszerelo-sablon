@@ -18,7 +18,7 @@ header[data-home=true][data-scrolled=false]:not(.expanded) .wrap {
 .lead > img {
   z-index: -2;
   object-fit: cover;
-  object-position: center 8%;
+  object-position: center 45%;
 }
 .lead::before {
   content: "";
@@ -116,7 +116,7 @@ button.town-card:hover { box-shadow: 0 7px 22px #143d6714; transform: translateY
 @media (max-width: 760px) {
   header[data-home=true][data-scrolled=false]:not(.expanded) .wrap { margin-top: 12px; height: 62px; padding-inline: 15px 9px; }
   .lead { padding-block: clamp(234px, 50vw, 330px) 25px; min-height: 100svh; }
-  .lead > img { height: min(65%, 135vw) !important; object-position: 54% top; }
+  .lead > img { height: min(65%, 135vw) !important; object-position: 55% center; }
   .lead::before { background: linear-gradient(180deg, #031d3218, #031d3233 18%, #061e34bf 38%, #061e34 min(65%, 135vw)); }
   .lead-copy { grid-template-columns: minmax(0,1fr); gap: 16px; }
   .lead h1 { font-size: clamp(39px, 10.65vw, 60px); }
