@@ -10,7 +10,10 @@ const average = reviews.length
     })
   : null
 
-export function RatingLink() {
+export function RatingLink({ staticRating = false }: { staticRating?: boolean }) {
+  if (staticRating) return <span className="rating-static">
+    {average ? <><Star size={16} fill="currentColor" aria-hidden="true" />{average} / 5 · Minta</> : "Még nincs értékelés"}
+  </span>
   return <a className="rating-link" href="#velemenyek">
     {average
       ? <><Star size={16} fill="currentColor" />{average} / 5 · Minta</>
@@ -49,7 +52,7 @@ export function Testimonials({service}: {service?: string}) {
         </div>)}
       </div> : items.map(item => <ReviewCard key={item.author} review={item}/>)}
     </div>)}
-    <a className="text-link" href="/velemenyek">Összes vélemény →</a>
+    <a className="text-link" href="/kapcsolat#ajanlat">Kérjen ajánlatot →</a>
   </section>
 }
 
@@ -67,7 +70,6 @@ export function WorkGallery({all = false, examples}: {all?: boolean; examples?: 
           <div className="photo">
             <Image src={item.image} alt={item.alt} width={1448} height={1086} sizes="(max-width: 760px) 96vw, 390px"/>
           </div>
-          <span className="caption">Illusztráció</span>
           <h3>{item.title}</h3>
           <p>{item.description}</p>
         </Choice>

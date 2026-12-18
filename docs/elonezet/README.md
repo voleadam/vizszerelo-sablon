@@ -30,5 +30,4 @@ Sötétkék kártyák sarokmintája · [Asztali nézet](pontminta-1270.png) · [
 | [Munkáink](http://127.0.0.1:3030/munkaink) | [1440 px](desktop-munkaink.jpg) | [390 px](mobile-munkaink.jpg) |
 | [Árak](http://127.0.0.1:3030/arak) | [1440 px](desktop-arak.jpg) | [390 px](mobile-arak.jpg) |
 | [Kapcsolat](http://127.0.0.1:3030/kapcsolat) | [1440 px](desktop-kapcsolat.jpg) | [390 px](mobile-kapcsolat.jpg) |
-| [Vélemények](http://127.0.0.1:3030/velemenyek) | [1440 px](desktop-velemenyek.jpg) | [390 px](mobile-velemenyek.jpg) |
 | [Adatkezelési tájékoztató](http://127.0.0.1:3030/adatkezeles) | [1440 px](desktop-adatkezeles.jpg) | [390 px](mobile-adatkezeles.jpg) |

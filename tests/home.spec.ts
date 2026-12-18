@@ -151,7 +151,7 @@ test("A munkapéldák és a település együtt kerülnek az ajánlatkérőbe", 
   const work = page.locator(".work-card")
   const services = ["Fürdőszoba-felújítás", "Konyha átalakítása", "Házépítés"]
   for (const [index, service] of services.entries()) {
-    await expect(work.nth(index)).toContainText("Illusztráció")
+    await expect(work.nth(index)).not.toContainText("Illusztráció")
     await work.nth(index).click()
     await expect(page.locator("#quote-service")).toHaveValue(service)
   }
@@ -165,35 +165,17 @@ test("A munkapéldák és a település együtt kerülnek az ajánlatkérőbe", 
   await expect(page.locator("#quote-contact")).toBeFocused()
 })
 
-test("Az értékelési piszkozat másolható és nem lesz belőle közzétett vélemény", async({page})=>{
-  await page.addInitScript(() => {
-    let clipboard = ""
-    Object.defineProperty(navigator, "clipboard", {value: {
-      writeText: async (value: string) => {clipboard = value},
-      readText: async () => clipboard,
-    }})
-  })
+test("A véleményszakasz ajánlatkérésre vezet", async ({page}) => {
   await page.goto("/")
   await page.emulateMedia({reducedMotion:"reduce"})
   await page.goto("/#velemenyek")
   await expect(page.locator("#velemenyek")).toBeInViewport()
-  await expect(page.locator(".ticker-track").first()).toHaveCSS("animation-name","none")
+  await expect(page.locator(".ticker-track").first()).toHaveCSS("animation-name", "none")
   await expect(page.locator(".ticker-group:visible blockquote")).toHaveCount(8)
-  await page.getByText("Összes vélemény").click()
-  await expect(page).toHaveURL(/\/velemenyek$/)
-  const draft = page.getByRole("form",{name:"Vélemény írása"})
-  await draft.scrollIntoViewIfNeeded()
-  await draft.getByRole("button").click()
-  await expect(draft.getByRole("status")).toContainText("Válasszon csillagot")
-  await draft.getByLabel("3 csillag").check()
-  await expect(draft.getByLabel("3 csillag")).toBeChecked()
-  await draft.getByLabel("3 csillag").press("ArrowRight")
-  await expect(draft.getByLabel("4 csillag")).toBeChecked()
-  await draft.locator("textarea").fill("Playwright ellenőrzés")
-  await draft.getByRole("button").click()
-  await expect(draft.getByRole("status")).toContainText("kimásolta")
-  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe("4/5 – Playwright ellenőrzés")
-  await expect(page.locator("#velemenyek")).not.toContainText("Playwright ellenőrzés")
+  await expect(page.locator("#velemenyek .text-link")).toHaveAttribute("href", "/kapcsolat#ajanlat")
+  await expect(page.locator('a[href^="/velemenyek"]')).toHaveCount(0)
+  await page.locator("#velemenyek .text-link").click()
+  await expect(page).toHaveURL(/\/kapcsolat#ajanlat$/)
 })
 
 test("A két véleménysáv ellentétes irányban fut külön leállítógomb nélkül", async ({page}) => {

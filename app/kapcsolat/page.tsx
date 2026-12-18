@@ -5,7 +5,7 @@ export const metadata = {title:"Kapcsolat és ajánlatkérés", description:"Tel
 
 export default function ContactPage() {
   return <InnerPage>
-    <Intro tag="Kapcsolat" title="Hívjon vagy kérjen ajánlatot" rating
+    <Intro tag="Kapcsolat" title="Hívjon vagy kérjen ajánlatot" rating staticRating
       text="Ha most folyik a víz, telefonon keressen minket. Tervezett munkához írja meg, mit szeretne kicserélni, és mikorra tervezi a szerelést."/>
     <Contact full />
     <Testimonials />

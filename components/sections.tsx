@@ -26,11 +26,12 @@ type IntroProps = {
   text: string
   image?: string
   rating?: boolean
+  staticRating?: boolean
   action?: string
   href?: string
 }
 
-export function Intro({tag, title, text, image, rating, action, href = "#ajanlat"}: IntroProps) {
+export function Intro({tag, title, text, image, rating, staticRating, action, href = "#ajanlat"}: IntroProps) {
   return <section className={"wrap page-intro " + (image ? "illustrated" : "compact")} id="nyito">
     <div>
       <Tag icon={introIcons[tag]}>{tag}</Tag>
@@ -43,10 +44,9 @@ export function Intro({tag, title, text, image, rating, action, href = "#ajanlat
         </a>}
       </div>}
     </div>
-    {rating && <RatingLink />}
+    {rating && <RatingLink staticRating={staticRating} />}
     {image && <div className="intro-img">
       <Image src={"/kepek/" + image + ".webp"} alt="" width={1448} height={1086} preload sizes="(max-width:760px) 94vw, 600px"/>
-      <span className="caption">Illusztráció</span>
     </div>}
   </section>
 }
@@ -131,7 +131,7 @@ export function Footer() {
       <a href="/#kiszallas">Kiszállási terület</a>
     </nav>
     <nav aria-label="Tudnivalók"><strong>Tudnivalók</strong>
-      <a href="/velemenyek">Ügyfélvélemények</a>
+      <a href="/#velemenyek">Ügyfélvélemények</a>
       <a href="/#egyeztetes">Egyeztetés</a>
       <a href="/#gyik">Gyakori kérdések</a>
       <a href="/adatkezeles">Adatkezelési tájékoztató</a>
