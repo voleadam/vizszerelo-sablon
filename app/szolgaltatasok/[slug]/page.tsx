@@ -1,3 +1,4 @@
+import { canonical } from "@/app/seo"
 import { Droplets, Flame, Heater, PhoneCall } from "lucide-react"
 import { notFound } from "next/navigation"
 import { company, services } from "@/app/content"
@@ -24,7 +25,7 @@ function getService(slug:string) {
 
 export async function generateMetadata({params}: Props) {
   const service = getService((await params).slug)
-  return {title: service.title, description: service.lead}
+  return {alternates: canonical(`/szolgaltatasok/${service.slug}`), title: service.title, description: service.lead}
 }
 
 export default async function ServicePage({params}: Props) {

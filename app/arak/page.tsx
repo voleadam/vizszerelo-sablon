@@ -1,7 +1,8 @@
+import { canonical } from "@/app/seo"
 import { Contact, InnerPage, Intro } from "@/components/sections"
 import { Pricing, Testimonials, WorkGallery } from "@/components/home-sections"
 
-export const metadata = {title:"Árak", description:"A kiszállás, a víz-, gáz- és fűtésszerelési munkadíjak és az anyagköltség részletei."}
+export const metadata = { alternates: canonical("/arak"), title:"Árak", description:"A kiszállás, a víz-, gáz- és fűtésszerelési munkadíjak és az anyagköltség részletei."}
 
 export default function PricesPage() {
   return <InnerPage extraTop>

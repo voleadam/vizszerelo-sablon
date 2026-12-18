@@ -1,8 +1,9 @@
+import { canonical } from "@/app/seo"
 import { company } from "@/app/content"
 import { ShieldCheck } from "lucide-react"
 import { Tag } from "@/components/ui"
 
-export const metadata = {title:"Adatkezelési tájékoztató", description:"Az ajánlatkérő és a véleménymező működése az előnézetben. A tájékoztató tervezete."}
+export const metadata = { alternates: canonical("/adatkezeles"), robots: { index: false, follow: false }, title:"Adatkezelési tájékoztató", description:"Az ajánlatkérő és a véleménymező működése az előnézetben. A tájékoztató tervezete."}
 
 const topics = [
   ["Adatkezelő", company.legalName + " · " + company.address + " · " + company.email + " · " + company.phone],

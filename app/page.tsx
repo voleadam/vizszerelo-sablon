@@ -1,3 +1,4 @@
+import { canonical } from "@/app/seo"
 import "./home.css"
 import Image from "next/image"
 import { ArrowDown, ClipboardList, MapPin, MessageCircle, Ruler, Wrench } from "lucide-react"
@@ -11,7 +12,7 @@ import { QuickQuote, QuoteProvider } from "@/components/quote"
 export const metadata = {
   title: "Víz-, gáz- és fűtésszerelés",
   description: "Egyeztessen telefonon a javításról, vagy készítsen ajánlatkérést víz-, gáz- és fűtésszerelési munkákhoz.",
-  robots: { index: false, follow: false },
+  alternates: canonical("/"),
 }
 
 function Hero() {

@@ -188,3 +188,7 @@ A főoldali gyors hibabejelentő Küldés gombja mellett sötétkék „Hívj mi
 ## Technikai audit és gyors hibabejelentés
 
 A gyorsűrlap mezői küldés közben és visszaigazolás után csak olvashatók. Sikertelen küldés után az adatok javíthatók és újraküldhetők. A tíz nyilvános oldal helyi ellenőrzése során mindegyik egyedi címet és leírást, valamint noindex, nofollow beállítást adott. A végleges domainhez tartozó canonical címek, robots.txt és sitemap.xml az élesítés előtt rendezendők.
+
+## SEO a Netlify buildben
+
+A Production környezetben a SEO_ORIGIN a jóváhagyott HTTPS-cím útvonal nélkül. Enélkül nincs canonical. Az indexelés engedélyezéséhez ezen felül SEO_INDEXING=true és a Netlify által adott CONTEXT=production szükséges. Módosítás után új build kell. Más esetben noindex marad, a sitemap üres, a robots.txt engedi a noindex kiolvasását. Az adatkezelési tervezet mindig noindex, a sitemapből kimarad.

@@ -1,10 +1,11 @@
+import { canonical } from "@/app/seo"
 import { company } from "@/app/content"
 import { Benefits, Contact, FinalCTA, InnerPage, Intro } from "@/components/sections"
 import { Testimonials, WorkGallery } from "@/components/home-sections"
 import { History } from "lucide-react"
 import { Tag } from "@/components/ui"
 
-export const metadata = {title:"Rólunk", description:"A VízPont története, szakemberei és a szerelés menete."}
+export const metadata = { alternates: canonical("/rolunk"), title:"Rólunk", description:"A VízPont története, szakemberei és a szerelés menete."}
 
 const milestones = [
   ["Az első munkák", "[Alapítás éve] óta dolgozunk [település] környékén. [Alapító neve] eleinte egyedül járt csapokat javítani, a nagyobb munkákhoz később társakat keresett."],

@@ -1,7 +1,8 @@
+import { canonical } from "@/app/seo"
 import { Contact, FinalCTA, InnerPage, Intro } from "@/components/sections"
 import { Testimonials, WorkGallery } from "@/components/home-sections"
 
-export const metadata = {title:"Kapcsolat és ajánlatkérés", description:"Telefonos elérhetőség, kiszállási terület és ajánlatkérés tervezett szereléshez."}
+export const metadata = { alternates: canonical("/kapcsolat"), title:"Kapcsolat és ajánlatkérés", description:"Telefonos elérhetőség, kiszállási terület és ajánlatkérés tervezett szereléshez."}
 
 export default function ContactPage() {
   return <InnerPage extraTop>

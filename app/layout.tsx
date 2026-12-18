@@ -1,3 +1,4 @@
+import { indexable } from "./seo"
 import "@fontsource-variable/manrope"
 import "./globals.css"
 import "./pages.css"
@@ -8,7 +9,7 @@ import { company } from "./content"
 
 export const metadata = {
   title: { default: company.name, template: "%s | " + company.name },
-  robots: { index: false, follow: false },
+  robots: { index: indexable, follow: indexable },
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

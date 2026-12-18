@@ -1,7 +1,8 @@
+import { canonical } from "@/app/seo"
 import { Benefits, Contact, InnerPage, Intro } from "@/components/sections"
 import { Testimonials, WorkGallery } from "@/components/home-sections"
 
-export const metadata = {title:"Munkáink", description:"Képes példák fürdőszobai és konyhai vízszerelésre, kazáncserére és fűtési munkákra."}
+export const metadata = { alternates: canonical("/munkaink"), title:"Munkáink", description:"Képes példák fürdőszobai és konyhai vízszerelésre, kazáncserére és fűtési munkákra."}
 
 export default function WorkPage() {
   return <InnerPage extraTop>
