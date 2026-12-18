@@ -6,7 +6,8 @@ A Commons-szerzők saját munkaként közölték a felvételeket. A BY-SA képek
 
 | Fájl | Felhasználás | Fotós | Eredeti adatlap | Licenc |
 |---|---|---|---|---|
-| hero-munka.webp | Főoldali nyitókép · konyhafelújítás tág térben | Thới Nam Cao | [Pexels 15124970](https://www.pexels.com/photo/men-working-inside-a-house-under-repairs-15124970/) | [Pexels License](https://www.pexels.com/license/) |
+| hero-vizfix.webp | Főoldali nyitókép · az eredeti furgonos illusztráció a Vízfix logóval | A sablon korábbi generált illusztrációja, módosítva | [Eredeti nyitókép](https://github.com/voleadam/vizszerelo-sablon/blob/aec43c2a1d3deee9bd58fc6f67d523f6ebe3b645/public/kepek/hero.webp) | Nem stockfotó |
+| hero-munka.webp | Korábbi nyitókép, tartalék · konyhafelújítás tág térben | Thới Nam Cao | [Pexels 15124970](https://www.pexels.com/photo/men-working-inside-a-house-under-repairs-15124970/) | [Pexels License](https://www.pexels.com/license/) |
 | hero.webp | Kiszállási terület | Norma Mortenson | [Pexels 4391469](https://www.pexels.com/photo/a-gray-van-parked-beside-the-white-concrete-building-4391469/) | [Pexels License](https://www.pexels.com/license/) |
 | final-cta-original.webp | Közös zárókártya · a visszaállított eredeti minta | A sablon korábbi generált illusztrációja | [Eredeti, bájtra egyező változat](https://github.com/voleadam/vizszerelo-sablon/blob/440a06b57391b56af59e62f756918f4d113bdb16/public/kepek/hero.webp) | Nem stockfotó |
 | szerszamok.webp | Főoldali bemutatkozás és Rólunk | Antoni Shkraba | [Pexels 5794263](https://www.pexels.com/photo/a-person-holding-a-wrench-5794263/) | [Pexels License](https://www.pexels.com/license/) |

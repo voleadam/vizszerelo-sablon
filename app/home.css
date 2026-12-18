@@ -18,14 +18,15 @@ header[data-home=true][data-scrolled=false]:not(.expanded) .wrap {
 .lead > img {
   z-index: -2;
   object-fit: cover;
-  object-position: center 45%;
+  object-position: center 90%;
+  transform: translateY(-70px);
 }
 .lead::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, #102d4426, #09223744 30%, #041a2ed9 76%, #021b2eef);
+  background: linear-gradient(180deg, #102d441f, #09223730 28%, #041a2ed9 62%, #021b2eef);
 }
 .lead > .wrap { max-width: 1130px; }
 .lead-copy {
@@ -116,8 +117,8 @@ button.town-card:hover { box-shadow: 0 7px 22px #143d6714; transform: translateY
 @media (max-width: 760px) {
   header[data-home=true][data-scrolled=false]:not(.expanded) .wrap { margin-top: 12px; height: 62px; padding-inline: 15px 9px; }
   .lead { padding-block: clamp(234px, 50vw, 330px) 25px; min-height: 100svh; }
-  .lead > img { height: min(65%, 135vw) !important; object-position: 55% center; }
-  .lead::before { background: linear-gradient(180deg, #031d3218, #031d3233 18%, #061e34bf 38%, #061e34 min(65%, 135vw)); }
+  .lead > img { height: clamp(245px, 76vw, 350px) !important; object-position: 27% center; transform: none; }
+  .lead::before { background: linear-gradient(180deg, #031d3218, #031d3226 110px, #102338 clamp(245px, 76vw, 350px)); }
   .lead-copy { grid-template-columns: minmax(0,1fr); gap: 16px; }
   .lead h1 { font-size: clamp(39px, 10.65vw, 60px); }
   .lead .hero-links { gap: 6px; margin-bottom: 16px; }

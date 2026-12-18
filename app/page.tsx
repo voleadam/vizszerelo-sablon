@@ -17,7 +17,7 @@ export const metadata = {
 
 function Hero() {
   return <section className="lead" id="nyito" aria-labelledby="headline">
-    <Image src="/kepek/hero-munka.webp" alt="" fill sizes="100vw" preload />
+    <Image src="/kepek/hero-vizfix.webp" alt="" fill sizes="100vw" preload />
     <div className="wrap">
       <div className="lead-copy">
         <div>

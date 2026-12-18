@@ -5,7 +5,7 @@ test("Főoldal és képek", async ({page},testInfo) => {
   page.on("pageerror", e => errors.push(e.message))
   await page.goto("/")
   await expect(page.locator("h1")).toHaveText("Víz-, gáz- és fűtésszerelés")
-  await expect(page.locator(".lead > img")).toHaveAttribute("src", /hero-munka\.webp/)
+  await expect(page.locator(".lead > img")).toHaveAttribute("src", /hero-vizfix\.webp/)
   await expect(page.locator("#felujitas")).toHaveCSS("background-image", /final-cta-original\.webp/)
   expect((await page.request.get("/kepek/final-cta-original.webp")).ok()).toBe(true)
   await expect(page.locator(".sos-form button")).toBeEnabled()
