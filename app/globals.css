@@ -21,8 +21,6 @@ svg { flex-shrink: 0; stroke-width: 1.9; }
 a,button,summary,select { cursor: pointer; }
 :focus-visible { outline: 3px solid #0457c0; outline-offset: 4px; }
 .dark :focus-visible { outline-color: #9edbff; }
-.skip { position: absolute; z-index: 20; left: 20px; top: -90px; background: white; padding: 14px; }
-.skip:focus { top: 10px; }
 .wrap { width: min(1240px, 100% - var(--edge) * 2); margin-inline: auto; }
 .section { padding-block: var(--gap); }
 .center { text-align: center; margin-bottom: clamp(24px, 3vw, 44px); }
@@ -71,7 +69,7 @@ a,button,summary,select { cursor: pointer; }
 .button:hover { background: color-mix(in srgb, var(--base), black 12%); transform: translateY(-2px); }
 .button:hover svg { transform: translateX(2px); }
 .button:active { transform: translateY(0); }
-.button[aria-expanded=true] svg { transform: rotate(180deg); }
+.button[aria-expanded=true] svg.lucide-arrow-down { transform: rotate(180deg); }
 
 /* Navigáció */
 header { position: fixed; inset: 0 0 auto; z-index: 5; transition: background .2s, box-shadow .2s; }
@@ -81,8 +79,8 @@ header .wrap { height: var(--header-height); }
 .logo svg { width: .56em; height: .87em; }
 header nav { display: contents; }
 header nav div { display: flex; gap: clamp(16px, 2vw, 32px); font-weight: 650; }
-nav a:not(.button), .back { transition: color .18s; }
-nav a:not(.button):hover,.back:hover { color: #044fb0; }
+nav a:not(.button) { transition: color .18s; }
+nav a:not(.button):hover { color: #044fb0; }
 header .button { font-size: 15px; min-height: 44px; padding: 6px 6px 6px 16px; }
 header .button-icon { width: 32px; height: 32px; }
 .menu { display: none; }
@@ -92,7 +90,7 @@ header .button-icon { width: 32px; height: 32px; }
 .location > svg { transition: transform .18s; }
 .location:hover > svg { transform: translateY(2px); }
 .highlights { padding-block: 36px; border-bottom: 1px solid #e1e6eb; display: flex; gap: 24px; justify-content: space-around; }
-.highlights a,.back { display: flex; align-items: center; gap: 14px; font-weight: 650; }
+.highlights a { display: flex; align-items: center; gap: 14px; font-weight: 650; }
 .highlights a:hover { color: var(--color-blue); }
 
 /* Szolgáltatások, folyamat és projektválasztó */
@@ -171,7 +169,6 @@ details p { padding: 0 24px 24px; }
 .final p { color: var(--color-navy); margin-bottom: 24px; }
 
 /* Értékelések */
-.hero-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 21px; }
 .rating-link { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 13px; border-radius: 50px; background: #ffffffc4; color: var(--color-navy); font-size: 14px; font-weight: 650; }
 .rating-link:hover { background: white; }
 .rating-link svg:first-child { color: var(--color-blue); }
@@ -255,7 +252,6 @@ details p { padding: 0 24px 24px; }
   .quote,.contact > div { padding: 22px 14px; }
   .button { font-size: 15px; gap: 10px; }
   h2 { font-size: 30px; }
-  .hero-links a > svg:last-child { display: none; }
   .review-draft { padding-inline: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -295,3 +291,9 @@ details p { padding: 0 24px 24px; }
   .ticker-group[aria-hidden=true] { display: none; }
   .ticker .review-card { scroll-snap-align: start; }
 }
+
+/* A fejléc logójának betűképe és arányos cseppje a 44 px-es CTA-hoz igazodik. */
+header .logo { font-size: 54px; line-height: 1; }
+header .logo svg { width: 28.6px; height: 44px; flex: none; }
+.hero-label { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 21px; padding: 4px 13px 4px 4px; border-radius: 50px; background: var(--color-navy); color: white; font-size: 14px; font-weight: 600; }
+.hero-label span { display: grid; place-items: center; min-width: 42px; height: 26px; border-radius: 22px; background: var(--color-blue); }

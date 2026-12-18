@@ -139,7 +139,6 @@ export function Footer() {
     </nav>
     <div className="footer-line">
       <p>Bemutatóoldal · A cégadatok, árak és vélemények minták, a képek illusztrációk.</p>
-      <a className="back" href="#kezdolap">Az oldal tetejére <ArrowUp size={16}/></a>
     </div>
   </footer>
 }

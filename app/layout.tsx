@@ -12,8 +12,7 @@ export const metadata = {
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="hu"><body id="kezdolap">
-    <a className="skip" href="#tartalom">Ugrás a tartalomra</a>
+  return <html lang="hu"><body>
     <Header />
     {children}
     <Footer />

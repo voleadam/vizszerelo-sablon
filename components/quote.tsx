@@ -3,7 +3,7 @@
 import {ClientButton, useHydrated} from "./client-button"
 
 import { createContext, useContext, useState, type FormEvent, type ReactNode } from "react"
-import { MapPin, ArrowUpRight, ChevronDown, Copy } from "lucide-react"
+import { ArrowRight, MapPin, ArrowUpRight, ChevronDown, Copy } from "lucide-react"
 import { validEmail, validPhone } from "@/app/project-request"
 import { choices } from "@/app/content"
 import { ButtonContent } from "./ui"
@@ -121,7 +121,7 @@ export function QuickQuote() {
       <Field name="contact" label="Telefonszám" placeholder="+36" short />
       <Field name="town" label="Helyszín" placeholder="Település, kerület" short />
       <Field name="message" label="Probléma" placeholder="Mi történt?" short singleLine />
-      <ClientButton className="button"><ButtonContent>Tovább</ButtonContent></ClientButton>
+      <ClientButton className="button"><ButtonContent icon={<ArrowRight />}>Tovább</ButtonContent></ClientButton>
     </form>
   </QuoteContext.Provider>
 }

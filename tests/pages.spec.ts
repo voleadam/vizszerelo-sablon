@@ -27,7 +27,8 @@ for(const [route,layout] of Object.entries(layouts)) {
     expect(sections.join(" ")).toBe(layout)
     if(layout) {
       await expect(page.locator(".quote a")).toHaveAttribute("href","/adatkezeles")
-      await page.locator("#nav a.button").evaluate((a: HTMLAnchorElement)=>a.click())
+      await expect(page.locator("#nav a.button")).toHaveAttribute("href", "tel:+36301234567")
+      await page.locator("#quote-service").scrollIntoViewIfNeeded()
       await expect(page.locator("#quote-service")).toBeInViewport()
       await page.goto(route)
       await page.evaluate(()=>window.scrollTo(0,0))

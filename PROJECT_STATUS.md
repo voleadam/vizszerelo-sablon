@@ -75,7 +75,7 @@ A nyolc mintavéleményhez tartozó portrék a portrek.webp képen vannak. A por
 
 ## Tartalomcsere és élesítés
 
-- **[app/content.ts](app/content.ts)** – cégnév, hivatalos név, cím, e-mail, fogadási idő, települések, várható kiszállás, garancia, jogosultságok. A működő nyilvános telefonszámot a helyi `.env.local` fájlban a `NEXT_PUBLIC_PHONE` változóval lehet beállítani, majd újraindítani vagy újraépíteni az alkalmazást. Minta esetén a hívás gomb csak tájékoztatást ad.
+- **[app/content.ts](app/content.ts)** – cégnév, hivatalos név, cím, e-mail, fogadási idő, települések, várható kiszállás, garancia, jogosultságok. A közös `company.phone` mező értéke +36 30 123 4567; a fejléc és a többi saját híváslink is ezt használja.
 - **Szolgáltatások** – az előnézet a három fő kategóriát használja. A vállalt munkák, képesítések, SOS elérhetőség, folyamatok és válaszok szakmai ellenőrzése szükséges. A részleteket az [app/service-details.ts](app/service-details.ts) tartalmazza. A történet és a munkatársak a [Rólunk oldalon](app/rolunk/page.tsx) cserélhetők.
 - **Árak** – az app/content.ts prices és pricingFactors listái, valamint a [közös árblokk](components/home-sections.tsx) kiszállási, minimumdíj- és felármezői várnak tényleges összegekre és az adózás, a munkadíj, az anyagköltség és a garancia pontos feltételeire.
 - **Vélemények és fotók** – az app/content.ts reviews és workExamples tömbjei fiktív minták. Az átlag a mintákból számolódik. Csak engedélyezett ügyfélidézetekkel, valós munkákkal és saját fotókkal élesíthető. A 14 [WebP-illusztráció](public/kepek) a beépített ImageGennel készült, a [képpromptok](docs/kepek.md) elmentve. A furgonon is szerepel a mintanév. Jóváhagyás után az érintett mintajelöléseket és az előnézeti láblécszöveget is frissíteni kell.
@@ -107,3 +107,9 @@ A saját ág TypeScript-ellenőrzése és buildje hibamentes volt. Az elkülön�
 ## Források
 
 Az oldalsorrend alapja a viz-gaz-sitemap.rtf. A látványterv a [PlumbFix](https://plumb-fix.framer.website/) és a csatolt négy képernyőkép alapján készült. A magyar szövegekhez a kutatási brief, az ai-szag-mentesitesi-brief.rtf és a [CopywritingCrew útmutató](https://copywritingcrew.com/website-copywriting-secrets-to-boost-your-traffic-and-sales-in-2022/) szolgált támpontként.
+
+## Fejléc és hero kis javításai · 2026. december 18.
+
+A `fix/small-header-hero` ág a `ce438a761aedb96943abcab13ea38ac8f8d87e99` commitból indul. A fejléc arányos logója a CTA magasságához igazodik, jobb oldalon közvetlen telefonlink szerepel. A főoldali hero egyetlen nem kattintható 24/7 címkét kapott, az ajánlatkérő nyila jobbra mutat. A cél és az SOS-űrlap változatlan. A lábléc tetejére ugró és a `.skip` link kikerült. A hero-címke az új hero ággal ütközhet; erről a főchat értesítést kapott.
+
+Ellenőrzés: `npm run check` és `npm run build` sikeres. A saját 3132-es porton futó külön production builden mind az 58 Playwright-teszt sikerült (asztal és mobil). A telefonlink célja `tel:+36301234567`, próbahívás nélkül ellenőrizve. A két eltávolított link nincs a DOM-ban; a rövid ajánlatkérő továbbra is nyitható.
