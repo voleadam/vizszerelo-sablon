@@ -33,6 +33,13 @@ test("Navigáció, mobilmenü és a hat kérdés billentyűzettel", async ({page
     const menu = page.locator("header button")
     await menu.click()
     await expect(menu).toHaveAttribute("aria-expanded","true")
+    const menuLinks = await page.locator("#nav div > a").evaluateAll(links =>
+      links.map(link => link.getBoundingClientRect().toJSON()))
+    expect(menuLinks.length).toBeGreaterThan(1)
+    for (let i = 0; i < menuLinks.length; i++) {
+      expect(menuLinks[i].height).toBeGreaterThanOrEqual(48)
+      if (i > 0) expect(menuLinks[i].top - menuLinks[i - 1].bottom).toBeGreaterThanOrEqual(10)
+    }
     await page.keyboard.press("Escape")
     await expect(menu).toHaveAttribute("aria-expanded","false")
     await menu.click()
