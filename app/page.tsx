@@ -6,7 +6,6 @@ import { BenefitsTicker } from "@/components/benefits-ticker"
 import { About, Pricing, ServiceArea, Testimonials, WorkGallery } from "@/components/home-sections"
 import { Call } from "@/components/call"
 import { ButtonContent, Tag } from "@/components/ui"
-import { services } from "./content"
 import { ProjectForm } from "@/components/project-form"
 import { QuickQuote, QuoteProvider } from "@/components/quote"
 
@@ -24,19 +23,15 @@ function Hero() {
         <div>
           <div className="hero-label"><span>24/7</span>24 órás szerviz</div>
           <h1 id="headline">Víz-, gáz- és fűtésszerelés</h1>
-        </div>
-        <div className="lead-contact">
+          <div className="lead-contact">
           <p>Csöpög a csap vagy hideg a radiátor? Sürgős javításnál hívjon, felújításhoz kérjen ajánlatot.</p>
           <div>
-            <a className="button" href="#tervezes"><ButtonContent>Ajánlatot kérek</ButtonContent></a>
-            <Call light />
+            <Call light showNumber />
+          </div>
           </div>
         </div>
       </div>
       <QuickQuote />
-      <div className="lead-services">
-        {services.map(service => <a key={service.slug} href={"/szolgaltatasok/" + service.slug}>{service.title}</a>)}
-      </div>
     </div>
   </section>
 }

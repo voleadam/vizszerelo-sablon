@@ -11,7 +11,7 @@ test("Fejléc, szervizcímke és eltávolított ugrólinkek", async ({page,isMob
   await expect(page.getByText("Az oldal tetejére",{exact:true})).toHaveCount(0)
   await expect(page.locator("main#tartalom")).toHaveCount(1)
   const quick = page.locator(".sos-form")
-  await expect(quick.getByRole("button", {name:"Tovább"}).locator("svg.lucide-arrow-right")).toHaveCount(1)
+  await expect(quick.getByRole("button", {name:"Küldés"}).locator("svg.lucide-arrow-right")).toHaveCount(1)
   if (isMobile) await page.getByRole("button",{name:"Menü megnyitása"}).click()
   const call = page.locator("header nav > a.button")
   await expect(call).toHaveText("+36 30 123 4567")

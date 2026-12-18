@@ -30,14 +30,14 @@ header[data-home=true][data-scrolled=false]:not(.expanded) .wrap {
 .lead > .wrap { max-width: 1130px; }
 .lead-copy {
   display: grid;
-  grid-template-columns: 1fr minmax(410px, 39%);
+  grid-template-columns: minmax(0, 1fr);
   align-items: end;
   gap: 5%;
 }
 .lead h1 { font-size: clamp(58px, 5.2vw, 78px); text-wrap: wrap; font-weight: 580; line-height: 1.04; }
-.lead-contact { text-align: right; }
+.lead-contact { text-align: left; margin-top: 20px; }
 .lead-contact > p { color: #f5faff; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
-.lead-contact > div { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.lead-contact > div { display: flex; justify-content: flex-start; gap: 12px; margin-top: 24px; }
 .lead-contact dialog { text-align: left; }
 .lead-services { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 25px; font-size: 14px; color: #dae8f7; }
 .lead-services a:hover, .lead a.location:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -102,7 +102,7 @@ button.town-card:hover { box-shadow: 0 7px 22px #143d6714; transform: translateY
   .lead h1 { font-size: 5.5vw; }
 }
 @media (max-width: 940px) {
-  .lead-copy { grid-template-columns: 1fr 1fr; }
+  .lead-copy { grid-template-columns: minmax(0, 1fr); }
   .lead .hero-links a { font-size: 13px; gap: 5px; }
   .lead-contact > div { flex-wrap: wrap; gap: 8px; }
   .lead-contact .button { font-size: 14px; gap: 6px; padding-left: 12px; }
@@ -142,3 +142,6 @@ button.town-card:hover { box-shadow: 0 7px 22px #143d6714; transform: translateY
   .sos-form { grid-template-columns: 1fr; }
   .lead-services { font-size: 12px; gap: 10px; }
 }
+
+.sos-form .quick-status { grid-column: 1 / -1; margin: 0; color: var(--color-ink); }
+.sos-form .quick-status:empty { display: none; }

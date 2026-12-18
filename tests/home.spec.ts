@@ -58,7 +58,7 @@ test("Navigáció, mobilmenü és a hat kérdés billentyűzettel", async ({page
 test("Hívógombok és az előnézeti ablak",async({page})=>{
   await page.goto("/")
   const buttons = page.getByText("Hívom a szerelőt", {exact:true})
-  await expect(buttons).toHaveCount(2)
+  await expect(buttons).toHaveCount(1)
   for (const button of await buttons.all()) {
     if(await button.getAttribute("href")) {
       await expect(button).toHaveAttribute("href",/^tel:\+?\d{8,15}$/)
@@ -73,55 +73,27 @@ test("Hívógombok és az előnézeti ablak",async({page})=>{
   }
 })
 
-test("Rövid űrlap, magyar hibák és másolás adatküldés nélkül", async({page,context})=>{
-  await context.addInitScript(() => {
-    let clipboard = ""
-    Object.defineProperty(navigator, "clipboard", {value: {
-      writeText: async (value: string) => {clipboard = value},
-      readText: async () => clipboard,
-    }})
-  })
+test("A rövid űrlap ellenőriz és csak visszaigazolás után jelez sikert", async ({page}) => {
   await page.goto("/")
-  const quick = page.locator(".sos-form")
-  await quick.getByText("Tovább").click()
-  await expect(quick.locator(".error")).toHaveCount(4)
-  await expect(quick.getByLabel("Név")).toBeFocused()
-  await quick.getByLabel("Név").fill("Teszt Elek")
-  await quick.getByLabel("Helyszín").fill("Tesztváros")
-  await quick.getByLabel("Probléma").fill("Folyik a csap.")
-  await quick.getByLabel("Telefonszám").fill("proba@example.com")
-  await quick.getByText("Tovább").click()
-  await expect(quick.getByLabel("Telefonszám")).toBeFocused()
-  await quick.getByLabel("Telefonszám").fill("+36 00 000 0000")
-  await quick.getByText("Tovább").click()
-  await expect(page).toHaveURL(/\/#ajanlat$/)
-  const quote = page.locator(".quote")
-  await expect(quote.getByLabel("Szolgáltatás")).toBeFocused()
-  await expect(quote.getByLabel("Név")).toHaveValue("Teszt Elek")
-  await expect(quote.getByLabel("Település")).toHaveValue("Tesztváros")
-  await expect(quote.locator("textarea")).toHaveValue("Folyik a csap.")
-  const contact = page.locator("#quote-contact")
-  await expect(contact).toHaveValue("+36 00 000 0000")
-  await quote.getByLabel("Szolgáltatás").selectOption("Vízszerelés")
-  await quote.locator("textarea").clear()
-  await contact.fill("hibas@")
-  await quote.locator("button").click()
-  await expect(quote.getByText("Adjon meg egy telefonszámot vagy e-mail-címet.")).toBeVisible()
-  await expect(quote.getByText("Írja le röviden, milyen munkáról van szó.")).toBeVisible()
-  await expect(quote.locator('[role="status"]')).toBeEmpty()
-  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe("")
-  await contact.fill("proba@example.com")
-  await quote.locator("textarea").fill("Folyik a csap.")
-  const posts:string[]=[]
-  page.on("request", r=>{if(r.method()==="POST") posts.push(r.url())})
-  const submit = quote.getByRole("button", {name: "Ajánlatot kérek"})
-  await expect(submit).toHaveAttribute("type", "submit")
-  await submit.click()
-  await expect(quote.getByRole("status")).toHaveText("Az ajánlatkérés jelenleg még nem küldhető el.")
-  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe("")
-  await expect(contact).toHaveValue("proba@example.com")
-  await expect(quote.locator("textarea")).toHaveValue("Folyik a csap.")
-  expect(posts).toEqual([])
+  const form = page.locator(".sos-form")
+  await form.getByRole("button", {name:"Küldés"}).click()
+  await expect(form.locator(".error")).toHaveCount(4)
+  await form.getByLabel("Név").fill("Teszt Elek")
+  await form.getByLabel("Telefonszám").fill("+36 30 123 4567")
+  await form.getByLabel("Helyszín").fill("Tesztváros")
+  await form.getByLabel("Probléma").fill("Folyik a csap")
+  let count = 0
+  await page.route("**/api/gyors-ajanlat", async route => {
+    count++
+    expect(route.request().postDataJSON()).toEqual({name:"Teszt Elek", phone:"+36 30 123 4567", town:"Tesztváros", message:"Folyik a csap"})
+    await route.fulfill(count === 1 ? {status:503, json:{accepted:false}} : {status:200, json:{accepted:true}})
+  })
+  await form.getByRole("button", {name:"Küldés"}).click()
+  await expect(form.getByRole("status")).toContainText("nem sikerült")
+  await expect(form.getByLabel("Név")).toHaveValue("Teszt Elek")
+  await form.getByRole("button", {name:"Küldés"}).click()
+  await expect(form.getByRole("status")).toContainText("megkaptuk")
+  await expect(page).toHaveURL(/\/$/)
 })
 
 test("Vágólap nélkül is megmaradnak a megadott adatok", async({page})=>{

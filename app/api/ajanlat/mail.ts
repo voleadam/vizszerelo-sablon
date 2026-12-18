@@ -31,3 +31,20 @@ export async function sendQuote(data: RequestData, config: NodeJS.ProcessEnv, tr
     return false
   }
 }
+
+export type QuickRequest = {name: string; phone: string; town: string; message: string}
+
+export async function sendQuickQuote(data: QuickRequest, config: NodeJS.ProcessEnv, transport = fetch) {
+  const { RESEND_API_KEY: key, QUOTE_FROM: from, QUOTE_TO: to } = config
+  if (config.QUOTE_MAIL_MODE !== "live" || !key?.trim() || !from || !to || !validEmail(from) || !validEmail(to)) return false
+  const body = JSON.stringify({from, to: [to], subject: "Új gyors hibabejelentés", text: [
+    "Név: " + data.name, "Telefon: " + data.phone, "Helyszín: " + data.town, "Probléma: " + data.message,
+  ].join("\n")})
+  const id = createHmac("sha256", key).update(body).digest("hex")
+  try {
+    const response = await transport("https://api.resend.com/emails", {method:"POST", cache:"no-store", redirect:"error", signal:AbortSignal.timeout(10000), headers:{Authorization:"Bearer " + key, "Content-Type":"application/json", "Idempotency-Key":id}, body})
+    if (!response.ok) return false
+    const receipt = await response.json()
+    return !receipt.error && typeof receipt.id === "string" && receipt.id.trim().length > 0
+  } catch { return false }
+}
