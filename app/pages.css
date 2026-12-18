@@ -44,6 +44,12 @@ main .wrap.contact { margin-inline: auto; }
 .contact dl dt { color: #dae3ef; font-size: 14px; }
 .contact dd { overflow-wrap: anywhere; font-size: 18px; }
 .contact dl { margin-top: 15px; }
+@media (width > 760px) {
+  .contact-full { grid-template-areas: "details quote"; reading-flow: grid-rows; }
+  .contact-full > .dark { grid-area: details; }
+  .contact-full > .quote { grid-area: quote; }
+}
+
 
 /* Szolgáltatások és történet */
 .service-details {

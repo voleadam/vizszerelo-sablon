@@ -68,6 +68,23 @@ for(const [route,layout] of Object.entries(layouts)) {
   })
 }
 
+test("A Kapcsolat oldalon az ajánlatkérő mobilon az elérhetőségek fölött van", async ({page, isMobile}) => {
+  await page.goto("/kapcsolat")
+  const contact = page.locator("#kapcsolat")
+  const form = contact.getByRole("form", {name:"Ajánlatkérés"})
+  const details = contact.getByRole("heading", {name:"Elérhetőségeink"}).locator("..")
+  await expect(form).toBeVisible()
+  const formBox = (await form.boundingBox())!
+  const detailsBox = (await details.boundingBox())!
+  if (isMobile) {
+    await expect(contact.locator(":scope > :first-child")).toHaveAttribute("id", "ajanlat")
+    expect(formBox.y + formBox.height).toBeLessThan(detailsBox.y)
+  } else {
+    expect(detailsBox.x + detailsBox.width).toBeLessThan(formBox.x)
+    expect(detailsBox.y).toBeCloseTo(formBox.y)
+  }
+})
+
 for(const [index, title] of ["Vízszerelés","Gázszerelés","Fűtésszerelés"].entries()) {
   test(title+" · részletező, GYIK és előtöltés",async({page,isMobile})=>{
     await page.emulateMedia({reducedMotion:"reduce"})

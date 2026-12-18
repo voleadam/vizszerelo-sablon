@@ -72,7 +72,9 @@ export function Contact({full = false, includeName = false}: {full?: boolean; in
     {icon: Clock, label:"Elérhetőség", value:company.hours},
     {icon: MapPin, label:"Kiszállás", value:company.towns.join(", ")},
   ]
-  return <section id="kapcsolat" className="wrap contact frame">
+  const form = <QuoteForm includeName={includeName} />
+  return <section id="kapcsolat" className={full ? "wrap contact frame contact-full" : "wrap contact frame"}>
+    {full && form}
     <div className="dark">
       <Tag icon={Phone}>Kapcsolat · mintaadatok</Tag>
       <h2>{full ? "Elérhetőségeink" : "Javításhoz hívjon minket"}</h2>
@@ -88,7 +90,7 @@ export function Contact({full = false, includeName = false}: {full?: boolean; in
       </>}
       <Call light />
     </div>
-    <QuoteForm includeName={includeName} />
+    {!full && form}
   </section>
 }
 
