@@ -4,7 +4,7 @@ import { Testimonials, WorkGallery } from "@/components/home-sections"
 export const metadata = {title:"Munkáink", description:"Képes példák fürdőszobai és konyhai vízszerelésre, kazáncserére és fűtési munkákra."}
 
 export default function WorkPage() {
-  return <InnerPage>
+  return <InnerPage extraTop>
     <Intro tag="Munkáink" title="Szerelési munkák képekben"
       text="Kattintson a képre a nagyításhoz, majd lapozzon a munkák között." />
     <WorkGallery all />

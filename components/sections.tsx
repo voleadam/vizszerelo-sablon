@@ -9,8 +9,8 @@ import { RatingLink } from "./home-sections"
 
 export { ServiceCards } from "./service-cards"
 
-export function InnerPage({children, service}: {children: ReactNode; service?: string}) {
-  return <main className="inner" id="tartalom">
+export function InnerPage({children, service, extraTop = false}: {children: ReactNode; service?: string; extraTop?: boolean}) {
+  return <main className={extraTop ? "inner inner-extra-top" : "inner"} id="tartalom">
     <QuoteProvider service={service}>{children}</QuoteProvider>
   </main>
 }

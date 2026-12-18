@@ -34,9 +34,9 @@ header[data-home=true][data-scrolled=false]:not(.expanded) .wrap {
   align-items: end;
   gap: 5%;
 }
-.lead h1 { font-size: clamp(58px, 5.2vw, 78px); text-wrap: wrap; font-weight: 580; line-height: 1.04; }
+.lead h1 { max-width: 630px; font-size: clamp(58px, 5.2vw, 78px); text-wrap: wrap; font-weight: 580; line-height: 1.04; }
 .lead-contact { text-align: left; margin-top: 20px; }
-.lead-contact > p { color: #f5faff; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+.lead-contact > p { max-width: 630px; color: #f5faff; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
 .lead-contact > div { display: flex; justify-content: flex-start; gap: 12px; margin-top: 24px; }
 .lead-contact dialog { text-align: left; }
 .lead-services { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 25px; font-size: 14px; color: #dae8f7; }

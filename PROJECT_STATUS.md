@@ -172,3 +172,7 @@ Az Árak és Kapcsolat oldalon az értékelési összesítő azonos megjelenés�
 Az Árak és Kapcsolat oldali értékelési címkék visszakapták az eredeti lekerekítést.
 
 A főoldali hero egyoszlopos szöveget és telefonszámos híváslinket kapott. A gyorsűrlap a név, telefonszám, helyszín és probléma megadásával külön szerveroldali útvonalon küld; csak a fogadó szolgáltatás igazolása után jelez sikert. A kézbesítéshez továbbra is szükséges az éles levelezési konfiguráció.
+
+## Összevont helyi előnézet · 2026. december 18.
+
+A főoldali és belső oldali hero címek és leírások maximális szélessége 630 px. A Szolgáltatások, Munkáink, Árak és Kapcsolat oldalak tetején további 50 px térköz jelenik meg. A módosítások az összevont helyi előnézet alapján készültek.

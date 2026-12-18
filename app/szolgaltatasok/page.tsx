@@ -4,7 +4,7 @@ import { Pricing, Testimonials, WorkGallery } from "@/components/home-sections"
 export const metadata = { title: "Szolgáltatások", description: "Vízszerelés, gázkészülékcsere és fűtésjavítás. Tudnivalók a felméréshez és az ajánlatkéréshez." }
 
 export default function Services() {
-  return <InnerPage>
+  return <InnerPage extraTop>
     <Intro tag="Szolgáltatások" title="Milyen munkához keres szerelőt?"
       text="A csaptelep cseréjétől a padlófűtés kialakításáig itt találja a munkák leírását és a várható költségek tételeit."/>
     <ServiceCards />
