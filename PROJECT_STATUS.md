@@ -6,6 +6,10 @@ Elkészült a 10 oldalas, magyar nyelvű sablon. A sitemap feltételes részei i
 
 A szolgáltatások és az egyes szerelési szolgáltatások oldalain a Szerelési díjak feletti „Árak · minta” címke nem jelenik meg.
 
+## Záró felhívás
+
+A közös záró felhívás visszakapta a korábbi képes hátterét és lekerekített kártyáját. A főoldalon és minden olyan belső oldalon, ahol szerepel, azonos térközt és reszponzív megjelenést használ.
+
 ## Kiszállási terület elrendezése
 
 A kiszállás egyeztetésére vezető gomb középen, mindkét oszlop alatt található. Asztalon a kép alsó éle a településkártyák aljához igazodik; mobilon a tartalom egymás alatt marad.

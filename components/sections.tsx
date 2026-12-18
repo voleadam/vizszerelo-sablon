@@ -105,7 +105,7 @@ export function Questions({items = questions, title = "Hibabejelentés és aján
 }
 
 export function FinalCTA({home = false}: {home?: boolean}) {
-  return <section className="wrap sky final" id="felujitas">
+  return <section className="wrap final" id="felujitas">
     <h2>{home ? "Fürdőszobát újít fel?" : "Egyeztessünk a szerelésről"}</h2>
     <p>{home ? "Írja meg, mi kerül új helyre, és mikorra tervezi a bontást." : "Írja meg, melyik településen és milyen munkához kér szerelőt."}</p>
     <a className="button navy" href={home ? "#tervezes" : "#ajanlat"}>
