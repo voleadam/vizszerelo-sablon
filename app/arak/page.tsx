@@ -7,7 +7,7 @@ export default function PricesPage() {
   return <InnerPage>
     <Intro tag="Árak" title="Mennyibe kerül a szerelés?" rating staticRating
       text="A csere árát befolyásolja, hogy az új alkatrész a régi helyére illik-e. Ha a csöveket is át kell alakítani, azt külön számoljuk. Az árlista egyelőre minta."/>
-    <Pricing all />
+    <Pricing all hideTag />
     <WorkGallery />
     <Testimonials />
     <Contact />

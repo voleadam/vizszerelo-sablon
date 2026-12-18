@@ -8,7 +8,7 @@ A hat szolgáltatáskártya az oldal többi ikonjához illeszkedő Lucide-vonali
 
 ## Szerelési díjak
 
-A szolgáltatások és az egyes szerelési szolgáltatások oldalain a Szerelési díjak feletti „Árak · minta” címke nem jelenik meg.
+Az Árak, a Szolgáltatások és az egyes szerelési szolgáltatások oldalain a Szerelési díjak feletti „Árak · minta” címke nem jelenik meg.
 
 ## Záró felhívás
 
