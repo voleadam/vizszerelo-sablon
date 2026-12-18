@@ -77,13 +77,17 @@ export function ServiceArea() {
   return <section id="kiszallas" className="coverage section">
     <div className="wrap">
       <div className="coverage-intro">
-        <Tag icon={MapPin}>Kiszállási terület · mintatelepülések</Tag>
-        <h2>Hová kér szerelőt?</h2>
-        <p>Válassza ki a települést, és kitöltjük a helyszínt az ajánlatkérőben. A kiszállás díját és időpontját a munka alapján egyeztetjük.</p>
-        <a className="button" href="#ajanlat"><ButtonContent>Kiszállást egyeztetek</ButtonContent></a>
+        <div>
+          <Tag icon={MapPin}>Kiszállási terület · mintatelepülések</Tag>
+          <h2>Hová kér szerelőt?</h2>
+          <p>Válassza ki a települést, és kitöltjük a helyszínt az ajánlatkérőben. A kiszállás díját és időpontját a munka alapján egyeztetjük.</p>
+        </div>
         <Image src="/kepek/hero.webp" alt="VízPont szerelő a furgon mellett" width={1536} height={1024} sizes="(max-width: 760px) 90vw, 460px"/>
       </div>
-      <TownPicker towns={company.towns} />
+      <div className="coverage-choices">
+        <TownPicker towns={company.towns} />
+        <a className="button" href="#ajanlat"><ButtonContent>Kiszállást egyeztetek</ButtonContent></a>
+      </div>
     </div>
   </section>
 }

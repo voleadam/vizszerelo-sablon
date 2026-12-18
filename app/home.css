@@ -62,8 +62,11 @@ header[data-home=true][data-scrolled=false]:not(.expanded) .wrap {
 }
 .plan-intro { padding-top: 24px; }
 .plan-intro p:not(.tag), .coverage-intro p:not(.tag) { margin-top: 18px; font-size: 17px; max-width: 45ch; }
-.plan-intro a, .coverage-intro a { margin-top: 25px; }
+.plan-intro a { margin-top: 25px; }
 .coverage { background: #eaf4fb; }
+.coverage > .wrap { align-items: stretch; }
+.coverage-intro { display: flex; flex-direction: column; justify-content: space-between; }
+.coverage-choices > .button { margin-top: 25px; }
 .coverage-intro img { width: 92%; aspect-ratio: 2; object-fit: cover; object-position: center bottom; border-radius: var(--radius); margin: 36px auto 0; }
 .coverage .town-picker {
   display: grid;
