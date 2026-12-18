@@ -166,3 +166,5 @@ A főoldali projektválasztóból eltávolítottuk a nyitóblokkhoz visszavezet�
 Az Árak és Kapcsolat oldalon az értékelési összesítő azonos megjelenésű, nem kattintható címke, nyíl ikon nélkül.
 
 Az Árak és Kapcsolat oldali értékelési címkék visszakapták az eredeti lekerekítést.
+
+A főoldali hero egyoszlopos szöveget és telefonszámos híváslinket kapott. A gyorsűrlap a név, telefonszám, helyszín és probléma megadásával külön szerveroldali útvonalon küld; csak a fogadó szolgáltatás igazolása után jelez sikert. A kézbesítéshez továbbra is szükséges az éles levelezési konfiguráció.

@@ -89,7 +89,7 @@ test("Kapcsolati hibák, elutasítás, újrapróbálás és egyszeri elfogadás"
     await route.fulfill({status:200, json:{accepted:true}})
   })
   await page.goto("/")
-  await page.locator('#nyito a[href="#tervezes"]').click()
+  await page.locator("#tervezes").scrollIntoViewIfNeeded()
   const form = page.locator("#tervezes form")
   const next = form.getByRole("button",{name:"Tovább"})
   await form.getByRole("button",{name:"Vízbekötés"}).click()
@@ -124,7 +124,7 @@ test("Kapcsolati hibák, elutasítás, újrapróbálás és egyszeri elfogadás"
   release()
   await expect(page.locator("#tervezes [role=status]")).toContainText("Megkaptuk az ajánlatkérését.")
   expect(count).toBe(3)
-  await expect(page).toHaveURL(/\/#tervezes$/)
+  await expect(page).toHaveURL(/\/$/)
 })
 
 test("A településkártyák és a gyorslinkek megtartják az útvonalakat", async ({page}) => {
@@ -132,7 +132,7 @@ test("A településkártyák és a gyorslinkek megtartják az útvonalakat", asy
   await page.goto("/")
   await page.locator("#kiszallas").scrollIntoViewIfNeeded()
   await expect(page.locator("#kiszallas")).toBeInViewport()
-  await expect(page.locator(".lead-services a")).toHaveCount(3)
+  await expect(page.locator(".lead-services a")).toHaveCount(0)
   for (const town of ["Budapest", "Budaörs", "Érd", "Törökbálint", "Diósd"]) {
     await page.locator("#kiszallas").getByRole("button", {name:new RegExp("^"+town)}).click()
     await expect(page.locator("#quote-town")).toHaveValue(town)

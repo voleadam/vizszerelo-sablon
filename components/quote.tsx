@@ -2,7 +2,7 @@
 
 import {ClientButton, useHydrated} from "./client-button"
 
-import { createContext, useContext, useState, type FormEvent, type ReactNode } from "react"
+import { createContext, useContext, useRef, useState, type FormEvent, type ReactNode } from "react"
 import { ArrowRight, MapPin, ArrowUpRight, ChevronDown, Copy } from "lucide-react"
 import { validEmail, validPhone } from "@/app/project-request"
 import { choices } from "@/app/content"
@@ -87,7 +87,7 @@ function Field({name, label, placeholder, short = false, singleLine = false}: {n
     </div> : name === "message" && !singleLine
       ? <textarea {...props} rows={4} maxLength={2000} />
       : <input {...props} type={short && name === "contact" ? "tel" : "text"}
-        maxLength={name === "message" ? 2000 : 160}
+        maxLength={name === "message" ? (short ? 1000 : 2000) : name === "name" && short ? 120 : name === "town" && short ? 100 : name === "contact" && short ? 32 : 160}
         autoComplete={name === "town" ? "address-level2" : name === "name" ? "name" : name === "contact" && short ? "tel" : "off"} />}
     {error && <span id={id + "-error"} className="error">{error}</span>}
   </div>
@@ -105,15 +105,21 @@ function focusError(form: HTMLFormElement) {
 }
 
 export function QuickQuote() {
-  const {change} = useQuote()
   const quick = useQuoteState()
-  function proceed(event: FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<"idle" | "sending" | "failed" | "accepted">("idle")
+  const pending = useRef(false)
+  async function proceed(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const keys: Key[] = ["name", "contact", "town", "message"]
-    if (!quick.validate(keys, true)) return focusError(event.currentTarget)
-    for (const key of keys) change(key, quick.fields[key])
-    location.hash = "ajanlat"
-    document.getElementById("quote-service")?.focus({preventScroll: true})
+    if (pending.current || status === "accepted") return
+    if (!quick.validate(["name", "contact", "town", "message"], true)) return focusError(event.currentTarget)
+    pending.current = true
+    setStatus("sending")
+    try {
+      const {name, contact: phone, town, message} = quick.fields
+      const response = await fetch("/api/gyors-ajanlat", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({name, phone, town, message})})
+      if (!response.ok || (await response.json()).accepted !== true) throw new Error()
+      setStatus("accepted")
+    } catch { setStatus("failed") } finally { pending.current = false }
   }
   return <QuoteContext.Provider value={quick}>
     <form className="sos-form" aria-label="Gyors hibabejelentés" noValidate onSubmit={proceed}>
@@ -121,7 +127,8 @@ export function QuickQuote() {
       <Field name="contact" label="Telefonszám" placeholder="+36" short />
       <Field name="town" label="Helyszín" placeholder="Település, kerület" short />
       <Field name="message" label="Probléma" placeholder="Mi történt?" short singleLine />
-      <ClientButton className="button"><ButtonContent icon={<ArrowRight />}>Tovább</ButtonContent></ClientButton>
+      <ClientButton className="button" disabled={status === "sending" || status === "accepted"}><ButtonContent icon={<ArrowRight />}>{status === "sending" ? "Küldés..." : "Küldés"}</ButtonContent></ClientButton>
+      <p role="status" aria-live="polite" className="quick-status">{status === "accepted" ? "Köszönjük, megkaptuk a hibabejelentést." : status === "failed" ? "A küldés nem sikerült. Kérjük, próbálja újra, vagy hívjon minket." : ""}</p>
     </form>
   </QuoteContext.Provider>
 }
