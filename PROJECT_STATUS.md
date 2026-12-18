@@ -4,7 +4,7 @@ Elkészült a 10 oldalas, magyar nyelvű sablon. A sitemap feltételes részei i
 
 ## Kiszállási terület elrendezése
 
-A kiszállás egyeztetésére vezető gomb a településkártyák alatt található. Asztalon a bal oldali szöveg és kép kitölti a kártyákkal és gombbal közös oszlopmagasságot; mobilon a tartalom egymás alatt marad.
+A kiszállás egyeztetésére vezető gomb középen, mindkét oszlop alatt található. Asztalon a kép alsó éle a településkártyák aljához igazodik; mobilon a tartalom egymás alatt marad.
 
 ## Kiszállási terület képe
 

@@ -86,8 +86,8 @@ export function ServiceArea() {
       </div>
       <div className="coverage-choices">
         <TownPicker towns={company.towns} />
-        <a className="button" href="#ajanlat"><ButtonContent>Kiszállást egyeztetek</ButtonContent></a>
       </div>
+      <a className="button coverage-action" href="#ajanlat"><ButtonContent>Kiszállást egyeztetek</ButtonContent></a>
     </div>
   </section>
 }
