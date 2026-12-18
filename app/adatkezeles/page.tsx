@@ -5,7 +5,7 @@ export const metadata = {title:"Adatkezelési tájékoztató", description:"Az a
 
 const topics = [
   ["Adatkezelő", company.legalName + " · " + company.address + " · " + company.email + " · " + company.phone],
-  ["Ajánlatkérés az előnézetben", "A böngésző a kiválasztott munkát, a települést, a megadott elérhetőséget és a munkaleírást használja az ajánlatkérés összeállításához. Az űrlap ezeket az adatokat nem küldi el a vállalkozásnak."],
+  ["Ajánlatkérés az előnézetben", "A gyors űrlap és a másolható ajánlatkérés adatai a böngészőben maradnak. Az ötlépéses ajánlatkérő elküldéskor a munka adatait, a települést, az időzítést, a nevet, a telefonszámot és az e-mail-címet a szervernek adja át ellenőrzésre. Bekapcsolt levélküldésnél a szerver ezeket e-mailben továbbítja a vállalkozásnak az egyeztetéshez."],
   ["Vélemények és másolás", "Az értékelés piszkozat marad. A másolás gomb a készülék vágólapjára helyezi a megadott szöveget. A vágólapon a szöveg az oldal bezárása után is megmaradhat."],
   ["Telefonos és írásos megkeresések", "[A kezelt adatok köre, az adatkezelés célja, jogalapja és időtartama csatornánként. Az ajánlatkérések és a megrendelések kezelése.]"],
   ["Adatfeldolgozók és címzettek", "[Tárhely, levelezés és űrlapszolgáltató neve, elérhetősége, feladata, adattovábbítás részletei.]"],
