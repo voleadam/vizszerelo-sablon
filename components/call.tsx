@@ -7,11 +7,11 @@ import { useId, useRef } from "react"
 import { company } from "@/app/content"
 import { ButtonContent } from "./ui"
 
-export function Call({light = false, showNumber = false}: {light?: boolean; showNumber?: boolean}) {
+export function Call({light = false, showNumber = false, navy = false, label}: {light?: boolean; showNumber?: boolean; navy?: boolean; label?: string}) {
   const dialog = useRef<HTMLDialogElement>(null)
   const id = useId()
-  const style = light ? "button light" : "button"
-  const content = <ButtonContent icon={<Phone />}>{showNumber ? company.phone : "Hívom a szerelőt"}</ButtonContent>
+  const style = light ? "button light" : navy ? "button navy" : "button"
+  const content = <ButtonContent icon={<Phone />}>{label ?? (showNumber ? company.phone : "Hívom a szerelőt")}</ButtonContent>
   const phone = company.phone.replace(/[\s()-]/g, "")
   if (/^\+?[0-9]{8,15}$/.test(phone)) {
     return <a className={style} href={"tel:" + phone}>{content}</a>

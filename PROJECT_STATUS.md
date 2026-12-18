@@ -180,3 +180,7 @@ A főoldali hero egyoszlopos szöveget és telefonszámos híváslinket kapott. 
 ## Összevont helyi előnézet · 2026. december 18.
 
 A főoldali és belső oldali hero címek és leírások maximális szélessége 630 px. A Szolgáltatások, Munkáink, Árak és Kapcsolat oldalak tetején további 50 px térköz jelenik meg. A módosítások az összevont helyi előnézet alapján készültek.
+
+## Főoldali hívásgomb
+
+A főoldali gyors hibabejelentő Küldés gombja mellett sötétkék „Hívj minket” gomb található; a korábbi külön hero hívásgomb helyére került.

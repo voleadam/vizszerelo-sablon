@@ -4,7 +4,6 @@ import { ArrowDown, ClipboardList, MapPin, MessageCircle, Ruler, Wrench } from "
 import { Contact, FinalCTA, Questions, ServiceCards } from "@/components/sections"
 import { BenefitsTicker } from "@/components/benefits-ticker"
 import { About, Pricing, ServiceArea, Testimonials, WorkGallery } from "@/components/home-sections"
-import { Call } from "@/components/call"
 import { ButtonContent, Tag } from "@/components/ui"
 import { ProjectForm } from "@/components/project-form"
 import { QuickQuote, QuoteProvider } from "@/components/quote"
@@ -25,9 +24,6 @@ function Hero() {
           <h1 id="headline">Víz-, gáz- és fűtésszerelés</h1>
           <div className="lead-contact">
           <p>Csöpög a csap vagy hideg a radiátor? Sürgős javításnál hívjon, felújításhoz kérjen ajánlatot.</p>
-          <div>
-            <Call light showNumber />
-          </div>
           </div>
         </div>
       </div>

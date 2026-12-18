@@ -53,7 +53,7 @@ header[data-home=true][data-scrolled=false]:not(.expanded) .wrap {
   padding: 18px 20px 20px;
   border-radius: 18px;
 }
-.sos-form button { margin-top: 27px; }
+.sos-actions { display: flex; align-items: flex-start; gap: 8px; margin-top: 27px; }
 #tervezes, .coverage > .wrap {
   display: grid;
   grid-template-columns: minmax(0, 40fr) minmax(0, 54fr);
@@ -107,7 +107,7 @@ button.town-card:hover { box-shadow: 0 7px 22px #143d6714; transform: translateY
   .lead-contact > div { flex-wrap: wrap; gap: 8px; }
   .lead-contact .button { font-size: 14px; gap: 6px; padding-left: 12px; }
   .sos-form { grid-template-columns: 1fr 1fr; }
-  .sos-form button { grid-column: 1/-1; margin: 0; }
+  .sos-actions { grid-column: 1/-1; margin: 0; flex-wrap: wrap; }
   #tervezes, .coverage > .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .plan-intro { padding: 0; }
   .plan-intro p:not(.tag), .coverage-intro p:not(.tag) { max-width: 65ch; }

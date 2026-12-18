@@ -7,6 +7,7 @@ import { ArrowRight, MapPin, ArrowUpRight, ChevronDown, Copy } from "lucide-reac
 import { validEmail, validPhone } from "@/app/project-request"
 import { choices } from "@/app/content"
 import { ButtonContent } from "./ui"
+import { Call } from "./call"
 
 const initial = { name: "", service: "", town: "", contact: "", message: "" }
 type Fields = typeof initial
@@ -127,7 +128,10 @@ export function QuickQuote() {
       <Field name="contact" label="Telefonszám" placeholder="+36" short />
       <Field name="town" label="Helyszín" placeholder="Település, kerület" short />
       <Field name="message" label="Probléma" placeholder="Mi történt?" short singleLine />
-      <ClientButton className="button" disabled={status === "sending" || status === "accepted"}><ButtonContent icon={<ArrowRight />}>{status === "sending" ? "Küldés..." : "Küldés"}</ButtonContent></ClientButton>
+      <div className="sos-actions">
+        <ClientButton className="button" disabled={status === "sending" || status === "accepted"}><ButtonContent icon={<ArrowRight />}>{status === "sending" ? "Küldés..." : "Küldés"}</ButtonContent></ClientButton>
+        <Call navy label="Hívj minket" />
+      </div>
       <p role="status" aria-live="polite" className="quick-status">{status === "accepted" ? "Köszönjük, megkaptuk a hibabejelentést." : status === "failed" ? "A küldés nem sikerült. Kérjük, próbálja újra, vagy hívjon minket." : ""}</p>
     </form>
   </QuoteContext.Provider>
