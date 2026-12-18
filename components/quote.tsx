@@ -1,13 +1,14 @@
 "use client"
 
-import {ClientButton} from "./client-button"
+import {ClientButton, useHydrated} from "./client-button"
 
 import { createContext, useContext, useState, type FormEvent, type ReactNode } from "react"
-import { ArrowDown, ArrowUpRight, Bath, CookingPot, House, Pipette, ChevronDown, Copy } from "lucide-react"
-import { choices, projects } from "@/app/content"
+import { MapPin, ArrowUpRight, ChevronDown, Copy } from "lucide-react"
+import { validEmail, validPhone } from "@/app/project-request"
+import { choices } from "@/app/content"
 import { ButtonContent } from "./ui"
 
-const initial = { service: "", town: "", contact: "", message: "" }
+const initial = { name: "", service: "", town: "", contact: "", message: "" }
 type Fields = typeof initial
 type Key = keyof Fields
 type Errors = Partial<Fields>
@@ -15,7 +16,7 @@ type QuoteState = {
   fields: Fields
   change: (key: Key, value: string) => void
   errors: Errors
-  validate: (keys: Key[]) => boolean
+  validate: (keys: Key[], phoneOnly?: boolean) => boolean
   setNotice: (text: string) => void
   notice: string
 }
@@ -30,18 +31,16 @@ function useQuote() {
 
 function errorFor(key: Key, value: string) {
   switch (key) {
+    case "name": return !/\p{L}/u.test(value) && "Adja meg a nevét."
     case "service": return !choices.includes(value) && "Válassza ki a munkát."
     case "town": return !/\p{L}/u.test(value) && "Adja meg a települést."
-    case "contact": {
-      const phone = value.replace(/[\s()-]/g, "")
-      return !/^\+?\d{8,15}$/.test(phone) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
-        && "Adjon meg egy telefonszámot vagy e-mail-címet."
-    }
+    case "contact": return !validPhone(value) && !validEmail(value)
+      && "Adjon meg egy telefonszámot vagy e-mail-címet."
     case "message": return !value && "Írja le röviden, milyen munkáról van szó."
   }
 }
 
-export function QuoteProvider({children, service = ""}: {children: ReactNode; service?: string}) {
+function useQuoteState(service = "") {
   const [fields, setFields] = useState({...initial, service})
   const [errors, setErrors] = useState<Errors>({})
   const [notice, setNotice] = useState("")
@@ -50,24 +49,30 @@ export function QuoteProvider({children, service = ""}: {children: ReactNode; se
     setErrors(prev => ({ ...prev, [key]: undefined }))
     setNotice("")
   }
-  function validate(keys: Key[]) {
+  function validate(keys: Key[], phoneOnly = false) {
     const next: Errors = {}
     for (const key of keys) {
       const error = errorFor(key, fields[key].trim())
       if (error) next[key] = error
     }
+    if (phoneOnly && !validPhone(fields.contact.trim())) next.contact = "Adjon meg érvényes telefonszámot."
     setErrors(next)
     return !Object.keys(next).length
   }
-  return <QuoteContext.Provider value={{fields, errors, change, validate, notice, setNotice}}>{children}</QuoteContext.Provider>
+  return {fields, errors, change, validate, notice, setNotice}
 }
 
-function Field({name, label, placeholder, short = false}: {name: Key; label: string; placeholder?: string; short?: boolean}) {
+export function QuoteProvider({children, service}: {children: ReactNode; service?: string}) {
+  const state = useQuoteState(service)
+  return <QuoteContext.Provider value={state}>{children}</QuoteContext.Provider>
+}
+
+function Field({name, label, placeholder, short = false, singleLine = false}: {name: Key; label: string; placeholder?: string; short?: boolean; singleLine?: boolean}) {
   const { fields, change, errors } = useQuote()
   const id = (short ? "short-" : "quote-") + name
   const error = errors[name]
   const props = {
-    id, value: fields[name], placeholder, required: true,
+    id, value: fields[name], placeholder, required: name !== "name" || short,
     onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => change(name, event.target.value),
     "aria-invalid": !!error, "aria-describedby": error ? id + "-error" : undefined,
   }
@@ -79,17 +84,19 @@ function Field({name, label, placeholder, short = false}: {name: Key; label: str
         {choices.map(title => <option key={title}>{title}</option>)}
       </select>
       <ChevronDown className="chevron" size={18}/>
-    </div> : name === "message"
+    </div> : name === "message" && !singleLine
       ? <textarea {...props} rows={4} maxLength={2000} />
-      : <input {...props} maxLength={160} autoComplete={name === "town" ? "address-level2" : "off"} />}
+      : <input {...props} type={short && name === "contact" ? "tel" : "text"}
+        maxLength={name === "message" ? 2000 : 160}
+        autoComplete={name === "town" ? "address-level2" : name === "name" ? "name" : name === "contact" && short ? "tel" : "off"} />}
     {error && <span id={id + "-error"} className="error">{error}</span>}
   </div>
 }
 
-function JobFields({short = false}: {short?: boolean}) {
+function JobFields() {
   return <>
-    <Field name="service" label="Szolgáltatás" short={short} />
-    <Field name="town" label="Település" placeholder="Hol lenne a munka?" short={short} />
+    <Field name="service" label="Szolgáltatás" />
+    <Field name="town" label="Település" placeholder="Hol lenne a munka?" />
   </>
 }
 
@@ -98,23 +105,33 @@ function focusError(form: HTMLFormElement) {
 }
 
 export function QuickQuote() {
-  const [open, setOpen] = useState(false)
-  const { validate } = useQuote()
+  const {change} = useQuote()
+  const quick = useQuoteState()
   function proceed(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!validate(["service", "town"])) return focusError(event.currentTarget)
+    const keys: Key[] = ["name", "contact", "town", "message"]
+    if (!quick.validate(keys, true)) return focusError(event.currentTarget)
+    for (const key of keys) change(key, quick.fields[key])
     location.hash = "ajanlat"
-    document.getElementById("quote-contact")?.focus({preventScroll: true})
+    document.getElementById("quote-service")?.focus({preventScroll: true})
   }
-  return <>
-    <ClientButton className="button navy" aria-expanded={open} aria-controls="rovid-ajanlat" onClick={() => setOpen(!open)}>
-      <ButtonContent icon={<ArrowDown />}>Ajánlatot kérek</ButtonContent>
-    </ClientButton>
-    <form id="rovid-ajanlat" hidden={!open} className="quick" aria-label="Rövid ajánlatkérő" noValidate onSubmit={proceed}>
-      <JobFields short />
+  return <QuoteContext.Provider value={quick}>
+    <form className="sos-form" aria-label="Gyors hibabejelentés" noValidate onSubmit={proceed}>
+      <Field name="name" label="Név" placeholder="Teljes név" short />
+      <Field name="contact" label="Telefonszám" placeholder="+36" short />
+      <Field name="town" label="Helyszín" placeholder="Település, kerület" short />
+      <Field name="message" label="Probléma" placeholder="Mi történt?" short singleLine />
       <ClientButton className="button"><ButtonContent>Tovább</ButtonContent></ClientButton>
     </form>
-  </>
+  </QuoteContext.Provider>
+}
+
+const tips: Record<string, string> = {
+  Budapest: "A város mellé írja be a kerületet is.",
+  Budaörs: "Javításnál írja meg, hol látja a hibát.",
+  Érd: "Jelezze, ha a vízóra körül van a gond.",
+  Törökbálint: "Felújításnál írja meg, mi kerül új helyre.",
+  Diósd: "Írja meg, mikor kezdődött a probléma.",
 }
 
 export function TownPicker({towns}: {towns: string[]}) {
@@ -126,49 +143,45 @@ export function TownPicker({towns}: {towns: string[]}) {
     document.getElementById(fields.service ? "quote-contact" : "quote-service")?.focus({preventScroll:true})
   }
   return <form className="town-picker" aria-label="Kiszállási helyszín" onSubmit={proceed} noValidate>
-    {towns.length > 0 && <div className="town-list">
-      {towns.map(town => <ClientButton key={town} type="button" aria-pressed={fields.town === town}
-        onClick={() => change("town",town)}>{town}</ClientButton>)}
-    </div>}
-    <label htmlFor="town">Település, kerület</label>
-    <div className="town-row">
-      <input id="town" required maxLength={160} autoComplete="address-level2" value={fields.town}
-        aria-invalid={!!errors.town} aria-describedby={errors.town ? "town-error" : undefined}
-        onChange={event => change("town",event.target.value)} />
-      <ClientButton className="button"><ButtonContent>Az ajánlatkérőhöz</ButtonContent></ClientButton>
+    {towns.map(town => <ClientButton key={town} type="button" className="town-card" onClick={() => {
+      change("town", town)
+      location.hash = "ajanlat"
+      document.getElementById(fields.service ? "quote-contact" : "quote-service")?.focus({preventScroll:true})
+    }}>
+      <span className="tile"><MapPin size={23}/></span>
+      <strong>{town}</strong><ArrowUpRight size={18}/>
+      <span>{tips[town] ?? "A részleteket az ajánlatkérőben adhatja meg."}</span>
+    </ClientButton>)}
+    <div className="town-card custom-town">
+      <label htmlFor="town">Másik település?</label>
+      <p>Kérdezzen rá a kiszállásra.</p>
+      <div className="town-row">
+        <input id="town" required maxLength={160} placeholder="Település" autoComplete="address-level2" value={fields.town}
+          aria-invalid={!!errors.town} aria-describedby={errors.town ? "town-error" : undefined}
+          onChange={event => change("town",event.target.value)} />
+        <ClientButton className="tile" aria-label="Az ajánlatkérőhöz"><ArrowUpRight size={20}/></ClientButton>
+      </div>
+      {errors.town && <span className="error" id="town-error">{errors.town}</span>}
     </div>
-    {errors.town && <span className="error" id="town-error">{errors.town}</span>}
   </form>
 }
 
 export function Choice({title, children, className, label}: {title: string; children: ReactNode; className: string; label?: string}) {
   const { change } = useQuote()
-  return <a className={className} href="#ajanlat" aria-label={(label || title) + " – ajánlatkérés"}
+  const active = useHydrated()
+  return <a className={className} href={active ? "#ajanlat" : undefined} aria-disabled={!active} aria-label={(label || title) + " – ajánlatkérés"}
     onClick={() => change("service", title)}>
     {children}<span className="circle"><ArrowUpRight size={20} /></span>
   </a>
 }
 
-const projectIcons = [Bath, CookingPot, House, Pipette]
-
-export function ProjectPicker() {
-  return <div className="frame project-grid">
-    {projects.map((title, i) => {
-      const Icon = projectIcons[i]
-      return <Choice key={title} className="project" title={title}>
-        <Icon size={28}/><span>{title}</span>
-      </Choice>
-    })}
-  </div>
-}
-
-export function QuoteForm() {
+export function QuoteForm({includeName = false}: {includeName?: boolean}) {
   const {fields, validate, notice, setNotice} = useQuote()
   async function copyDraft(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!validate(["service", "town", "contact", "message"])) return focusError(event.currentTarget)
-    const {service, town, contact, message} = fields
-    const draft = ["Ajánlatkérés – " + service, town, message, contact].map(value => value.trim()).join("\n\n")
+    const {service, town, contact, message, name} = fields
+    const draft = ["Ajánlatkérés – " + service, town, message, name, contact].filter(Boolean).map(value => value.trim()).join("\n\n")
     try {
       await navigator.clipboard.writeText(draft)
       setNotice("Az ajánlatkérés a vágólapra került. Az üzenetet még el kell küldenie.")
@@ -180,6 +193,7 @@ export function QuoteForm() {
   return <form id="ajanlat" className="quote" aria-label="Ajánlatkérés" noValidate onSubmit={copyDraft}>
     <h3>Ajánlatkérés</h3>
     <div className="pair"><JobFields /></div>
+    {includeName && <Field name="name" label="Név (opcionális)" />}
     <Field name="contact" label="Telefonszám vagy e-mail-cím" placeholder="Adja meg az elérhetőségét" />
     <Field name="message" label="A hiba vagy a tervezett munka" placeholder="Például a mosogató alatt csöpög a szifon, amikor leengedem a vizet." />
     <p className="note">Ebben az előnézetben kimásolhatja a kitöltött ajánlatkérést. Az űrlap nem küld adatot a szerelőnek.</p>

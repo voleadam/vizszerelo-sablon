@@ -1,3 +1,4 @@
+import "./home.css"
 import Image from "next/image"
 import { ArrowDown, MapPin, MessageCircle, Ruler, Wrench } from "lucide-react"
 import { Contact, FinalCTA, Questions, ServiceCards } from "@/components/sections"
@@ -5,7 +6,9 @@ import { BenefitsTicker } from "@/components/benefits-ticker"
 import { About, Pricing, RatingLink, ServiceArea, Testimonials, WorkGallery } from "@/components/home-sections"
 import { Call } from "@/components/call"
 import { ButtonContent, Tag } from "@/components/ui"
-import { ProjectPicker, QuickQuote, QuoteProvider } from "@/components/quote"
+import { services } from "./content"
+import { ProjectForm } from "@/components/project-form"
+import { QuickQuote, QuoteProvider } from "@/components/quote"
 
 export const metadata = {
   title: "Víz-, gáz- és fűtésszerelés",
@@ -14,22 +17,31 @@ export const metadata = {
 }
 
 function Hero() {
-  return <section className="hero sky" id="nyito" aria-labelledby="headline">
-    <div className="intro wrap">
-      <div className="hero-links">
-        <a className="location" href="#kiszallas">
-          <span><MapPin size={16}/></span>
-          Kiszállási terület
-          <ArrowDown size={15}/>
-        </a>
-        <RatingLink />
+  return <section className="lead" id="nyito" aria-labelledby="headline">
+    <Image src="/kepek/egyeztetes.webp" alt="" fill sizes="100vw" preload />
+    <div className="wrap">
+      <div className="lead-copy">
+        <div>
+          <div className="hero-links">
+            <a className="location" href="#kiszallas">
+              <span><MapPin size={16}/></span>Kiszállási terület<ArrowDown size={15}/>
+            </a>
+            <RatingLink />
+          </div>
+          <h1 id="headline">Víz-, gáz- és fűtésszerelés</h1>
+        </div>
+        <div className="lead-contact">
+          <p>Csöpög a csap vagy hideg a radiátor? Sürgős javításnál hívjon, felújításhoz kérjen ajánlatot.</p>
+          <div>
+            <a className="button" href="#tervezes"><ButtonContent>Ajánlatot kérek</ButtonContent></a>
+            <Call light />
+          </div>
+        </div>
       </div>
-      <h1 id="headline">Víz-, gáz- és fűtésszerelés</h1>
-      <p>Ha szivárog a víz vagy hideg marad a radiátor, hívjon minket. Felújításhoz töltse ki az ajánlatkérőt.</p>
-      <div className="actions"><Call /><QuickQuote /></div>
-    </div>
-    <div className="landscape">
-      <Image src="/kepek/hero.webp" alt="" width={1536} height={1024} unoptimized preload />
+      <QuickQuote />
+      <div className="lead-services">
+        {services.map(service => <a key={service.slug} href={"/szolgaltatasok/" + service.slug}>{service.title}</a>)}
+      </div>
     </div>
   </section>
 }
@@ -55,17 +67,19 @@ function Planning() {
           )}</ol>
         </div>
         <div className="meeting">
-          <Image src="/kepek/egyeztetes.webp" alt="" fill sizes="(max-width: 760px) 100vw, 640px" className="object-cover" />
+          <Image src="/kepek/viz.webp" alt="" fill sizes="(max-width: 760px) 100vw, 640px" className="object-cover" />
         </div>
       </div>
     </section>
     <section className="wrap section" id="tervezes">
-      <div className="center">
+      <div className="plan-intro">
         <Tag>Ajánlatkérés</Tag>
         <h2>Milyen munkát tervez?</h2>
-        <p>A kiválasztott munka bekerül az űrlapba.</p>
+        <p>Válassza ki a munkát, és kérjen ajánlatot néhány rövid kérdés megválaszolásával.</p>
+        <p>Elég, ha tudja, melyik helyiséget alakítaná át. Ha még bizonytalan a részletekben, válassza az egyeztetést. A pontos címre most nincs szükség.</p>
+        <a className="text-link" href="#nyito">Sürgős javítást kérek ↑</a>
       </div>
-      <ProjectPicker />
+      <ProjectForm />
     </section>
   </>
 }
@@ -81,7 +95,7 @@ export default function Home() {
       <WorkGallery />
       <ServiceArea />
       <Pricing />
-      <Contact />
+      <Contact includeName />
     </QuoteProvider>
     <About />
     <Questions />

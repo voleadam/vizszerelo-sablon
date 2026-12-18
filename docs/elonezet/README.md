@@ -1,5 +1,16 @@
 # Képernyőképek
 
+## Főoldali változások · december 18.
+
+| Szakasz | Asztali | Mobil |
+| --- | --- | --- |
+| Nyitókép és gyors űrlap | [1440 px](lead-nyito-1440.jpg) | [390 px](lead-nyito-390.jpg) |
+| Projektválasztás | [1440 px](lead-tervezes-1440.jpg) | [390 px](lead-tervezes-390.jpg) |
+| Szerkeszthető összegzés | [1440 px](lead-summary-1440.jpg) | [390 px](lead-summary-390.jpg) |
+| Kiszállási területek | [1440 px](lead-kiszallas-1440.jpg) | [390 px](lead-kiszallas-390.jpg) |
+
+## Korábbi előnézetek
+
 Főoldali előnysáv · [Asztali nézet](elonyok-1328.png) · [Mobilnézet](elonyok-390.png)
 
 Szolgáltatáskártyák · [Asztali nézet](szolgaltataskartyak-1340.png) · [Mobilnézet](szolgaltataskartyak-390.png)
