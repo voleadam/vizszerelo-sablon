@@ -67,7 +67,7 @@ function Field({name, label, placeholder, short = false}: {name: Key; label: str
   const id = (short ? "short-" : "quote-") + name
   const error = errors[name]
   const props = {
-    id, value: fields[name], placeholder, required: true,
+    id, value: fields[name], placeholder, required: !(short && name === "contact"),
     onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => change(name, event.target.value),
     "aria-invalid": !!error, "aria-describedby": error ? id + "-error" : undefined,
   }
@@ -190,16 +190,17 @@ export function QuoteForm() {
 }
 
 export function ServiceForm({gas}: {gas: boolean}) {
-  const {validate} = useQuote()
+  const {fields, validate} = useQuote()
   function proceed(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!validate(["town","message"])) return focusError(event.currentTarget)
+    if (!validate(fields.contact.trim() ? ["town","contact","message"] : ["town","message"])) return focusError(event.currentTarget)
     location.hash = "ajanlat"
     document.getElementById("quote-contact")?.focus({preventScroll:true})
   }
   return <form className="service-form" aria-label="Munka részletei" noValidate onSubmit={proceed}>
     <h3>{gas ? "Tervezett gázszerelés" : "Időpont-egyeztetés"}</h3>
     <Field name="town" label="Település" placeholder="Hol lenne a munka?" short />
+    <Field name="contact" label="Telefonszám vagy e-mail-cím" placeholder="Később is megadhatja" short />
     <Field name="message" label={gas ? "Milyen átalakítást tervez?" : "Mi a probléma?"} short />
     <ClientButton className="button"><ButtonContent>Tovább az ajánlatkéréshez</ButtonContent></ClientButton>
   </form>

@@ -1,6 +1,7 @@
 import { company } from "@/app/content"
 import { Benefits, Contact, FinalCTA, InnerPage, Intro } from "@/components/sections"
 import { Testimonials, WorkGallery } from "@/components/home-sections"
+import { History } from "lucide-react"
 import { Tag } from "@/components/ui"
 
 export const metadata = {title:"Rólunk", description:"A VízPont története, szakemberei és a szerelés menete."}
@@ -18,7 +19,7 @@ export default function AboutPage() {
       image="csapat" action="Kapcsolatfelvétel" href="#kapcsolat" />
     <section className="story" id="tortenet">
       <div className="wrap breakdown">
-        <div><Tag>Történetünk · mintaszöveg</Tag><h2>Az első csapcserétől a közös munkákig</h2></div>
+        <div><Tag icon={History}>Történetünk · mintaszöveg</Tag><h2>Az első csapcserétől a közös munkákig</h2></div>
         <ol>{milestones.map(([title, body],i) =>
           <li key={title}><span>0{i+1}</span><h3>{title}</h3><p>{body}</p></li>
         )}</ol>

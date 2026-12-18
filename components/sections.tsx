@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import Image from "next/image"
-import { ArrowRight, ArrowUp, BadgeCheck, CalendarDays, ClipboardList, Clock, Mail, MapPin, Phone, Plus } from "lucide-react"
+import { ArrowRight, ArrowUp, BadgeCheck, CalendarDays, ClipboardList, CircleHelp, Clock, Images, Mail, MapPin, MessageSquareText, Phone, Plus, ReceiptText, Users, Wrench } from "lucide-react"
 import { company, links, questions, services } from "@/app/content"
 import { ButtonContent, Logo, Tag } from "./ui"
 import { Call } from "./call"
@@ -15,8 +15,13 @@ export function InnerPage({children, service}: {children: ReactNode; service?: s
   </main>
 }
 
+const introIcons = {
+  "Szolgáltatások": Wrench, "Munkáink": Images, "Rólunk": Users,
+  "Árak": ReceiptText, "Kapcsolat": Phone, "Ügyfélvélemények": MessageSquareText,
+}
+
 type IntroProps = {
-  tag: string
+  tag: keyof typeof introIcons
   title: string
   text: string
   image?: string
@@ -28,7 +33,7 @@ type IntroProps = {
 export function Intro({tag, title, text, image, rating, action, href = "#ajanlat"}: IntroProps) {
   return <section className={"wrap page-intro " + (image ? "illustrated" : "compact")} id="nyito">
     <div>
-      <Tag>{tag}</Tag>
+      <Tag icon={introIcons[tag]}>{tag}</Tag>
       <h1>{title}</h1>
       <p>{text}</p>
       {action && <div className="intro-actions">
@@ -69,7 +74,7 @@ export function Contact({full = false}: {full?: boolean}) {
   ]
   return <section id="kapcsolat" className="wrap contact frame">
     <div className="dark">
-      <Tag>Kapcsolat · mintaadatok</Tag>
+      <Tag icon={Phone}>Kapcsolat · mintaadatok</Tag>
       <h2>{full ? "Elérhetőségeink" : "Javításhoz hívjon minket"}</h2>
       {full ? <dl>{contacts.map(({icon: Icon, label, value}) =>
         <div key={label}>
@@ -89,7 +94,7 @@ export function Contact({full = false}: {full?: boolean}) {
 
 export function Questions({items = questions, title = "Hibabejelentés és ajánlatkérés"}: {items?: string[][]; title?: string}) {
   return <section className="wrap faq" id="gyik">
-    <div><Tag>Gyakori kérdések</Tag><h2>{title}</h2></div>
+    <div><Tag icon={CircleHelp}>Gyakori kérdések</Tag><h2>{title}</h2></div>
     <div className="frame">
       {items.map(([question, answer]) => <details key={question} name="faq">
         <summary>{question}<span className="circle"><Plus size={19}/></span></summary>

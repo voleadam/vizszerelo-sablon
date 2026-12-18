@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, type LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import { company } from "@/app/content"
 
@@ -14,6 +14,9 @@ export function ButtonContent({ children, icon = <ArrowRight /> }: { children: R
   return <>{children}<span className="button-icon" aria-hidden="true">{icon}</span></>
 }
 
-export function Tag({children}: {children: ReactNode}) {
-  return <p className="tag"><span aria-hidden="true">/</span> {children}</p>
+export function Tag({icon: Icon, children}: {icon: LucideIcon; children: ReactNode}) {
+  return <span className="tag">
+    <span aria-hidden="true"><Icon size={16} /></span>
+    {children}
+  </span>
 }
