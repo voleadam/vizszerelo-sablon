@@ -60,14 +60,14 @@ export function Testimonials({service}: {service?: string}) {
 export function WorkGallery({all = false, examples}: {all?: boolean; examples?: string[]}) {
   const work = examples ? workExamples.filter(item => examples.includes(item.service)).slice(0, 3) : all ? workExamples : workExamples.slice(0, 3)
   return <section id="munkaink" className="wrap gallery">
-    <Tag icon={Images}>Képgaléria</Tag>
+    {!all && <><Tag icon={Images}>Képgaléria</Tag>
     <div className="gallery-head">
       <div>
         <h2>{examples ? "Kapcsolódó munkatípusok" : "Szerelési és felújítási példák"}</h2>
         <p>Válogatott stockfotók és szemléltető képek a munkatípusokról.</p>
       </div>
       {!all && <a className="text-link" href="/munkaink">Teljes képgaléria →</a>}
-    </div>
+    </div></>}
     <GalleryGrid items={work} full={all} />
   </section>
 }

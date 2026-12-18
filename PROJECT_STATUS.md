@@ -140,3 +140,7 @@ Az oldalsorrend alapja a viz-gaz-sitemap.rtf. A látványterv a [PlumbFix](https
 A `fix/small-header-hero` ág a `ce438a761aedb96943abcab13ea38ac8f8d87e99` commitból indul. A fejléc arányos logója a CTA magasságához igazodik, jobb oldalon közvetlen telefonlink szerepel. A főoldali hero egyetlen nem kattintható 24/7 címkét kapott, az ajánlatkérő nyila jobbra mutat. A cél és az SOS-űrlap változatlan. A lábléc tetejére ugró és a `.skip` link kikerült. A hero-címke az új hero ággal ütközhet; erről a főchat értesítést kapott.
 
 Ellenőrzés: `npm run check` és `npm run build` sikeres. A saját 3132-es porton futó külön production builden mind az 58 Playwright-teszt sikerült (asztal és mobil). A telefonlink célja `tel:+36301234567`, próbahívás nélkül ellenőrizve. A két eltávolított link nincs a DOM-ban; a rövid ajánlatkérő továbbra is nyitható.
+
+## Munkáink galéria
+
+A Munkáink oldalon a hero után közvetlenül a képgaléria következik; a külön galériacím és bevezető szöveg kikerült. Más oldalakon a galéria címe megmaradt.
