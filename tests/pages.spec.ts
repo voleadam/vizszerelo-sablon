@@ -50,7 +50,12 @@ for(const [route,layout] of Object.entries(layouts)) {
     }
     expect(errors).toEqual([])
     if(route==="/munkaink" || route==="/arak") await expect(page.locator("#munkaink button[aria-label^=Nagyítás]")).toHaveCount(route==="/munkaink" ? 9 : 3)
-    if(route==="/arak") await expect(page.locator("#nyito .rating-link")).toBeVisible()
+    if(route==="/arak" || route==="/kapcsolat") {
+      const rating = page.locator("#nyito .rating-static")
+      await expect(rating).toBeVisible()
+      await expect(rating).not.toHaveAttribute("href")
+      await expect(rating.locator("svg")).toHaveCount(1)
+    }
     if(route==="/kapcsolat") {
       const rating = page.locator("#nyito .rating-static")
       await expect(rating).toBeVisible()

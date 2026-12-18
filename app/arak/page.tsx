@@ -5,7 +5,7 @@ export const metadata = {title:"Árak", description:"A kiszállás, a víz-, gá
 
 export default function PricesPage() {
   return <InnerPage>
-    <Intro tag="Árak" title="Mennyibe kerül a szerelés?" rating
+    <Intro tag="Árak" title="Mennyibe kerül a szerelés?" rating staticRating
       text="A csere árát befolyásolja, hogy az új alkatrész a régi helyére illik-e. Ha a csöveket is át kell alakítani, azt külön számoljuk. Az árlista egyelőre minta."/>
     <Pricing all />
     <WorkGallery />
