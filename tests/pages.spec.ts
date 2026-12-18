@@ -59,7 +59,7 @@ for(const [route,layout] of Object.entries(layouts)) {
       await expect(rating.locator("svg")).toHaveCount(1)
     }
     await expect(page.locator('a[href^="/velemenyek"]')).toHaveCount(0)
-    await expect(page.locator(".caption")).toHaveCount(0)
+    await expect(page.locator(".caption")).toHaveCount(await page.locator(".work-card").count())
   })
 }
 

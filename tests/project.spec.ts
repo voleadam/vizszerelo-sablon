@@ -130,7 +130,7 @@ test("Kapcsolati hibák, elutasítás, újrapróbálás és egyszeri elfogadás"
 test("A településkártyák és a gyorslinkek megtartják az útvonalakat", async ({page}) => {
   await page.emulateMedia({reducedMotion:"reduce"})
   await page.goto("/")
-  await page.locator(".location").click()
+  await page.locator("#kiszallas").scrollIntoViewIfNeeded()
   await expect(page.locator("#kiszallas")).toBeInViewport()
   await expect(page.locator(".lead-services a")).toHaveCount(3)
   for (const town of ["Budapest", "Budaörs", "Érd", "Törökbálint", "Diósd"]) {

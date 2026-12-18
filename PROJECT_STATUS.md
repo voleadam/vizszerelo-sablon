@@ -2,6 +2,18 @@
 
 Elkészült a 10 oldalas, magyar nyelvű sablon. A sitemap feltételes részei is láthatók. A hiányzó adatokat a kérésnek megfelelően cserélhető minták helyettesítik. Az előnézet helyben fut, a keresőindexelés letiltva. Éles adatfogadás és közzététel nem történt.
 
+## Jóváhagyott ágak integrációja · 2026. december 18.
+
+Új ág az origin/main ce438a761aedb96943abcab13ea38ac8f8d87e99 állapotából, codex/integrate-approved-no-gallery néven. Beolvasztva az öt kért ág, home-lead-coverage (27a906b), service-sticky-visuals (429efcd), small-header-hero (47d5f46), small-reviews-images (08161d6) és small-quote-submit (2490ff1).
+
+Az új nyitóblokkon a frissebb 24/7 címke, telefonszám és jobbra nyíl szerepel. A véleményoldal és a rá mutató linkek megszűntek. A régi kapcsolatfelvételi űrlap küldés nélküli előnézetet ad. Az öt lépéses projektűrlap megtartotta a POST végpontot, a szerveroldali ellenőrzést és a fogadó szolgáltatás visszaigazolásához kötött sikert. A levélküldés bekapcsolásához továbbra is szükséges a dokumentált szerverkonfiguráció.
+
+A works-gallery ágból sem commitot, sem fájlt nem vettünk át. A Munkáink oldal fájlja, a galériaképek és az adatok változatlanok. A közös WorkGallery a megosztott Tag ikon kivételével az eredeti. Megmaradt a képrács, az Illusztráció jelölés és a kattintásos előtöltés. A külön integrációs teszt kilenc oldalon minden munkakártyát végigkattint mindkét nézetben. A galéria munkamappáját nem módosítottuk.
+
+Az npm run check és npm run build sikerült. A kész builden 86/86 Playwright-teszt sikerült mobilon és asztalon, beleértve a beküldési hibákat, az újrapróbálást, az egyszeri fogadást és a galéria előtöltését. Valódi e-mailt nem küldtünk. A mobilos és asztali látványt külön is ellenőriztük, a képek a docs/elonezet/integracio mappában vannak. Az első tesztkörben feltárt árlista-elrendezési átfedést javítottuk.
+
+A GitHubon nincs konfigurált Actions-workflow, repository webhook, Pages-oldal, deployment vagy deployment environment, a main commiton nincs külső deploy check. Az indexelési tiltás változatlan.
+
 ## Szolgáltatásoldalak és címkék · fix/service-sticky-visuals
 
 A kiinduló commit a közös `ce438a761aedb96943abcab13ea38ac8f8d87e99`. A részletezőkön a hero után balra a szolgáltatás leírása és az SOS tájékoztatás, jobbra a rövid űrlap látható. A gázoldalon a vészhelyzeti tájékoztatás és az MVM-link megelőzi a szerelési leírást. Az űrlap, valamint a GYIK, a Történetünk és az Árak oldal díjlistája melletti bevezető 761 px-től a fejléc alatt marad a saját oszloppárjának végéig. Mobilon a tartalom egymás alatt olvasható.

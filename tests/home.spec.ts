@@ -157,7 +157,7 @@ test("A munkapéldák és a település együtt kerülnek az ajánlatkérőbe", 
   const work = page.locator(".work-card")
   const services = ["Fürdőszoba-felújítás", "Konyha átalakítása", "Házépítés"]
   for (const [index, service] of services.entries()) {
-    await expect(work.nth(index)).not.toContainText("Illusztráció")
+    await expect(work.nth(index)).toContainText("Illusztráció")
     await work.nth(index).click()
     await expect(page.locator("#quote-service")).toHaveValue(service)
   }

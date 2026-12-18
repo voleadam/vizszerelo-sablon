@@ -174,7 +174,7 @@ details p { padding: 0 24px 24px; }
 .rating-link { min-height: 34px; padding: 4px 13px; border-radius: 50px; background: #ffffffc4; }
 .rating-link:hover { background: white; }
 .rating-link svg:first-child, .rating-static svg:first-child { color: var(--color-blue); }
-.feedback, .pricing { display: grid; grid-template-columns: 2fr 3fr; gap: 7%; }
+.feedback, .price-columns { display: grid; grid-template-columns: 2fr 3fr; gap: 7%; }
 .feedback { padding-bottom: var(--gap); align-items: center; }
 .feedback > div:first-child p:not(.tag) { margin-top: 16px; }
 .review-draft { display: grid; gap: 18px; padding: clamp(22px, 3vw, 42px); }
@@ -239,7 +239,7 @@ details p { padding: 0 24px 24px; }
   .highlights { flex-direction: column; align-items: flex-start; padding-block: 26px; font-size: 16px; }
   .highlights a { gap: 15px; }
   .frame { padding: 7px; gap: 7px; border-radius: calc(var(--radius) + 7px); }
-  .feedback, .pricing { grid-template-columns: 1fr; gap: 28px; }
+  .feedback, .price-columns { grid-template-columns: 1fr; gap: 28px; }
   .about img { order: 2; }
   .service-grid,.contact,.faq,.split { grid-template-columns: 1fr; }
   .faq,.split { gap: 32px; }
@@ -310,3 +310,5 @@ header .logo { font-size: 54px; line-height: 1; }
 header .logo svg { width: 28.6px; height: 44px; flex: none; }
 .hero-label { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 21px; padding: 4px 13px 4px 4px; border-radius: 50px; background: var(--color-navy); color: white; font-size: 14px; font-weight: 600; }
 .hero-label span { display: grid; place-items: center; min-width: 42px; height: 26px; border-radius: 22px; background: var(--color-blue); }
+
+.caption { position: absolute; top: 24px; left: 24px; background: white; border-radius: 24px; padding: 7px 12px; font-size: 13px; font-weight: 650; }
