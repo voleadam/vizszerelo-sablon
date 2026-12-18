@@ -108,17 +108,23 @@ test("Rövid űrlap, magyar hibák és másolás adatküldés nélkül", async({
   await quote.locator("button").click()
   await expect(quote.getByText("Adjon meg egy telefonszámot vagy e-mail-címet.")).toBeVisible()
   await expect(quote.getByText("Írja le röviden, milyen munkáról van szó.")).toBeVisible()
+  await expect(quote.locator('[role="status"]')).toBeEmpty()
+  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe("")
   await contact.fill("proba@example.com")
   await quote.locator("textarea").fill("Folyik a csap.")
   const posts:string[]=[]
   page.on("request", r=>{if(r.method()==="POST") posts.push(r.url())})
-  await quote.locator("button").click()
-  await expect(quote.getByRole("status")).toContainText("vágólapra került")
-  expect(await page.evaluate(()=>navigator.clipboard.readText())).toContain("Folyik a csap.")
+  const submit = quote.getByRole("button", {name: "Ajánlatot kérek"})
+  await expect(submit).toHaveAttribute("type", "submit")
+  await submit.click()
+  await expect(quote.getByRole("status")).toHaveText("Az ajánlatkérés jelenleg még nem küldhető el.")
+  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe("")
+  await expect(contact).toHaveValue("proba@example.com")
+  await expect(quote.locator("textarea")).toHaveValue("Folyik a csap.")
   expect(posts).toEqual([])
 })
 
-test("Sikertelen másoláskor megmarad a beírt szöveg", async({page})=>{
+test("Vágólap nélkül is megmaradnak a megadott adatok", async({page})=>{
   await page.addInitScript(()=>Object.defineProperty(navigator, "clipboard", {value:undefined}))
   await page.goto("/#ajanlat")
   const quote = page.locator(".quote")
@@ -127,7 +133,7 @@ test("Sikertelen másoláskor megmarad a beírt szöveg", async({page})=>{
   await quote.getByLabel("Telefonszám vagy e-mail-cím").fill("+36 00 000 0000")
   await quote.locator("textarea").fill("Szivárog a víz.")
   await quote.locator("button").click()
-  await expect(quote.getByRole("status")).toContainText("nem engedte a másolást")
+  await expect(quote.getByRole("status")).toHaveText("Az ajánlatkérés jelenleg még nem küldhető el.")
   await expect(quote.locator("textarea")).toHaveValue("Szivárog a víz.")
 })
 
