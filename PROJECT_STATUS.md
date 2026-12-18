@@ -10,9 +10,9 @@ A fejléc teljes logója a navigációs telefonhívó gomb 44 px-es magasságáh
 
 A Munkáink oldalon 17 kép látható, ebből 11 új Pexels-fotó helyben tárolt WebP formátumban. A galéria a fotókat és a korábbi generált képeket munkatípusok szemléltetésére használja. A [forráslista](docs/galeria-kepek.md) fotónként rögzíti a forrást és a szerzőt, valamint ismerteti a Pexels licencet és a kreditálást.
 
-Asztalon az első kilenc kép három oszlopban, mobilon két oszlopban jelenik meg. A további nyolc kép egy kattintással megnyitható, a rács kilenc képre zárható vissza. A többi oldal legfeljebb három képet mutat. A képre kattintva vagy a nagyítógombot billentyűvel aktiválva teljes képernyős nézet nyílik. Nyilakkal lehet léptetni, Escape-pel vagy az X gombbal bezárni. Az ajánlatkérő előtöltése külön művelet.
+Asztalon az első kilenc kép három oszlopban, mobilon két oszlopban jelenik meg. A további nyolc kép egy kattintással megnyitható, a rács kilenc képre zárható vissza. A többi oldal legfeljebb három képet mutat. A képre kattintva vagy a nagyítógombot billentyűvel aktiválva teljes képernyős nézet nyílik. Nyilakkal lehet léptetni, Escape-pel vagy az X gombbal bezárni. A képek alatt nincs külön ajánlatkérő gomb. A nagyított nézet kék vezérlőket és lekerekített képet kapott; a billentyűs használat változatlan.
 
-Az npm run check, az npm run build és a kész buildre futtatott npm test -- --workers=2 sikerült. Mind a 90 Playwright-teszt átment. Külön ellenőriztük a képadagokat, a nagyítást és a galériából induló előtöltést mind a kilenc érintett oldalon, továbbá a nyitóblokkot, a rövid űrlap adatátadását és az öt lépéses ajánlatkérést. Az indexelés tiltott, a valódi levélküldés nincs bekapcsolva.
+Az npm run check, az npm run build és a kész buildre futtatott npm test -- --workers=2 sikerült. Mind a 90 Playwright-teszt átment. Külön ellenőriztük a képadagokat, a nagyítást és a galériagombok eltávolítását mind a kilenc érintett oldalon, továbbá a nyitóblokkot, a rövid űrlap adatátadását és az öt lépéses ajánlatkérést. Az indexelés tiltott, a valódi levélküldés nincs bekapcsolva.
 
 [Asztali rács](docs/elonezet/galeria/racs-1440.jpg) · [Mobil rács](docs/elonezet/galeria/racs-390.jpg) · [Asztali nagyítás](docs/elonezet/galeria/nagyitas-1440.jpg) · [Mobil nagyítás](docs/elonezet/galeria/nagyitas-390.jpg)
 

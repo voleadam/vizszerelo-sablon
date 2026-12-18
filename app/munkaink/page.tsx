@@ -6,7 +6,7 @@ export const metadata = {title:"Munkáink", description:"Képes példák fürdő
 export default function WorkPage() {
   return <InnerPage>
     <Intro tag="Munkáink" title="Szerelési munkák képekben"
-      text="Kattintson a képre a nagyításhoz. Az „Ajánlatot kérek” művelet a kapcsolódó szolgáltatást választja ki az űrlapon." />
+      text="Kattintson a képre a nagyításhoz, majd lapozzon a munkák között." />
     <WorkGallery all />
     <Benefits />
     <Testimonials />

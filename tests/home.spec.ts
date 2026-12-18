@@ -151,23 +151,16 @@ test("Sitemap szerinti sorrend és új szakaszok", async ({page}) => {
   await expect(page.locator("#tortenet h2")).toBeVisible()
 })
 
-test("A munkapéldák és a település együtt kerülnek az ajánlatkérőbe", async({page})=>{
+test("A település átkerül az ajánlatkérőbe", async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"})
-  await page.goto("/#munkaink")
-  const work = page.locator("#munkaink").getByRole("link", {name:/ajánlatkérés$/})
-  const services = ["Fürdőszoba-felújítás", "Konyha átalakítása", "Házépítés"]
-  for (const [index, service] of services.entries()) {
-    await work.nth(index).click()
-    await expect(page.locator("#quote-service")).toHaveValue(service)
-  }
+  await page.goto("/#kiszallas")
   const area = page.getByRole("form", {name:"Kiszállási helyszín"})
   await area.locator(".town-row button").click()
   await expect(area.getByText("Adja meg a települést.")).toBeVisible()
   await area.locator("input").fill("Tesztváros")
   await area.locator(".town-row button").click()
   await expect(page.locator("#quote-town")).toHaveValue("Tesztváros")
-  await expect(page.locator("#quote-service")).toHaveValue("Házépítés")
-  await expect(page.locator("#quote-contact")).toBeFocused()
+  await expect(page.locator("#quote-service")).toBeFocused()
 })
 
 test("A véleményszakasz ajánlatkérésre vezet", async ({page}) => {
