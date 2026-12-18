@@ -2,6 +2,10 @@
 
 Elkészült a 10 oldalas, magyar nyelvű sablon. A sitemap feltételes részei is láthatók. A hiányzó adatokat a kérésnek megfelelően cserélhető minták helyettesítik. Az előnézet helyben fut, a keresőindexelés letiltva. Éles adatfogadás és közzététel nem történt.
 
+## Logó
+
+A navigáció és a lábléc a megadott logóképet használja.
+
 ## Szolgáltatások ikonjai
 
 A hat szolgáltatáskártya az oldal többi ikonjához illeszkedő Lucide-vonalikonokat használ.

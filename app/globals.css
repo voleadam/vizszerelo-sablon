@@ -76,7 +76,7 @@ header { position: fixed; inset: 0 0 auto; z-index: 5; transition: background .2
 header[data-scrolled=true] { background: white; box-shadow: 0 1px 0 #10274114; }
 header .wrap { height: var(--header-height); }
 .logo { display: inline-flex; align-items: center; color: #082954; font-weight: 800; font-size: 37px; letter-spacing: -.069em; line-height: 1.1; gap: 7px; }
-.logo svg { width: .56em; height: .87em; }
+.logo img { display: block; width: 160px; height: auto; }
 header nav { display: contents; }
 header nav div { display: flex; gap: clamp(16px, 2vw, 32px); font-weight: 650; }
 nav a:not(.button) { transition: color .18s; }
@@ -305,7 +305,7 @@ details p { padding: 0 24px 24px; }
 
 /* A fejléc logójának betűképe és arányos cseppje a 44 px-es CTA-hoz igazodik. */
 header .logo { font-size: 44px; line-height: 1; }
-header .logo svg { width: 28.6px; height: 44px; flex: none; }
+header .logo img { width: 175px; }
 .hero-label { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 21px; padding: 4px 13px 4px 4px; border-radius: 50px; background: var(--color-navy); color: white; font-size: 14px; font-weight: 600; }
 .hero-label span { display: grid; place-items: center; min-width: 42px; height: 26px; border-radius: 22px; background: var(--color-blue); }
 
