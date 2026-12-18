@@ -51,7 +51,7 @@ for (const [route, block, fixed, flowing] of sections) {
 
 test("A hat ikon egyedi, a címkék elkülönülnek a mezőktől és a jelvényektől", async ({page}) => {
   await page.goto("/")
-  const symbols = page.locator('#szolgaltatasok svg[viewBox="0 0 48 48"]')
+  const symbols = page.locator('#szolgaltatasok article svg.lucide[width="30"]')
   await expect(symbols).toHaveCount(6)
   expect(await symbols.evaluateAll(nodes => new Set(nodes.map(el => el.innerHTML)).size)).toBe(6)
   const tags = page.locator("main .tag")
