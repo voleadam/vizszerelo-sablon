@@ -91,8 +91,7 @@ header .button-icon { width: 32px; height: 32px; }
 .location > svg { transition: transform .18s; }
 .location:hover > svg { transform: translateY(2px); }
 .highlights { padding-block: 36px; border-bottom: 1px solid #e1e6eb; display: flex; gap: 24px; justify-content: space-around; }
-.highlights a { display: flex; align-items: center; gap: 14px; font-weight: 650; }
-.highlights a:hover { color: var(--color-blue); }
+.highlights .highlight { display: flex; align-items: center; gap: 14px; font-weight: 650; }
 
 /* Szolgáltatások, folyamat és projektválasztó */
 .service-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
@@ -225,7 +224,7 @@ details p { padding: 0 24px 24px; }
   header nav div { flex-direction: column; text-align: center; gap: 10px; width: 100%; }
   header nav div a { display: grid; place-items: center; min-height: 48px; padding: 10px 12px; }
   .highlights { font-size: 14px; gap: 14px; }
-  .highlights a { gap: 8px; }
+  .highlights .highlight { gap: 8px; }
   .tile { width: 40px; height: 40px; }
   .split { gap: 4%; }
   .contact, .faq { grid-template-columns: 1fr 1.4fr; }
@@ -236,7 +235,7 @@ details p { padding: 0 24px 24px; }
   :root { --radius: 17px; --gap: 76px; }
   h1 { font-size: clamp(36px, 9.8vw, 52px); }
   .highlights { flex-direction: column; align-items: flex-start; padding-block: 26px; font-size: 16px; }
-  .highlights a { gap: 15px; }
+  .highlights .highlight { gap: 15px; }
   .frame { padding: 7px; gap: 7px; border-radius: calc(var(--radius) + 7px); }
   .feedback, .price-columns { grid-template-columns: 1fr; gap: 28px; }
   .about img { order: 2; }

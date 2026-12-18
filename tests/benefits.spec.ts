@@ -30,3 +30,17 @@ test("A főoldali előnysáv leírása áll, az ikonok balra futnak vezérlőgom
   await expect(strip.locator("li:visible")).toHaveCount(6)
   expect(await strip.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
 })
+
+test("Az aloldali előnycímkék nem kattinthatók és hoverre nem változnak", async ({page}) => {
+  await page.goto("/munkaink")
+  const strip = page.getByRole("region", {name:"Miért válasszon minket?"})
+  await expect(strip.locator("a, button, [tabindex]")).toHaveCount(0)
+  const labels = strip.locator(".highlight")
+  await expect(labels).toHaveCount(3)
+  const first = labels.first()
+  await expect(first).toContainText("Kiszállás")
+  const color = await first.evaluate(label => getComputedStyle(label).color)
+  await first.hover()
+  await expect(first).toHaveCSS("color", color)
+  await expect(first).toHaveCSS("cursor", "auto")
+})

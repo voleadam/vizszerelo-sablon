@@ -53,15 +53,15 @@ export function Intro({tag, title, text, image, rating, staticRating, action, hr
 
 export function Benefits() {
   const benefits = [
-    {icon: CalendarDays, title: "Kiszállás", text: company.availability, href: "/#kiszallas"},
-    {icon: ClipboardList, title: "Tételes ajánlat", text: "Munkadíj és anyagköltség külön", href: "/arak"},
-    {icon: BadgeCheck, title: "Garancia", text: company.warranty, href: "/kapcsolat"},
+    {icon: CalendarDays, title: "Kiszállás", text: company.availability},
+    {icon: ClipboardList, title: "Tételes ajánlat", text: "Munkadíj és anyagköltség külön"},
+    {icon: BadgeCheck, title: "Garancia", text: company.warranty},
   ]
   return <section className="highlights wrap" id="elonyok" aria-label="Miért válasszon minket?">
-    {benefits.map(({icon: Icon, title, text, href}) => <a key={title} href={href}>
-      <span className="tile"><Icon size={21}/></span>
+    {benefits.map(({icon: Icon, title, text}) => <div key={title} className="highlight">
+      <span className="tile"><Icon size={21} aria-hidden="true"/></span>
       <span>{title}<small>{text}</small></span>
-    </a>)}
+    </div>)}
   </section>
 }
 
