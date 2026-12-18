@@ -2,6 +2,10 @@
 
 Elkészült a 10 oldalas, magyar nyelvű sablon. A sitemap feltételes részei is láthatók. A hiányzó adatokat a kérésnek megfelelően cserélhető minták helyettesítik. Az előnézet helyben fut, a keresőindexelés letiltva. Éles adatfogadás és közzététel nem történt.
 
+## Fejléc logómérete
+
+A fejléc teljes logója a navigációs telefonhívó gomb 44 px-es magasságához igazodik; a lábléc logója változatlan.
+
 ## Képgaléria
 
 A Munkáink oldalon 17 kép látható, ebből 11 új Pexels-fotó helyben tárolt WebP formátumban. A galéria a fotókat és a korábbi generált képeket munkatípusok szemléltetésére használja. A [forráslista](docs/galeria-kepek.md) fotónként rögzíti a forrást és a szerzőt, valamint ismerteti a Pexels licencet és a kreditálást.

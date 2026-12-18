@@ -304,7 +304,7 @@ details p { padding: 0 24px 24px; }
 }
 
 /* A fejléc logójának betűképe és arányos cseppje a 44 px-es CTA-hoz igazodik. */
-header .logo { font-size: 54px; line-height: 1; }
+header .logo { font-size: 44px; line-height: 1; }
 header .logo svg { width: 28.6px; height: 44px; flex: none; }
 .hero-label { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 21px; padding: 4px 13px 4px 4px; border-radius: 50px; background: var(--color-navy); color: white; font-size: 14px; font-weight: 600; }
 .hero-label span { display: grid; place-items: center; min-width: 42px; height: 26px; border-radius: 22px; background: var(--color-blue); }
