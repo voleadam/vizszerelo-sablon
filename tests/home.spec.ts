@@ -37,7 +37,7 @@ test("Navigáció, mobilmenü és a hat kérdés billentyűzettel", async ({page
   await page.locator("header").getByText("Rólunk").click()
   await expect(page).toHaveURL(/\/rolunk$/)
   if (isMobile) await expect(page.locator("#nav")).toBeHidden()
-  await page.locator("footer").getByText("Gyakori kérdések").click()
+  await page.goto("/#gyik")
   await expect(page.locator("#gyik h2")).toBeInViewport()
   if (isMobile) await expect(page.locator("#nav")).toBeHidden()
   const items = page.locator("details")

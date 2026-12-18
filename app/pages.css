@@ -94,7 +94,7 @@ main .wrap.contact { margin-inline: auto; }
 .privacy p { overflow-wrap: anywhere; }
 
 /* Lábléc */
-.site-footer { margin-block: 60px 24px; display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 36px; border: 10px solid var(--color-mist); border-radius: 28px; padding: clamp(22px,3vw,42px); }
+.site-footer { margin-block: 60px 24px; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 36px; border: 10px solid var(--color-mist); border-radius: 28px; padding: clamp(22px,3vw,42px); }
 .site-footer .logo { font-size: 32px; }
 .site-footer p { margin-top: 12px; }
 .site-footer nav { display: grid; align-content: start; justify-items: start; gap: 10px; font-size: 15px; }
@@ -124,7 +124,7 @@ main .wrap.contact { margin-inline: auto; }
   .inner > .final { padding: 46px 20px; }
   .feedback > *, .site-footer > *, .price-columns > * { min-width: 0; }
   .site-footer { gap: 24px 12px; padding: 20px 14px; border-width: 7px; overflow-wrap: anywhere; }
-  .site-footer > :first-child, .site-footer nav:last-of-type { grid-column: 1/-1; }
+  .site-footer > :first-child { grid-column: 1/-1; }
   .site-footer nav { font-size: 14px; }
   .site-footer strong { font-size: 16px; }
   .price-notes { margin-top: 28px; }

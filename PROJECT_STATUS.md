@@ -158,3 +158,5 @@ A főoldali projektválasztóból eltávolítottuk a nyitóblokkhoz visszavezet�
 Az Árak és Kapcsolat oldalon az értékelési összesítő azonos megjelenésű, nem kattintható címke, nyíl ikon nélkül.
 
 Az Árak és Kapcsolat oldali értékelési címkék visszakapták az eredeti lekerekítést.
+
+A láblécben az adatkezelési tájékoztató az alsó sorba került; a Tudnivalók oszlop és a Projektválasztó hivatkozás kikerült.
