@@ -4,7 +4,6 @@ import Image from "next/image"
 import { ChevronLeft, ChevronRight, Maximize, X } from "lucide-react"
 import { useRef, useState, type KeyboardEvent } from "react"
 import { ClientButton } from "./client-button"
-import { Choice } from "./quote"
 import styles from "./gallery-grid.module.css"
 
 export type GalleryImage = {image: string; alt: string; service: string}
@@ -41,7 +40,6 @@ export function GalleryGrid({items, full}: {items: GalleryImage[]; full: boolean
           <Image src={item.image} alt={item.alt} fill sizes="(max-width: 760px) 48vw, 410px" />
           <span className={styles.expand} aria-hidden="true"><Maximize size={20} /></span>
         </ClientButton>
-        <Choice title={item.service} label={item.alt} className={styles.quote} arrow={false}>Ajánlatot kérek</Choice>
       </div>)}
     </div>
     {full && items.length > batchSize && <div className={styles.more}>

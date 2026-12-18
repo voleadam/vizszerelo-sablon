@@ -43,25 +43,14 @@ test("A képkattintás nagyít, a nyilak léptetnek és az Escape visszaadja a f
   await expect(open).toBeFocused()
 })
 
-test("Az ajánlatkérő külön művelete a teljes és beágyazott galériákban is előtölt", async ({page}) => {
-  await page.emulateMedia({reducedMotion:"reduce"})
+test("A galériaképek alatt nincs ajánlatkérő gomb", async ({page}) => {
   for (const route of ["/", "/munkaink", "/arak", "/kapcsolat", "/szolgaltatasok", "/rolunk",
     "/szolgaltatasok/vizszereles", "/szolgaltatasok/gazszereles", "/szolgaltatasok/futesszereles"]) {
     await page.goto(route)
     const gallery = page.locator("#munkaink")
     if (route === "/munkaink") await gallery.getByRole("button", {name:"További mutatása"}).click()
-    else await expect(gallery.getByRole("button", {name:"További mutatása"})).toHaveCount(0)
-    const actions = gallery.getByRole("link", {name:/ajánlatkérés$/})
-    expect(await actions.count()).toBeGreaterThan(0)
-    if (route !== "/munkaink") expect(await actions.count()).toBeLessThanOrEqual(3)
-    for (const action of await actions.all()) {
-      await expect(action).toHaveAttribute("href", "#ajanlat")
-      const label = (await action.getAttribute("aria-label"))!
-      const example = workExamples.find(work => label === work.alt + " – ajánlatkérés")!
-      await action.click()
-      await expect(page.locator("#quote-service")).toHaveValue(example.service)
-      await expect(page.locator("#ajanlat")).toBeInViewport()
-      await expect(page.getByRole("dialog")).toHaveCount(0)
-    }
+    await expect(gallery.getByRole("link", {name:/ajánlatkérés$/})).toHaveCount(0)
+    await expect(gallery.getByRole("button", {name:/ajánlatot kérek/i})).toHaveCount(0)
+    expect(await gallery.getByRole("button", {name:/^Nagyítás:/}).count()).toBeGreaterThan(0)
   }
 })

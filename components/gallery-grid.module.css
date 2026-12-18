@@ -1,26 +1,29 @@
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
-.card { display: grid; gap: 5px; min-width: 0; align-content: start; }
+.card { display: grid; min-width: 0; align-content: start; }
 .thumbnail { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius); background: var(--color-mist); }
 .thumbnail img { object-fit: cover; border-radius: inherit; }
 .expand { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--color-navy); background: white; }
-.quote { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; margin-left: 4px; color: #0759bd; font-size: 13px; font-weight: 700; }
-.quote:hover { text-decoration: underline; }
 .more { margin-top: 24px; text-align: center; }
 .more button { padding-inline: 20px; }
 .dialog { position: fixed; inset: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; color: white; background: transparent; padding: 0; }
 .dialog[open] { display: grid; place-items: center; }
-.dialog::backdrop { background: rgb(0 0 0 / 90%); }
-.large { display: block; width: auto; height: auto; max-width: calc(100vw - 120px); max-height: calc(100dvh - 124px); object-fit: contain; }
-.dialog button { position: absolute; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #222; color: white; }
+.dialog::backdrop { background: rgb(5 22 45 / 88%); }
+.large { display: block; width: auto; height: auto; max-width: calc(100vw - 120px); max-height: calc(100dvh - 124px); object-fit: contain; border-radius: clamp(16px, 2vw, 28px); box-shadow: 0 20px 70px rgb(0 0 0 / 32%); }
+.dialog button { position: absolute; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--color-blue); color: white; box-shadow: 0 6px 24px rgb(0 0 0 / 22%); transition: background-color .2s, transform .2s; }
+.dialog button:hover { background: #0759bd; }
 .dialog button:focus-visible { outline-color: #9edbff; }
 .close { top: 14px; right: 14px; }
 .previous, .next { top: calc(50% - 22px); }
 .previous { left: 10px; }
 .next { right: 10px; }
-.counter { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: white; }
+.counter { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: white; background: rgb(15 44 79 / 90%); border: 1px solid rgb(255 255 255 / 18%); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700; }
 
 @media (max-width: 760px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .large { max-width: calc(100vw - 24px); max-height: calc(100dvh - 180px); }
   .previous, .next { top: auto; bottom: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog button { transition: none; }
 }
