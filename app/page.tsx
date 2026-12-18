@@ -72,7 +72,6 @@ function Planning() {
         <h2>Milyen munkát tervez?</h2>
         <p>Válassza ki a munkát, és kérjen ajánlatot néhány rövid kérdés megválaszolásával.</p>
         <p>Elég, ha tudja, melyik helyiséget alakítaná át. Ha még bizonytalan a részletekben, válassza az egyeztetést. A pontos címre most nincs szükség.</p>
-        <a className="text-link" href="#nyito">Sürgős javítást kérek ↑</a>
       </div>
       <ProjectForm />
     </section>

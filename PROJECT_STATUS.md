@@ -144,3 +144,5 @@ Ellenőrzés: `npm run check` és `npm run build` sikeres. A saját 3132-es port
 ## Munkáink galéria
 
 A Munkáink oldalon a hero után közvetlenül a képgaléria következik; a külön galériacím és bevezető szöveg kikerült. Más oldalakon a galéria címe megmaradt.
+
+A főoldali projektválasztóból eltávolítottuk a nyitóblokkhoz visszavezető „Sürgős javítást kérek” hivatkozást.
