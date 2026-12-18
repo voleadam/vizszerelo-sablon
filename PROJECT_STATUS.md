@@ -1,6 +1,6 @@
 # Projektállapot · 2026. december 17.
 
-Elkészült a 11 oldalas, magyar nyelvű sablon. A sitemap feltételes részei is láthatók. A hiányzó adatokat a kérésnek megfelelően cserélhető minták helyettesítik. Az előnézet helyben fut, a keresőindexelés letiltva. Éles adatfogadás és közzététel nem történt.
+Elkészült a 10 oldalas, magyar nyelvű sablon. A sitemap feltételes részei is láthatók. A hiányzó adatokat a kérésnek megfelelően cserélhető minták helyettesítik. Az előnézet helyben fut, a keresőindexelés letiltva. Éles adatfogadás és közzététel nem történt.
 
 ## Oldalak és szakaszok
 
@@ -13,7 +13,6 @@ Elkészült a 11 oldalas, magyar nyelvű sablon. A sitemap feltételes részei i
 | [Munkáink](http://127.0.0.1:3030/munkaink) | Nyitóblokk, hat képes munkapélda, előnyök, ügyfélvélemények, kapcsolat. |
 | [Árak](http://127.0.0.1:3030/arak) | Nyitóblokk értékeléssel, hat díjtétel és költségtényezők, teljes galéria, vélemények, kapcsolat. |
 | [Kapcsolat](http://127.0.0.1:3030/kapcsolat) | Nyitóblokk értékeléssel, elérhetőségek, települések, ajánlatkérés, ügyfélvélemények, munkák, záró felhívás. |
-| [Vélemények](http://127.0.0.1:3030/velemenyek) | Mintakártyák, csillagválasztó, másolható véleménypiszkozat, kapcsolat. |
 | [Adatkezelési tájékoztató](http://127.0.0.1:3030/adatkezeles) | Hét témakört tartalmazó tervezet a láblécből és az ajánlatkérőből elérhetően. A végleges szöveg jóváhagyásra vár. |
 
 Közös rögzített fejléc, mobilmenü és lábléc minden oldalon. A Munkáink és az Árak menüpont a mintatartalommal is elérhető. A települések a főoldalon maradtak. A gázszivárgási hivatkozás az [MVM hibabejelentő listájára](https://www.mvmnext.hu/foldgaz/Egyetemes-Szolgaltatas/Ugyintezes/ugyfelkapcsolat/gazszivargas-bejelentes) mutat. A mellette lévő űrlap tervezett gázszereléshez használható.
@@ -38,11 +37,13 @@ Az egyeztetési, kiszállási, SOS- és kapcsolati blokkok, valamint a szolgált
 
 ## Ügyfélvélemények
 
-A „Rólunk mondták” szakaszból kikerült a leállítógomb. Az „Összes vélemény” hivatkozás megmaradt.
+A „Rólunk mondták” szakaszból kikerült a leállítógomb. A szakasz ajánlatkérőre mutató felhívást tartalmaz.
 
-A [CorePlumb mintája](https://plumbers-template.framer.website/) alapján kilenc oldalon két ellentétes irányú, folyamatos véleménysáv fut. Az egérmutató alatti sor megáll. A hivatkozásra lépve mindkét sor megáll. Csökkentett mozgás mellett a sorok kézzel görgethetők. Az [összes vélemény oldalán](http://127.0.0.1:3030/velemenyek) ugyanezek a kártyák álló rácsban olvashatók.
+A [CorePlumb mintája](https://plumbers-template.framer.website/) alapján kilenc oldalon két ellentétes irányú, folyamatos véleménysáv fut. Az egérmutató alatti sor megáll. A hivatkozásra lépve mindkét sor megáll. Csökkentett mozgás mellett a sorok kézzel görgethetők. A külön véleményoldal megszűnt.
 
 A nyolc mintavéleményhez tartozó portrék a portrek.webp képen vannak. A portrait mező balról jobbra, soronként, nullától számozva jelöli a képet. Nyolcnál kevesebb bejegyzésnél a közös szakasz is álló rácsra vált. [Asztali kép](docs/elonezet/velemenysav-1270.png) · [Mobilkép](docs/elonezet/velemenysav-390.png)
+
+A Kapcsolat oldali értékelés statikus, az illusztrációs képek címkéi lekerültek. A képek továbbra is minták, az eredeti képfájlok változatlanok.
 
 ## Tartalomcsere és élesítés
 
@@ -67,7 +68,7 @@ npm run dev -- --hostname 127.0.0.1 --port 3030
 
 Külön terminálban futtatható az `npm run check`, az `npm run build` és az `npm test -- --workers=2`. A Playwright szükség esetén elindítja a fejlesztői szervert. Friss képernyőképek minden útvonalról a test-results könyvtárban készülnek. A fizikai készüléken, valódi telefonszámmal és éles fogadó rendszerrel végzett ellenőrzés még hátravan.
 
-Az SVG-hátterek és a véleménysáv módosítása után a TypeScript és a build hibamentes volt. Az elkülönített helyi builden mind az 56 Playwright-teszt sikerült. Az előnysáv helyzetét görgetés közben egyetlen képkockán belül mérjük. A fejlesztői szerveren a munkagalériából indított előtöltés asztali és mobilméretben is üres maradt, az elkülönített builden mindkét méretben működött. A [képernyőképek jegyzéke](docs/elonezet/README.md) mind a 11 oldal asztali és mobilnézetét tartalmazza. A teszt ellenőrzi a szakaszok sorrendjét, a képek betöltését, a vízszintes túlfutást, a belső útvonalakat, a GYIK-et, a mobilmenüt, a véleménysávok irányát, megállítását és a csökkentett mozgást és az előtöltést. Lassabb betöltésnél a gombok idő előtti kattintása újratöltést okozott, ezt a ClientButton komponens javítja.
+A véleményoldal és a képcímkék eltávolítása után a TypeScript-ellenőrzés és a build sikerült, mind az 54 Playwright-teszt átment asztali és mobil nézetben. A fejlesztői szerver a szolgáltatások GYIK-elemein hidratálási figyelmeztetést jelzett. Az előnysáv helyzetét görgetés közben egyetlen képkockán belül mérjük. A fejlesztői szerveren a munkagalériából indított előtöltés asztali és mobilméretben is üres maradt, az elkülönített builden mindkét méretben működött. A [képernyőképek jegyzéke](docs/elonezet/README.md) mind a 10 oldal asztali és mobilnézetét tartalmazza. A teszt ellenőrzi a szakaszok sorrendjét, a képek betöltését, a vízszintes túlfutást, a belső útvonalakat, a GYIK-et, a mobilmenüt, a véleménysávok irányát, megállítását és a csökkentett mozgást és az előtöltést. Lassabb betöltésnél a gombok idő előtti kattintása újratöltést okozott, ezt a ClientButton komponens javítja.
 
 ## Források
 

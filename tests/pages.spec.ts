@@ -10,7 +10,6 @@ const layouts: Record<string,string> = {
   "/munkaink":"nyito munkaink elonyok velemenyek kapcsolat",
   "/arak":"nyito arak munkaink velemenyek kapcsolat",
   "/kapcsolat":"nyito kapcsolat velemenyek munkaink felujitas",
-  "/velemenyek":"nyito velemenyek ertekeles kapcsolat",
   "/adatkezeles":"",
 }
 
@@ -50,7 +49,16 @@ for(const [route,layout] of Object.entries(layouts)) {
     }
     expect(errors).toEqual([])
     if(route==="/munkaink" || route==="/arak") await expect(page.locator(".work-card")).toHaveCount(6)
-    if(route==="/kapcsolat" || route==="/arak") await expect(page.locator("#nyito .rating-link")).toBeVisible()
+    if(route==="/arak") await expect(page.locator("#nyito .rating-link")).toBeVisible()
+    if(route==="/kapcsolat") {
+      const rating = page.locator("#nyito .rating-static")
+      await expect(rating).toBeVisible()
+      await expect(rating).not.toHaveAttribute("tabindex")
+      await expect(rating.locator("a, button, [role=link], [tabindex]")).toHaveCount(0)
+      await expect(rating.locator("svg")).toHaveCount(1)
+    }
+    await expect(page.locator('a[href^="/velemenyek"]')).toHaveCount(0)
+    await expect(page.locator(".caption")).toHaveCount(0)
   })
 }
 

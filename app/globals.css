@@ -165,9 +165,10 @@ details p { padding: 0 24px 24px; }
 
 /* Értékelések */
 .hero-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 21px; }
-.rating-link { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 13px; border-radius: 50px; background: #ffffffc4; color: var(--color-navy); font-size: 14px; font-weight: 650; }
+.rating-link, .rating-static { display: inline-flex; align-items: center; gap: 8px; color: var(--color-navy); font-size: 14px; font-weight: 650; }
+.rating-link { min-height: 34px; padding: 4px 13px; border-radius: 50px; background: #ffffffc4; }
 .rating-link:hover { background: white; }
-.rating-link svg:first-child { color: var(--color-blue); }
+.rating-link svg:first-child, .rating-static svg:first-child { color: var(--color-blue); }
 .feedback, .pricing { display: grid; grid-template-columns: 2fr 3fr; gap: 7%; }
 .feedback { padding-bottom: var(--gap); align-items: center; }
 .feedback > div:first-child p:not(.tag) { margin-top: 16px; }
@@ -187,7 +188,6 @@ details p { padding: 0 24px 24px; }
 .gallery h2 { max-width: 700px; margin-bottom: clamp(24px, 3vw, 44px); }
 .work-card .photo img { aspect-ratio: 1.4; }
 .work-card h3 { font-size: clamp(20px, 1.75vw, 24px); }
-.caption { position: absolute; top: 24px; left: 24px; background: white; border-radius: 24px; padding: 7px 12px; font-size: 13px; font-weight: 650; }
 .area { display: grid; grid-template-columns: auto 1fr 1.25fr; gap: 24px; align-items: center; border-radius: var(--radius); padding: clamp(30px, 4vw, 56px); }
 .area > .tile { align-self: start; }
 .area .tag { margin-bottom: 10px; }
@@ -265,7 +265,8 @@ details p { padding: 0 24px 24px; }
   .final { padding: 48px 20px; }
 }
 @media (max-width: 600px) {
-  .location, .rating-link { font-size: 13px; gap: 5px; padding-right: 9px; }
+  .location, .rating-link, .rating-static { font-size: 13px; gap: 5px; }
+  .location, .rating-link { padding-right: 9px; }
   .rating-link { padding-left: 9px; }
   .actions { display: grid; grid-template-columns: minmax(0,1fr); max-width: 340px; }
   .actions > .button { width: 100%; }
