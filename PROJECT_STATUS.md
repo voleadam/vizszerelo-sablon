@@ -4,7 +4,7 @@ Elkészült a 10 oldalas, magyar nyelvű sablon. A sitemap feltételes részei i
 
 ## Logó
 
-A navigáció és a lábléc a megadott logóképet használja.
+A navigáció és a lábléc a frissített logóképet használja. A navigációban a logó magassága legfeljebb 36 px.
 
 ## Szolgáltatások ikonjai
 

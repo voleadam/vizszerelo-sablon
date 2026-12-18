@@ -5,7 +5,7 @@ import { company } from "@/app/content"
 
 export function Logo() {
   return <a className="logo" href="/" aria-label={company.name + " főoldal"}>
-    <Image src="/logo.png" alt="" width={1612} height={405} priority />
+    <span className="logo-image"><Image src="/vizfix-logo.png" alt="" width={1774} height={887} priority /></span>
   </a>
 }
 
