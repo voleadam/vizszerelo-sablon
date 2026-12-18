@@ -58,7 +58,11 @@ export function Testimonials({service}: {service?: string}) {
 }
 
 export function WorkGallery({all = false, examples}: {all?: boolean; examples?: string[]}) {
-  const work = examples ? workExamples.filter(item => examples.includes(item.service)).slice(0, 3) : all ? workExamples : workExamples.slice(0, 3)
+  const previewItems = examples
+    ? [...workExamples, {image:"/kepek/gazcso.webp", alt:"Sárga gázvezeték csőcsatlakozása", service:"Gázszerelés"}]
+        .filter(item => examples.includes(item.service))
+    : workExamples
+  const work = all ? workExamples : previewItems.slice(0, 2)
   return <section id="munkaink" className="wrap gallery">
     {!all && <><Tag icon={Images}>Képgaléria</Tag>
     <div className="gallery-head">

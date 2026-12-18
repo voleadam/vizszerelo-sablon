@@ -40,14 +40,14 @@ export function GalleryGrid({items, full}: {items: GalleryImage[]; full: boolean
   }
 
   return <>
-    <div className={styles.grid}>
+    <div className={full ? styles.grid : `${styles.grid} ${styles.preview}`}>
       {items.slice(0, limit).map((item, position) => <div className={styles.card} key={item.image}>
         <ClientButton type="button" className={styles.thumbnail} aria-label={"Nagyítás: " + item.alt} onClick={event => {
           opener.current = event.currentTarget
           setIndex(position)
           dialog.current?.showModal()
         }}>
-          <Image src={item.image} alt={item.alt} fill sizes="(max-width: 760px) 48vw, 410px" />
+          <Image src={item.image} alt={item.alt} fill sizes={full ? "(max-width: 760px) 48vw, 410px" : "(max-width: 760px) 48vw, (max-width: 1320px) 46vw, 610px"} />
           <span className={styles.expand} aria-hidden="true"><Maximize size={20} /></span>
         </ClientButton>
       </div>)}

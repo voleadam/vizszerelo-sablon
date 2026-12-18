@@ -1,4 +1,5 @@
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
+.preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card { display: grid; min-width: 0; align-content: start; }
 .thumbnail { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius); background: var(--color-mist); }
 .thumbnail img { object-fit: cover; border-radius: inherit; }

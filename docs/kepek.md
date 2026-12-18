@@ -20,3 +20,4 @@ A stockfotók forrásjegyzéke a karbantartáshoz készült, nem az oldal része
 | keszulek.webp | Gázszerelés | Magda Ehlers | [Pexels 13772356](https://www.pexels.com/photo/close-up-photo-of-a-stove-burner-13772356/) | [Pexels License](https://www.pexels.com/license/) |
 | radiator.webp | Fűtésszerelés | furkanfdemir | [Pexels 10821325](https://www.pexels.com/photo/close-up-of-a-radiator-10821325/) | [Pexels License](https://www.pexels.com/license/) |
 | falban-futo-csovek.webp | Vízszerelés · csővezetés bontott falnál | Mikael Blomkvist | [Pexels 8961699](https://www.pexels.com/photo/man-and-woman-holding-a-red-hose-8961699/) | [Pexels License](https://www.pexels.com/license/) |
+| gazcso.webp | Gázszerelés · beágyazott galéria | Pexels-közreműködő | [Pexels 7141037](https://www.pexels.com/photo/close-up-of-a-yellow-gas-pipe-7141037/) | [Pexels License](https://www.pexels.com/license/) |

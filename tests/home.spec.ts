@@ -125,6 +125,16 @@ test("Vágólap nélkül is megmaradnak a megadott adatok", async({page})=>{
   await expect(quote.locator("textarea")).toHaveValue("Szivárog a víz.")
 })
 
+test("A főoldal és az aloldalak mobil szekciótávolsága", async ({page}) => {
+  await page.setViewportSize({width:390, height:844})
+  await page.goto("/")
+  await expect(page.locator("#kiszallas")).toHaveCSS("padding-top", "76px")
+  await page.goto("/munkaink")
+  await expect(page.locator("main > #munkaink")).toHaveCSS("margin-bottom", "76px")
+  await page.setViewportSize({width:1440, height:960})
+  await expect(page.locator("main > #munkaink")).not.toHaveCSS("margin-bottom", "76px")
+})
+
 test("Sitemap szerinti sorrend és új szakaszok", async ({page}) => {
   await page.goto("/")
   const ids = await page.locator("section").evaluateAll(sections => sections.map(section => section.id))

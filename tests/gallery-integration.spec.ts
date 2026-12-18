@@ -52,14 +52,13 @@ test("A képkattintás nagyít, a nyilak léptetnek és az Escape visszaadja a f
   await expect(open).toBeFocused()
 })
 
-test("A galériaképek alatt nincs ajánlatkérő gomb", async ({page}) => {
+test("A beágyazott galériák két fotót mutatnak, ajánlatkérő gomb nélkül", async ({page, isMobile}) => {
   for (const route of ["/", "/munkaink", "/arak", "/kapcsolat", "/szolgaltatasok", "/rolunk",
     "/szolgaltatasok/vizszereles", "/szolgaltatasok/gazszereles", "/szolgaltatasok/futesszereles"]) {
     await page.goto(route)
     const gallery = page.locator("#munkaink")
-    if (route === "/munkaink") await gallery.getByRole("button", {name:"További mutatása"}).click()
+    await expect(gallery.getByRole("button", {name:/^Nagyítás:/})).toHaveCount(route === "/munkaink" ? (isMobile ? 8 : 9) : 2)
     await expect(gallery.getByRole("link", {name:/ajánlatkérés$/})).toHaveCount(0)
     await expect(gallery.getByRole("button", {name:/ajánlatot kérek/i})).toHaveCount(0)
-    expect(await gallery.getByRole("button", {name:/^Nagyítás:/}).count()).toBeGreaterThan(0)
   }
 })
