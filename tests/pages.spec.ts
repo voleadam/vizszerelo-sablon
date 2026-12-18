@@ -49,7 +49,7 @@ for(const [route,layout] of Object.entries(layouts)) {
       expect.soft(await page.evaluate(()=>document.documentElement.scrollWidth), route+" "+width).toBe(width)
     }
     expect(errors).toEqual([])
-    if(route==="/munkaink" || route==="/arak") await expect(page.locator(".work-card")).toHaveCount(6)
+    if(route==="/munkaink" || route==="/arak") await expect(page.locator("#munkaink button[aria-label^=Nagyítás]")).toHaveCount(route==="/munkaink" ? 9 : 3)
     if(route==="/arak") await expect(page.locator("#nyito .rating-link")).toBeVisible()
     if(route==="/kapcsolat") {
       const rating = page.locator("#nyito .rating-static")
@@ -59,7 +59,7 @@ for(const [route,layout] of Object.entries(layouts)) {
       await expect(rating.locator("svg")).toHaveCount(1)
     }
     await expect(page.locator('a[href^="/velemenyek"]')).toHaveCount(0)
-    await expect(page.locator(".caption")).toHaveCount(await page.locator(".work-card").count())
+    await expect(page.locator(".caption")).toHaveCount(0)
   })
 }
 

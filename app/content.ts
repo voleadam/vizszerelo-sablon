@@ -97,6 +97,17 @@ export const workExamples = [
     alt: "Mosdó alatti szifon szerelése",
     description: "A szivárgó tömítés cseréje és a lefolyó ellenőrzése.",
   },
+  {image: "/kepek/galeria/17246030.webp", alt: "Üvegfalú zuhanyzó és kád egy tágas fürdőszobában", service: "Fürdőszoba-felújítás"},
+  {image: "/kepek/galeria/34410071.webp", alt: "Krómozott csaptelep és mosogató a konyhapultban", service: "Konyha átalakítása"},
+  {image: "/kepek/galeria/36344878.webp", alt: "Fehér lapradiátor texturált téglafal előtt", service: "Fűtésszerelés"},
+  {image: "/kepek/galeria/29455222.webp", alt: "Mintás burkolatú fürdőszoba mosdóval és zuhanyzóval", service: "Fürdőszoba-felújítás"},
+  {image: "/kepek/galeria/19878549.webp", alt: "Rozsdamentes konyhai csaptelep fehér munkalapon", service: "Konyha átalakítása"},
+  {image: "/kepek/galeria/19943378.webp", alt: "Fürdőkád és üvegfalú zuhany egy modern fürdőszobában", service: "Fürdőszoba-felújítás"},
+  {image: "/kepek/galeria/27459830.webp", alt: "Konyhai mosogató növényekkel a csempézett fal előtt", service: "Konyha átalakítása"},
+  {image: "/kepek/galeria/11701114.webp", alt: "Márványburkolatú fürdőszoba dupla mosdóval és üvegzuhannyal", service: "Fürdőszoba-felújítás"},
+  {image: "/kepek/galeria/6264405.webp", alt: "Magas csaptelep márványhatású konyhapultnál", service: "Konyha átalakítása"},
+  {image: "/kepek/galeria/7028071.webp", alt: "Fehér fürdőkád és sötét mosdószekrény", service: "Fürdőszoba-felújítás"},
+  {image: "/kepek/galeria/34295401.webp", alt: "Folyó víz egy krómozott konyhai csaptelepből", service: "Vízszerelés"},
 ]
 
 export const prices = [

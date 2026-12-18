@@ -154,10 +154,9 @@ test("Sitemap szerinti sorrend és új szakaszok", async ({page}) => {
 test("A munkapéldák és a település együtt kerülnek az ajánlatkérőbe", async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"})
   await page.goto("/#munkaink")
-  const work = page.locator(".work-card")
+  const work = page.locator("#munkaink").getByRole("link", {name:/ajánlatkérés$/})
   const services = ["Fürdőszoba-felújítás", "Konyha átalakítása", "Házépítés"]
   for (const [index, service] of services.entries()) {
-    await expect(work.nth(index)).toContainText("Illusztráció")
     await work.nth(index).click()
     await expect(page.locator("#quote-service")).toHaveValue(service)
   }

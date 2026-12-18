@@ -28,7 +28,6 @@ main .wrap.contact { margin-inline: auto; }
 .gallery-head .text-link { flex-shrink: 0; }
 .service-grid[data-count="2"] { grid-template-columns: 1fr 1fr; }
 .service-grid[data-count="1"] { display: block; }
-.service-grid[data-count="1"] .work-card { display: grid; align-content: center; grid-template-columns: 44% 1fr; padding: 10px; column-gap: 3%; }
 .service-grid[data-count="1"] .photo { grid-row: span 2; }
 .service-grid[data-count="1"] h3 { align-self: end; }
 .service-grid[data-count="1"] .circle { background: var(--color-mist); color: var(--color-navy); }
@@ -115,7 +114,6 @@ main .wrap.contact { margin-inline: auto; }
 @media (max-width: 760px) {
   .inner > .page-intro { padding-top: 20px; }
   .service-details, .illustrated, .breakdown, .review-grid, .price-notes, .service-grid[data-count="2"] { grid-template-columns: minmax(0,1fr); gap: 26px; }
-  .service-grid[data-count="1"] .work-card { display: block; padding-bottom: 24px; }
   .compact, .gallery-head, .footer-line { flex-direction: column; align-items: start; gap: 16px; }
   .inner .wrap.frame, .wrap.contact { padding: 7px; width: calc(100% - var(--edge) * 2 + 14px); }
   .price-notes, .service-grid[data-count="2"], .inner .review-grid { gap: 7px; }

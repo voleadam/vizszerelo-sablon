@@ -1,7 +1,8 @@
 import Image from "next/image"
 import { ArrowDown, Images, MapPin, MessageSquareText, ReceiptText, Star, Users } from "lucide-react"
 import { company, prices, pricingFactors, reviews, workExamples } from "@/app/content"
-import { Choice, TownPicker } from "./quote"
+import { TownPicker } from "./quote"
+import { GalleryGrid } from "./gallery-grid"
 import { ButtonContent, Tag } from "./ui"
 
 const average = reviews.length
@@ -57,27 +58,20 @@ export function Testimonials({service}: {service?: string}) {
 }
 
 export function WorkGallery({all = false, examples}: {all?: boolean; examples?: string[]}) {
-  const work = examples ? workExamples.filter(item => examples.includes(item.service)) : all ? workExamples : workExamples.slice(0,3)
+  const work = examples ? workExamples.filter(item => examples.includes(item.service)).slice(0, 3) : all ? workExamples : workExamples.slice(0, 3)
   return <section id="munkaink" className="wrap gallery">
-    <Tag icon={Images}>Munkáink</Tag>
+    <Tag icon={Images}>Képgaléria</Tag>
     <div className="gallery-head">
-      <h2>{examples ? "Kapcsolódó munkák" : "Példák javításra és felújításra"}</h2>
-      {!all && <a className="text-link" href="/munkaink">Minden munka →</a>}
+      <div>
+        <h2>{examples ? "Kapcsolódó munkatípusok" : "Szerelési és felújítási példák"}</h2>
+        <p>Válogatott stockfotók és szemléltető képek a munkatípusokról.</p>
+      </div>
+      {!all && <a className="text-link" href="/munkaink">Teljes képgaléria →</a>}
     </div>
-    <div className="frame service-grid" data-count={work.length}>
-      {work.map(item =>
-        <Choice key={item.image} title={item.service} label={item.title} className="service work-card">
-          <div className="photo">
-            <Image src={item.image} alt={item.alt} width={1448} height={1086} sizes="(max-width: 760px) 96vw, 390px"/>
-          </div>
-          <span className="caption">Illusztráció</span>
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
-        </Choice>
-      )}
-    </div>
+    <GalleryGrid items={work} full={all} />
   </section>
 }
+
 
 export function ServiceArea() {
   return <section id="kiszallas" className="coverage section">

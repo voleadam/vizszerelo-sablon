@@ -166,12 +166,12 @@ export function TownPicker({towns}: {towns: string[]}) {
   </form>
 }
 
-export function Choice({title, children, className, label}: {title: string; children: ReactNode; className: string; label?: string}) {
+export function Choice({title, children, className, label, arrow = true}: {title: string; children: ReactNode; className: string; label?: string; arrow?: boolean}) {
   const { change } = useQuote()
   const active = useHydrated()
   return <a className={className} href={active ? "#ajanlat" : undefined} aria-disabled={!active} aria-label={(label || title) + " – ajánlatkérés"}
     onClick={() => change("service", title)}>
-    {children}<span className="circle"><ArrowUpRight size={20} /></span>
+    {children}{arrow && <span className="circle"><ArrowUpRight size={20} /></span>}
   </a>
 }
 

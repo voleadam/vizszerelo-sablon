@@ -2,6 +2,16 @@
 
 Elkészült a 10 oldalas, magyar nyelvű sablon. A sitemap feltételes részei is láthatók. A hiányzó adatokat a kérésnek megfelelően cserélhető minták helyettesítik. Az előnézet helyben fut, a keresőindexelés letiltva. Éles adatfogadás és közzététel nem történt.
 
+## Képgaléria
+
+A Munkáink oldalon 17 kép látható, ebből 11 új Pexels-fotó helyben tárolt WebP formátumban. A galéria a fotókat és a korábbi generált képeket munkatípusok szemléltetésére használja. A [forráslista](docs/galeria-kepek.md) fotónként rögzíti a forrást és a szerzőt, valamint ismerteti a Pexels licencet és a kreditálást.
+
+Asztalon az első kilenc kép három oszlopban, mobilon két oszlopban jelenik meg. A további nyolc kép egy kattintással megnyitható, a rács kilenc képre zárható vissza. A többi oldal legfeljebb három képet mutat. A képre kattintva vagy a nagyítógombot billentyűvel aktiválva teljes képernyős nézet nyílik. Nyilakkal lehet léptetni, Escape-pel vagy az X gombbal bezárni. Az ajánlatkérő előtöltése külön művelet.
+
+Az npm run check, az npm run build és a kész buildre futtatott npm test -- --workers=2 sikerült. Mind a 90 Playwright-teszt átment. Külön ellenőriztük a képadagokat, a nagyítást és a galériából induló előtöltést mind a kilenc érintett oldalon, továbbá a nyitóblokkot, a rövid űrlap adatátadását és az öt lépéses ajánlatkérést. Az indexelés tiltott, a valódi levélküldés nincs bekapcsolva.
+
+[Asztali rács](docs/elonezet/galeria/racs-1440.jpg) · [Mobil rács](docs/elonezet/galeria/racs-390.jpg) · [Asztali nagyítás](docs/elonezet/galeria/nagyitas-1440.jpg) · [Mobil nagyítás](docs/elonezet/galeria/nagyitas-390.jpg)
+
 ## Jóváhagyott ágak integrációja · 2026. december 18.
 
 Új ág az origin/main ce438a761aedb96943abcab13ea38ac8f8d87e99 állapotából, codex/integrate-approved-no-gallery néven. Beolvasztva az öt kért ág, home-lead-coverage (27a906b), service-sticky-visuals (429efcd), small-header-hero (47d5f46), small-reviews-images (08161d6) és small-quote-submit (2490ff1).
@@ -28,8 +38,8 @@ A [14 előnézet és az összeillesztési útmutató](docs/elonezet/sticky/READM
 | [Szolgáltatások](http://127.0.0.1:3030/szolgaltatasok) | Hat átfordítható kártya, előnyök, díjak, vélemények, ajánlatkérő, munkák és záró felhívás. |
 | [Vízszerelés](http://127.0.0.1:3030/szolgaltatasok/vizszereles) · [Gázszerelés](http://127.0.0.1:3030/szolgaltatasok/gazszereles) · [Fűtésszerelés](http://127.0.0.1:3030/szolgaltatasok/futesszereles) | Saját nyitókép és szöveg, SOS, rövid űrlap, hiba és megoldás, előnyök, saját díjtételek, oldalanként öt külön kérdés és válasz, vélemények, előtöltött kapcsolatfelvétel, kapcsolódó munkák, záró felhívás. |
 | [Rólunk](http://127.0.0.1:3030/rolunk) | Nyitóblokk, háromrészes cégtörténet, szakemberek, jogosultság helye, előnyök, vélemények, kapcsolat, munkák, záró felhívás. |
-| [Munkáink](http://127.0.0.1:3030/munkaink) | Nyitóblokk, hat képes munkapélda, előnyök, ügyfélvélemények, kapcsolat. |
-| [Árak](http://127.0.0.1:3030/arak) | Nyitóblokk értékeléssel, hat díjtétel és költségtényezők, teljes galéria, vélemények, kapcsolat. |
+| [Munkáink](http://127.0.0.1:3030/munkaink) | Nyitóblokk, 17 képes galéria, előnyök, ügyfélvélemények, kapcsolat. |
+| [Árak](http://127.0.0.1:3030/arak) | Nyitóblokk értékeléssel, hat díjtétel és költségtényezők, galériaelőnézet, vélemények, kapcsolat. |
 | [Kapcsolat](http://127.0.0.1:3030/kapcsolat) | Nyitóblokk értékeléssel, elérhetőségek, települések, ajánlatkérés, ügyfélvélemények, munkák, záró felhívás. |
 | [Adatkezelési tájékoztató](http://127.0.0.1:3030/adatkezeles) | Hét témakört tartalmazó tervezet a láblécből és az ajánlatkérőből elérhetően. A végleges szöveg jóváhagyásra vár. |
 
