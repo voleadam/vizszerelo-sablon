@@ -156,3 +156,5 @@ A Munkáink oldalon a hero után közvetlenül a képgaléria következik; a kü
 A főoldali projektválasztóból eltávolítottuk a nyitóblokkhoz visszavezető „Sürgős javítást kérek” hivatkozást.
 
 Az Árak és Kapcsolat oldalon az értékelési összesítő azonos megjelenésű, nem kattintható címke, nyíl ikon nélkül.
+
+Az Árak és Kapcsolat oldali értékelési címkék visszakapták az eredeti lekerekítést.
