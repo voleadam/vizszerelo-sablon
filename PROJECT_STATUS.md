@@ -1,4 +1,4 @@
-# Projektállapot · 2026. december 17.
+# Projektállapot · 2026. december 18.
 
 Elkészült a 11 oldalas, magyar nyelvű sablon. A sitemap feltételes részei is láthatók. A hiányzó adatokat a kérésnek megfelelően cserélhető minták helyettesítik. Az előnézet helyben fut, a keresőindexelés letiltva. Éles adatfogadás és közzététel nem történt.
 
@@ -6,7 +6,7 @@ Elkészült a 11 oldalas, magyar nyelvű sablon. A sitemap feltételes részei i
 
 | Oldal | Tartalom |
 | --- | --- |
-| [Főoldal](http://127.0.0.1:3030/) | Nyitóblokk hívással, rövid űrlappal és értékelési összesítéssel, előnyök, szolgáltatások, vélemények, munkafolyamat, projektválasztó, munkák, települések, árak, kapcsolat, bemutatkozás, hat GYIK és záró felhívás. |
+| [Főoldal](http://127.0.0.1:3030/) | Nyitóblokk hívással, rövid űrlappal és értékelési összesítéssel, előnyök, szolgáltatások, vélemények, munkafolyamat, ötlépéses ajánlatkérő, munkák, települések, árak, kapcsolat, bemutatkozás, hat GYIK és záró felhívás. |
 | [Szolgáltatások](http://127.0.0.1:3030/szolgaltatasok) | Hat átfordítható kártya, előnyök, díjak, vélemények, ajánlatkérő, munkák és záró felhívás. |
 | [Vízszerelés](http://127.0.0.1:3030/szolgaltatasok/vizszereles) · [Gázszerelés](http://127.0.0.1:3030/szolgaltatasok/gazszereles) · [Fűtésszerelés](http://127.0.0.1:3030/szolgaltatasok/futesszereles) | Saját nyitókép és szöveg, SOS, rövid űrlap, hiba és megoldás, előnyök, saját díjtételek, oldalanként öt külön kérdés és válasz, vélemények, előtöltött kapcsolatfelvétel, kapcsolódó munkák, záró felhívás. |
 | [Rólunk](http://127.0.0.1:3030/rolunk) | Nyitóblokk, háromrészes cégtörténet, szakemberek, jogosultság helye, előnyök, vélemények, kapcsolat, munkák, záró felhívás. |
@@ -17,6 +17,29 @@ Elkészült a 11 oldalas, magyar nyelvű sablon. A sitemap feltételes részei i
 | [Adatkezelési tájékoztató](http://127.0.0.1:3030/adatkezeles) | Hét témakört tartalmazó tervezet a láblécből és az ajánlatkérőből elérhetően. A végleges szöveg jóváhagyásra vár. |
 
 Közös rögzített fejléc, mobilmenü és lábléc minden oldalon. A Munkáink és az Árak menüpont a mintatartalommal is elérhető. A települések a főoldalon maradtak. A gázszivárgási hivatkozás az [MVM hibabejelentő listájára](https://www.mvmnext.hu/foldgaz/Egyetemes-Szolgaltatas/Ugyintezes/ugyfelkapcsolat/gazszivargas-bejelentes) mutat. A mellette lévő űrlap tervezett gázszereléshez használható.
+
+## Főoldali ajánlatkérés és kiszállás
+
+A `fix/home-lead-coverage` ág alapja a `ce438a761aedb96943abcab13ea38ac8f8d87e99` commit. [Asztali és mobilképek](docs/elonezet/README.md) · [Külön helyi előnézet](http://127.0.0.1:3146/)
+
+- A [HeyPlumber](https://heyplumber.framer.website/) mintáját követő nyitókép alatt a gyors űrlap a nevet, telefonszámot, települést és problémát a másolható `#ajanlat` űrlapba viszi. A hívás gomb a nyilvános telefonszám beállításáig előnézetet nyit.
+- A [tervezett munka](http://127.0.0.1:3146/#tervezes) külön öt lépésben adható meg. A négy projekthez tartozó kérdések az [app/project-options.ts](app/project-options.ts) fájlban módosíthatók. A visszalépés megtartja a válaszokat, a projekt és a terjedelem cseréje törli a korábbi ág részleteit és megjegyzését. Az összegzés soronként szerkeszthető.
+- A [VEXNOR](https://vexnor.framer.website/) mintája szerinti kiszállási kártyák a `company.towns` öt mintatelepülését használják. A további település kézzel írható be, a lefedettséget és a díjat a vállalkozásnak kell megerősítenie.
+
+### Az ajánlatkérő levélküldése
+
+A [POST végpont](app/api/ajanlat/route.ts) a szerveren is [ellenőrzi a válaszokat](app/project-request.ts). A [levélküldő](app/api/ajanlat/mail.ts) csak a [Resend API](https://resend.com/docs/api-reference/emails/send-email) sikeres válasza és levélazonosítója után jelez elfogadást. A látogató címe a Reply-To mezőbe kerül. Az azonos tartalmú kéréseket a gomb tiltása és egy szerveroldali HMAC-ből képzett [idempotenciakulcs](https://resend.com/docs/dashboard/emails/idempotency-keys) védi a Resend 24 órás időablakában. A szerver nem naplózza az űrlapadatokat. A visszautasított kérés válaszai a megnyitott oldalon maradnak.
+
+A levélküldés alapból ki van kapcsolva. A hiányzó konfiguráció esetén a végpont 503-at ad. A teszt a külső szolgáltatót helyettesíti, valódi levelet nem küld. Az élesítéshez a [.env.example](.env.example) alapján a szerveren kell beállítani az alábbi értékeket.
+
+| Változó | Feladat |
+| --- | --- |
+| `RESEND_API_KEY` | Küldésre jogosult szerveroldali API-kulcs |
+| `QUOTE_FROM` | A szolgáltatónál hitelesített saját domainen lévő feladói e-mail-cím |
+| `QUOTE_TO` | A vállalkozás tényleges fogadó e-mail-címe |
+| `QUOTE_MAIL_MODE` | Az `off` csak előnézetre szolgál. A `live` engedélyezi a valódi továbbítást. |
+
+Élesítés előtt szükséges a domain hitelesítése, a kézbesítés és a válaszcím ellenőrzése a tényleges postaládában, a tárhely naplózásának és a visszaélések elleni korlátoknak a beállítása, továbbá az adatkezelési tervezet jóváhagyása. A szolgáltatói elfogadás után a kézbesítés még meghiúsulhat.
 
 ## Főoldali előnysáv
 
@@ -34,7 +57,7 @@ Az ikon, a cím és a rövid bevezető helyén rámutatásra, koppintásra, Ente
 
 ## Sötétkék kártyák
 
-Az egyeztetési, kiszállási, SOS- és kapcsolati blokkok, valamint a szolgáltatáskártyák hátoldalai közös SVG-hátteret használnak. A bal alsó és a jobb felső pontminta mérete a kártyához igazodik. [Asztali kép](docs/elonezet/pontminta-1270.png) · [Mobilkép](docs/elonezet/pontminta-390.png)
+Az egyeztetési, SOS- és kapcsolati blokkok, valamint a szolgáltatáskártyák hátoldalai közös SVG-hátteret használnak. A bal alsó és a jobb felső pontminta mérete a kártyához igazodik. [Asztali kép](docs/elonezet/pontminta-1270.png) · [Mobilkép](docs/elonezet/pontminta-390.png)
 
 ## Ügyfélvélemények
 
@@ -50,10 +73,10 @@ A nyolc mintavéleményhez tartozó portrék a portrek.webp képen vannak. A por
 - **Szolgáltatások** – az előnézet a három fő kategóriát használja. A vállalt munkák, képesítések, SOS elérhetőség, folyamatok és válaszok szakmai ellenőrzése szükséges. A részleteket az [app/service-details.ts](app/service-details.ts) tartalmazza. A történet és a munkatársak a [Rólunk oldalon](app/rolunk/page.tsx) cserélhetők.
 - **Árak** – az app/content.ts prices és pricingFactors listái, valamint a [közös árblokk](components/home-sections.tsx) kiszállási, minimumdíj- és felármezői várnak tényleges összegekre és az adózás, a munkadíj, az anyagköltség és a garancia pontos feltételeire.
 - **Vélemények és fotók** – az app/content.ts reviews és workExamples tömbjei fiktív minták. Az átlag a mintákból számolódik. Csak engedélyezett ügyfélidézetekkel, valós munkákkal és saját fotókkal élesíthető. A 14 [WebP-illusztráció](public/kepek) a beépített ImageGennel készült, a [képpromptok](docs/kepek.md) elmentve. A furgonon is szerepel a mintanév. Jóváhagyás után az érintett mintajelöléseket és az előnézeti láblécszöveget is frissíteni kell.
-- **Kapcsolat** – a szolgáltatásoldali rövid űrlap átadja a helyszínt és a leírást a részletes űrlapnak. A főoldali projektválasztó, a munkakártyák és a településválasztó is előtölt. Jelenleg a böngészőben lehet másolni a piszkozatokat. Nincs feltöltés, üzenetküldés vagy véleményközzététel. Szükséges a fogadó rendszer, címzett, szerveroldali ellenőrzés, visszaélés elleni védelem és a kézbesítési próba. Fotómezőt a csatolmánykezelés bekötésekor kell felvenni.
+- **Kapcsolat** – a szolgáltatásoldali rövid űrlap, a főoldali gyors űrlap, a munkakártyák és a településválasztó a másolható piszkozatot töltik elő. E-mailt csak a tervezett munkák ötlépéses űrlapja küldhet. Nincs csatolmányfeltöltés vagy véleményközzététel.
 - **Adatkezelés** – a [tervezet](app/adatkezeles/page.tsx) kitöltendő a végleges folyamatok, adatkezelő, szolgáltatók és kapcsolattartók szerint. A jogi szöveg és a tényleges adatkezelés jóváhagyása még hiányzik.
 - **Közzététel** – domain, tárhely, végleges márka és tartalom, éles ellenőrzés, majd az indexelési tiltás feloldása. Az éles telepítéshez külön engedély szükséges. A két eredeti Markdown-forrás változatlanul a munkamappában maradt.
-- **GitHub** – a helyi `main` ág a [voleadam/vizszerelo-sablon nyilvános tároló main ágát](https://github.com/voleadam/vizszerelo-sablon/tree/main) követi. A felhasználó a feladatok végén kéri az ellenőrzött projektmódosítások feltöltését és a távoli commit visszaellenőrzését.
+- **GitHub** – a helyi `main` ág a [voleadam/vizszerelo-sablon nyilvános tároló main ágát](https://github.com/voleadam/vizszerelo-sablon/tree/main) követi. Ennél a feladatnál csak a külön fejlesztői ág tölthető fel.
 
 ## Helyi fejlesztés és ellenőrzés
 
@@ -67,7 +90,9 @@ npm run dev -- --hostname 127.0.0.1 --port 3030
 
 Külön terminálban futtatható az `npm run check`, az `npm run build` és az `npm test -- --workers=2`. A Playwright szükség esetén elindítja a fejlesztői szervert. Friss képernyőképek minden útvonalról a test-results könyvtárban készülnek. A fizikai készüléken, valódi telefonszámmal és éles fogadó rendszerrel végzett ellenőrzés még hátravan.
 
-Az SVG-hátterek és a véleménysáv módosítása után a TypeScript és a build hibamentes volt. Az elkülönített helyi builden mind az 56 Playwright-teszt sikerült. Az előnysáv helyzetét görgetés közben egyetlen képkockán belül mérjük. A fejlesztői szerveren a munkagalériából indított előtöltés asztali és mobilméretben is üres maradt, az elkülönített builden mindkét méretben működött. A [képernyőképek jegyzéke](docs/elonezet/README.md) mind a 11 oldal asztali és mobilnézetét tartalmazza. A teszt ellenőrzi a szakaszok sorrendjét, a képek betöltését, a vízszintes túlfutást, a belső útvonalakat, a GYIK-et, a mobilmenüt, a véleménysávok irányát, megállítását és a csökkentett mozgást és az előtöltést. Lassabb betöltésnél a gombok idő előtti kattintása újratöltést okozott, ezt a ClientButton komponens javítja.
+Az ág elkülönített teszteléséhez a build után a `PLAYWRIGHT_BUILD=1 PLAYWRIGHT_PORT=3156 npm test -- --workers=2` parancs új helyi szervert indít kikapcsolt levélküldéssel. [Űrlappróbák](tests/project.spec.ts) · [Levélpróba](tests/mail.spec.ts)
+
+Az ágon az `npm run check` és az `npm run build` sikerült. A végleges futásban mind a 70 Playwright-teszt átment. Az első futásban a vízbekötési teszt kétszer választotta ugyanazt a jelölőnégyzetet. A javított teszt két különböző lehetőséget jelöl be. A próbák lefedik mind a négy projektágat, a terjedelemváltást, a visszalépést, a szerkesztést, a magyar mezőhibákat, az előtöltést és a szimulált levélküldés állapotait. Az éles címre történő kézbesítést még ellenőrizni kell.
 
 ## Források
 
