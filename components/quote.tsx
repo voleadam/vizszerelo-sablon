@@ -3,7 +3,7 @@
 import {ClientButton} from "./client-button"
 
 import { createContext, useContext, useState, type FormEvent, type ReactNode } from "react"
-import { ArrowDown, ArrowUpRight, Bath, CookingPot, House, Pipette, ChevronDown, Copy } from "lucide-react"
+import { ArrowDown, ArrowUpRight, Bath, CookingPot, House, Pipette, ChevronDown } from "lucide-react"
 import { choices, projects } from "@/app/content"
 import { ButtonContent } from "./ui"
 
@@ -163,27 +163,20 @@ export function ProjectPicker() {
 }
 
 export function QuoteForm() {
-  const {fields, validate, notice, setNotice} = useQuote()
-  async function copyDraft(event: FormEvent<HTMLFormElement>) {
+  const {validate, notice, setNotice} = useQuote()
+  function submitQuote(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!validate(["service", "town", "contact", "message"])) return focusError(event.currentTarget)
-    const {service, town, contact, message} = fields
-    const draft = ["Ajánlatkérés – " + service, town, message, contact].map(value => value.trim()).join("\n\n")
-    try {
-      await navigator.clipboard.writeText(draft)
-      setNotice("Az ajánlatkérés a vágólapra került. Az üzenetet még el kell küldenie.")
-    } catch {
-      setNotice("A böngésző nem engedte a másolást. Jelölje ki és másolja ki a mezők tartalmát.")
-    }
+    setNotice("Az ajánlatkérés jelenleg még nem küldhető el.")
   }
 
-  return <form id="ajanlat" className="quote" aria-label="Ajánlatkérés" noValidate onSubmit={copyDraft}>
+  return <form id="ajanlat" className="quote" aria-label="Ajánlatkérés" noValidate onSubmit={submitQuote}>
     <h3>Ajánlatkérés</h3>
     <div className="pair"><JobFields /></div>
     <Field name="contact" label="Telefonszám vagy e-mail-cím" placeholder="Adja meg az elérhetőségét" />
     <Field name="message" label="A hiba vagy a tervezett munka" placeholder="Például a mosogató alatt csöpög a szifon, amikor leengedem a vizet." />
-    <p className="note">Ebben az előnézetben kimásolhatja a kitöltött ajánlatkérést. Az űrlap nem küld adatot a szerelőnek.</p>
-    <ClientButton className="button"><ButtonContent icon={<Copy />}>Ajánlatkérés másolása</ButtonContent></ClientButton>
+    <p className="note">Az ajánlatkérés küldése az előnézetben még nem érhető el.</p>
+    <ClientButton type="submit" className="button"><ButtonContent>Ajánlatot kérek</ButtonContent></ClientButton>
     <p role="status">{notice}</p>
     <a className="text-link note" href="/adatkezeles" target="_blank" rel="noopener">Adatkezelési tájékoztató</a>
   </form>
