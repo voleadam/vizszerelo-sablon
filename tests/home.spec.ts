@@ -149,10 +149,22 @@ test("Sitemap szerinti sorrend és új szakaszok", async ({page}) => {
   await expect(page.locator("#tortenet h2")).toBeVisible()
 })
 
-test("A település átkerül az ajánlatkérőbe", async({page})=>{
+test("A település átkerül az ajánlatkérőbe", async({page,isMobile})=>{
+  if (isMobile) await page.setViewportSize({width:320,height:780})
   await page.emulateMedia({reducedMotion:"reduce"})
   await page.goto("/#kiszallas")
   const area = page.getByRole("form", {name:"Kiszállási helyszín"})
+  if (isMobile) {
+    const cards = await area.locator("button.town-card").evaluateAll(nodes =>
+      nodes.map(node => node.getBoundingClientRect().toJSON()))
+    expect(cards[0].top).toBe(cards[1].top)
+    expect(cards[2].top).toBe(cards[3].top)
+    expect(cards[1].left).toBeGreaterThan(cards[0].right)
+    expect(cards[2].top).toBeGreaterThan(cards[0].top)
+    const formWidth = (await area.boundingBox())!.width
+    expect((await area.locator(".custom-town").boundingBox())!.width).toBeCloseTo(formWidth)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  }
   await area.locator(".town-row button").click()
   await expect(area.getByText("Adja meg a települést.")).toBeVisible()
   await area.locator("input").fill("Tesztváros")

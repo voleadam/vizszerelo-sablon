@@ -129,8 +129,12 @@ button.town-card:hover { box-shadow: 0 7px 22px #143d6714; transform: translateY
   .sos-form { margin-top: 24px; padding: 16px; }
   .sos-form input { padding-inline: 9px; }
   .lead-services { font-size: 13px; gap: 14px; }
-  .coverage .town-picker { grid-template-columns: minmax(0, 1fr); }
-  .town-card { padding: 20px; border-radius: 20px; }
+  .town-card { padding: 14px; border-radius: 20px; }
+  button.town-card { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  button.town-card > svg { grid-area: 1 / 2; }
+  button.town-card > strong { grid-column: 1 / -1; font-size: 16px; overflow-wrap: anywhere; }
+  button.town-card > span:last-child { font-size: 13px; overflow-wrap: anywhere; }
+  .town-picker > .custom-town { grid-column: 1 / -1; }
   .coverage-intro img { margin-top: 24px; }
 }
 @media (max-width: 400px) {
