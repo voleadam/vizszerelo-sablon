@@ -196,3 +196,5 @@ A Production környezetben a SEO_ORIGIN a jóváhagyott HTTPS-cím útvonal nél
 ## Képi finomítás
 
 A főoldali nyitókép tág konyhafelújítási jelenetet mutat. A csapközelik helyére csőszerelés, felújítási részletek, illetve tágabb konyha- és mosókonyhaképek kerültek. A közös zárókártyához visszakerült az eredeti generált illusztráció külön fájlként, a kiszállási fotó változatlan. Az aktív [fotóforrásokat](docs/kepek.md) és [galériaképeket](docs/galeria-kepek.md) a két jegyzék tartalmazza.
+
+A láblécben az adatkezelési tájékoztató az alsó sorba került; a Tudnivalók oszlop és a Projektválasztó hivatkozás kikerült.

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import Image from "next/image"
-import { ArrowRight, ArrowUp, BadgeCheck, CalendarDays, ClipboardList, CircleHelp, Clock, Images, Mail, MapPin, MessageSquareText, Phone, Plus, ReceiptText, Users, Wrench } from "lucide-react"
+import { ArrowUp, BadgeCheck, CalendarDays, ClipboardList, CircleHelp, Clock, Images, Mail, MapPin, MessageSquareText, Phone, Plus, ReceiptText, Users, Wrench } from "lucide-react"
 import { company, links, questions, services } from "@/app/content"
 import { ButtonContent, Logo, Tag } from "./ui"
 import { Call } from "./call"
@@ -127,18 +127,10 @@ export function Footer() {
     </nav>
     <nav aria-label="Szolgáltatások"><strong>Szolgáltatások</strong>
       {services.map(service => <a key={service.slug} href={"/szolgaltatasok/" + service.slug}>{service.title}</a>)}
-      <a href="/#tervezes">Projektválasztó</a>
       <a href="/#kiszallas">Kiszállási terület</a>
     </nav>
-    <nav aria-label="Tudnivalók"><strong>Tudnivalók</strong>
-      <a href="/#velemenyek">Ügyfélvélemények</a>
-      <a href="/#egyeztetes">Egyeztetés</a>
-      <a href="/#gyik">Gyakori kérdések</a>
-      <a href="/adatkezeles">Adatkezelési tájékoztató</a>
-      <a className="text-link" href="/kapcsolat#ajanlat">Ajánlatkérés <ArrowRight size={16}/></a>
-    </nav>
     <div className="footer-line">
-      <p>Bemutatóoldal · A cégadatok, árak és vélemények minták, a képek illusztrációk.</p>
+      <a href="/adatkezeles">Adatkezelési tájékoztató</a>
     </div>
     <details className="photo-credits">
       <summary>Fotók és licencek</summary>
