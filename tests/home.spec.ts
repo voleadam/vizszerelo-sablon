@@ -179,11 +179,16 @@ test("A sötétkék blokkok mindkét sarkában SVG pontminta van", async ({page}
   }
 })
 
-test("A fotók forrásai billentyűzettel elérhetők", async ({page}) => {
-  await page.goto("/")
-  const credits = page.locator("footer details")
-  await credits.locator("summary").press("Enter")
-  await expect(credits.getByText("Underfloor heating pipes.jpg")).toBeVisible()
-  await expect(credits.locator('a[href^="https://commons.wikimedia.org/wiki/File:"]')).toHaveCount(2)
-  await expect(credits.locator('a[href^="https://creativecommons.org/licenses/"]')).toHaveCount(2)
+test("A demó láblécében nincs fotólicenc-blokk, az új képek elérhetők", async ({page}) => {
+  await page.goto("/munkaink")
+  const footer = page.locator("footer")
+  await expect(footer.getByText("Fotók és licencek")).toHaveCount(0)
+  await expect(footer.getByRole("link", {name:"Adatkezelési tájékoztató"})).toHaveAttribute("href", "/adatkezeles")
+  for (const [file, alt] of [
+    ["padlofutes-csovek.webp", "Padlófűtés csövei bütykös fektetőlemezen"],
+    ["gazmerok.webp", "Kültéri gázmérők és a hozzájuk csatlakozó vezetékek"],
+  ]) {
+    await expect(page.getByRole("img", {name:alt, exact:true})).toHaveCount(1)
+    expect((await page.request.get("/kepek/" + file)).ok()).toBe(true)
+  }
 })

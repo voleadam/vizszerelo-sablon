@@ -76,8 +76,8 @@ export const workExamples = [
   },
   {
     title: "Padlófűtés új házban",
-    image: "/kepek/padlofutes.webp",
-    alt: "Padlófűtés csövei betonozás előtt",
+    image: "/kepek/padlofutes-csovek.webp",
+    alt: "Padlófűtés csövei bütykös fektetőlemezen",
     service: "Házépítés",
     description: "A fűtéscsövek lefektetése a helyiségek alaprajza szerint.",
   },
@@ -87,9 +87,9 @@ export const workExamples = [
     description: "Új szelep és termosztátfej a nappali radiátorán.",
   },
   {
-    title: "Fali kazán bekötése", image: "/kepek/gaz.webp", service: "Gázszerelés",
-    alt: "Konyhaszekrénybe épített fali gázkazán és csövei",
-    description: "A régi készülék helyén a vezetékek hozzáigazítása az új kazánhoz.",
+    title: "Gázmérők és csőhálózat", image: "/kepek/gazmerok.webp", service: "Gázszerelés",
+    alt: "Kültéri gázmérők és a hozzájuk csatlakozó vezetékek",
+    description: "Gázmérők és a hozzájuk tartozó csőhálózat.",
   },
   {
     title: "Vízvezeték csatlakozásának szerelése", image: "/kepek/csoillesztes.webp", service: "Vízszerelés",

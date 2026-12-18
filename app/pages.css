@@ -101,9 +101,6 @@ main .wrap.contact { margin-inline: auto; }
 .site-footer nav { display: grid; align-content: start; justify-items: start; gap: 10px; font-size: 15px; }
 .site-footer strong { font-size: 17px; margin-bottom: 6px; }
 .footer-line { display: flex; grid-column: 1/-1; align-items: center; gap: 18px; justify-content: space-between; padding-top: 24px; border-top: 1px solid #dfe5ec; font-size: 14px; }
-.photo-credits { grid-column: 1/-1; font-size: 14px; }
-.photo-credits summary { cursor: pointer; }
-.photo-credits a { text-decoration: underline; }
 .footer-line p { margin: 0; }
 .footer-line a { flex-shrink: 0; }
 

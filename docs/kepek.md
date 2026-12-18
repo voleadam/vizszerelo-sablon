@@ -2,7 +2,7 @@
 
 A helyi WebP-változatok a public/kepek mappában vannak. A fotók munkatípusokat szemléltetnek. A mintavéleményekhez monogram tartozik. A további 11 képet a [galériajegyzék](galeria-kepek.md) sorolja fel.
 
-A Commons-szerzők saját munkaként közölték a felvételeket. A BY-SA képeknél a szerzőt, eredeti címet, forrást, módosítást és licencet a lábléc Fotók és licencek részével együtt őrizd meg. Az átméretezett, vágott és WebP-re konvertált képek az eredeti képenkénti licenc alatt terjeszthetők. A Pexels szerzők feltüntetése opcionális. A Pexels-képeket a sablonba építve add tovább, önálló fotóként ne értékesítsd vagy terjeszd.
+A stockfotók forrásjegyzéke a karbantartáshoz készült, nem az oldal része. A fotókat az oldalba építve add tovább, önálló fotóként ne értékesítsd vagy terjeszd.
 
 | Fájl | Felhasználás | Fotós | Eredeti adatlap | Licenc |
 |---|---|---|---|---|
@@ -13,9 +13,9 @@ A Commons-szerzők saját munkaként közölték a felvételeket. A BY-SA képek
 | szerszamok.webp | Főoldali bemutatkozás és Rólunk | Antoni Shkraba | [Pexels 5794263](https://www.pexels.com/photo/a-person-holding-a-wrench-5794263/) | [Pexels License](https://www.pexels.com/license/) |
 | furdo.webp | Galéria · zuhanyzó | Max Vakhtbovych | [Pexels 7005268](https://www.pexels.com/photo/interior-of-modern-bathroom-with-glass-shower-cabin-7005268/) | [Pexels License](https://www.pexels.com/license/) |
 | konyhai-szereles.webp | Galéria · csőcsatlakozó szerelése | AR Abnoy | [Pexels 16509869](https://www.pexels.com/photo/close-up-of-man-using-a-spanner-16509869/) | [Pexels License](https://www.pexels.com/license/) |
-| padlofutes.webp | Galéria · padlófűtés | H. Raab (Vesta) | [Underfloor heating pipes.jpg](https://commons.wikimedia.org/wiki/File:Underfloor_heating_pipes.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| padlofutes-csovek.webp | Galéria · padlófűtés | Pixabay-közreműködő | [Pixabay 3814621](https://pixabay.com/photos/underfloor-heating-tube-boards-3814621/) | [Pixabay Content License](https://pixabay.com/service/license-summary/) |
 | futes.webp | Galéria · radiátorszelep | BOOM 💥 Photography | [Pexels 12644994](https://www.pexels.com/photo/hand-of-a-person-turning-the-radiator-valve-12644994/) | [Pexels License](https://www.pexels.com/license/) |
-| gaz.webp | Galéria · fali gázkazán | Turbojet | [Wall mounted boiler in kitchen.jpg](https://commons.wikimedia.org/wiki/File:Wall_mounted_boiler_in_kitchen.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| gazmerok.webp | Galéria · kültéri gázmérők | Pexels-közreműködő | [Pexels 21795334](https://www.pexels.com/photo/pipes-connecting-to-gas-meters-on-wall-21795334/) | [Pexels License](https://www.pexels.com/license/) |
 | csoillesztes.webp | Galéria és főoldali egyeztetési szakasz · vezetékillesztés | Anıl Karakaya | [Pexels 6419128](https://www.pexels.com/photo/plumber-installs-pipe-fittings-6419128/) | [Pexels License](https://www.pexels.com/license/) |
 | keszulek.webp | Gázszerelés | Magda Ehlers | [Pexels 13772356](https://www.pexels.com/photo/close-up-photo-of-a-stove-burner-13772356/) | [Pexels License](https://www.pexels.com/license/) |
 | radiator.webp | Fűtésszerelés | furkanfdemir | [Pexels 10821325](https://www.pexels.com/photo/close-up-of-a-radiator-10821325/) | [Pexels License](https://www.pexels.com/license/) |

@@ -132,13 +132,5 @@ export function Footer() {
     <div className="footer-line">
       <a href="/adatkezeles">Adatkezelési tájékoztató</a>
     </div>
-    <details className="photo-credits">
-      <summary>Fotók és licencek</summary>
-      <p>A Wikimedia Commons fotóit megvágtuk, átméreteztük és WebP-re alakítottuk. A változatokra az eredeti licencek vonatkoznak.</p>
-      <ul>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Underfloor_heating_pipes.jpg">Underfloor heating pipes.jpg</a> · H. Raab (Vesta) · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Wall_mounted_boiler_in_kitchen.jpg">Wall mounted boiler in kitchen.jpg</a> · Turbojet · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
-      </ul>
-    </details>
   </footer>
 }

@@ -1,4 +1,4 @@
-# A galéria 17 szemléltető fotójából az első hat (furdo, konyhai-szereles, padlofutes, futes, gaz, csoillesztes) a [közös forrásjegyzékben](kepek.md) szerepel. Az alábbi 11 fotó a galéria külön képmappájában található.
+# A galéria 17 szemléltető fotójából az első hat (furdo, konyhai-szereles, padlofutes-csovek, futes, gazmerok, csoillesztes) a [közös forrásjegyzékben](kepek.md) szerepel. Az alábbi 11 fotó a galéria külön képmappájában található.
 
 A táblázat képeire a [Pexels License](https://www.pexels.com/license/) vonatkozik. Weboldalon kereskedelmi felhasználás és módosítás megengedett. A kreditálás opcionális. A fotókat helyi WebP formátumban, legfeljebb 1440 képpontos hosszabb oldallal tároljuk. A képek az oldal részeként, munkatípusok szemléltetésére jelennek meg.
 
