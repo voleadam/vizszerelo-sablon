@@ -77,7 +77,7 @@ Közös rögzített fejléc, mobilmenü és lábléc minden oldalon. A Munkáink
 
 A `fix/home-lead-coverage` ág alapja a `ce438a761aedb96943abcab13ea38ac8f8d87e99` commit. [Asztali és mobilképek](docs/elonezet/README.md) · [Külön helyi előnézet](http://127.0.0.1:3146/)
 
-- A [HeyPlumber](https://heyplumber.framer.website/) mintáját követő nyitókép alatt a gyors űrlap a nevet, telefonszámot, települést és problémát a másolható `#ajanlat` űrlapba viszi. A hívás gomb a nyilvános telefonszám beállításáig előnézetet nyit.
+- A [HeyPlumber](https://heyplumber.framer.website/) mintáját követő nyitókép alatt a gyors hibabejelentő külön végpontra küld. A hívás gomb közvetlen telefonlinket használ.
 - A [tervezett munka](http://127.0.0.1:3146/#tervezes) külön öt lépésben adható meg. A négy projekthez tartozó kérdések az [app/project-options.ts](app/project-options.ts) fájlban módosíthatók. A visszalépés megtartja a válaszokat, a projekt és a terjedelem cseréje törli a korábbi ág részleteit és megjegyzését. Az összegzés soronként szerkeszthető.
 - A [VEXNOR](https://vexnor.framer.website/) mintája szerinti kiszállási kártyák a `company.towns` öt mintatelepülését használják. A további település kézzel írható be, a lefedettséget és a díjat a vállalkozásnak kell megerősítenie.
 
@@ -130,7 +130,7 @@ A Kapcsolat oldali értékelés statikus, az illusztrációs képek címkéi lek
 - **Szolgáltatások** – az előnézet a három fő kategóriát használja. A vállalt munkák, képesítések, SOS elérhetőség, folyamatok és válaszok szakmai ellenőrzése szükséges. A részleteket az [app/service-details.ts](app/service-details.ts) tartalmazza. A történet és a munkatársak a [Rólunk oldalon](app/rolunk/page.tsx) cserélhetők.
 - **Árak** – az app/content.ts prices és pricingFactors listái, valamint a [közös árblokk](components/home-sections.tsx) kiszállási, minimumdíj- és felármezői várnak tényleges összegekre és az adózás, a munkadíj, az anyagköltség és a garancia pontos feltételeire.
 - **Vélemények és fotók** – az app/content.ts reviews és workExamples tömbjei fiktív minták. Az átlag a mintákból számolódik. Csak engedélyezett ügyfélidézetekkel, valós munkákkal és saját fotókkal élesíthető. A 14 [WebP-illusztráció](public/kepek) a beépített ImageGennel készült, a [képpromptok](docs/kepek.md) elmentve. A furgonon is szerepel a mintanév. Jóváhagyás után az érintett mintajelöléseket és az előnézeti láblécszöveget is frissíteni kell.
-- **Kapcsolat** – a szolgáltatásoldali rövid űrlap, a főoldali gyors űrlap, a munkakártyák és a településválasztó a másolható piszkozatot töltik elő. E-mailt csak a tervezett munkák ötlépéses űrlapja küldhet. Nincs csatolmányfeltöltés vagy véleményközzététel.
+- **Kapcsolat** – a szolgáltatásoldali rövid űrlap, a munkakártyák és a településválasztó a másolható piszkozatot töltik elő. Beállított levélküldésnél a főoldali gyors hibabejelentő és az ötlépéses űrlap küldhet e-mailt. Nincs csatolmányfeltöltés vagy véleményközzététel.
 
 - **Kapcsolat** – a szolgáltatásoldali rövid űrlap átadja a helyszínt, a megadott elérhetőséget és a leírást a részletes űrlapnak. A főoldali projektválasztó, a munkakártyák és a településválasztó is előtölt. Jelenleg a böngészőben lehet másolni a piszkozatokat. Nincs feltöltés, üzenetküldés vagy véleményközzététel. Szükséges a fogadó rendszer, címzett, szerveroldali ellenőrzés, visszaélés elleni védelem és a kézbesítési próba. Fotómezőt a csatolmánykezelés bekötésekor kell felvenni.
 - **Adatkezelés** – a [tervezet](app/adatkezeles/page.tsx) kitöltendő a végleges folyamatok, adatkezelő, szolgáltatók és kapcsolattartók szerint. A jogi szöveg és a tényleges adatkezelés jóváhagyása még hiányzik.
@@ -184,3 +184,7 @@ A főoldali és belső oldali hero címek és leírások maximális szélessége
 ## Főoldali hívásgomb
 
 A főoldali gyors hibabejelentő Küldés gombja mellett sötétkék „Hívj minket” gomb található; a korábbi külön hero hívásgomb helyére került.
+
+## Technikai audit és gyors hibabejelentés
+
+A gyorsűrlap mezői küldés közben és visszaigazolás után csak olvashatók. Sikertelen küldés után az adatok javíthatók és újraküldhetők. A tíz nyilvános oldal helyi ellenőrzése során mindegyik egyedi címet és leírást, valamint noindex, nofollow beállítást adott. A végleges domainhez tartozó canonical címek, robots.txt és sitemap.xml az élesítés előtt rendezendők.

@@ -91,8 +91,10 @@ test("A rövid űrlap ellenőriz és csak visszaigazolás után jelez sikert", a
   await form.getByRole("button", {name:"Küldés"}).click()
   await expect(form.getByRole("status")).toContainText("nem sikerült")
   await expect(form.getByLabel("Név")).toHaveValue("Teszt Elek")
+  await expect(form.getByLabel("Probléma")).toBeEditable()
   await form.getByRole("button", {name:"Küldés"}).click()
   await expect(form.getByRole("status")).toContainText("megkaptuk")
+  await expect(form.getByLabel("Probléma")).not.toBeEditable({timeout:1000})
   await expect(page).toHaveURL(/\/$/)
 })
 
