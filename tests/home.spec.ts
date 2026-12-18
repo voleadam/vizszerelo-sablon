@@ -5,6 +5,7 @@ test("Főoldal és képek", async ({page},testInfo) => {
   page.on("pageerror", e => errors.push(e.message))
   await page.goto("/")
   await expect(page.locator("h1")).toHaveText("Víz-, gáz- és fűtésszerelés")
+  await expect(page.locator(".sos-form button")).toBeEnabled()
   await page.evaluate(async () => {
     await document.fonts.ready
     await Promise.all([...document.images].map(img => {
@@ -72,19 +73,6 @@ test("Hívógombok és az előnézeti ablak",async({page})=>{
   }
 })
 
-test("Projektek előtöltése", async({page})=>{
-  await page.emulateMedia({reducedMotion:"reduce"})
-  await page.goto("/")
-  const cards = page.locator(".project")
-  await expect(cards).toHaveCount(4)
-  for(const card of await cards.all()){
-    const title = await card.locator("h3, :scope > span:not(.circle)").innerText()
-    await card.click()
-    await expect(page.locator("#quote-service")).toHaveValue(title)
-    await expect(page.locator("#quote-service")).toBeInViewport()
-  }
-})
-
 test("Rövid űrlap, magyar hibák és másolás adatküldés nélkül", async({page,context})=>{
   await context.addInitScript(() => {
     let clipboard = ""
@@ -94,22 +82,28 @@ test("Rövid űrlap, magyar hibák és másolás adatküldés nélkül", async({
     }})
   })
   await page.goto("/")
-  await page.getByRole("button",{name:"Ajánlatot kérek"}).click()
-  const quick = page.locator(".quick")
-  await quick.scrollIntoViewIfNeeded()
-  await page.screenshot({path:"test-results/" + test.info().project.name + "-quick.jpg",quality:88})
+  const quick = page.locator(".sos-form")
   await quick.getByText("Tovább").click()
-  await expect(quick.getByText("Válassza ki a munkát.")).toBeVisible()
-  await expect(quick.getByText("Adja meg a települést.")).toBeVisible()
-  await quick.getByLabel("Szolgáltatás").selectOption("Vízszerelés")
-  await quick.getByLabel("Település").fill("Tesztváros")
+  await expect(quick.locator(".error")).toHaveCount(4)
+  await expect(quick.getByLabel("Név")).toBeFocused()
+  await quick.getByLabel("Név").fill("Teszt Elek")
+  await quick.getByLabel("Helyszín").fill("Tesztváros")
+  await quick.getByLabel("Probléma").fill("Folyik a csap.")
+  await quick.getByLabel("Telefonszám").fill("proba@example.com")
   await quick.getByText("Tovább").click()
+  await expect(quick.getByLabel("Telefonszám")).toBeFocused()
+  await quick.getByLabel("Telefonszám").fill("+36 00 000 0000")
+  await quick.getByText("Tovább").click()
+  await expect(page).toHaveURL(/\/#ajanlat$/)
   const quote = page.locator(".quote")
-  await expect(quote.getByLabel("Szolgáltatás")).toHaveValue("Vízszerelés")
+  await expect(quote.getByLabel("Szolgáltatás")).toBeFocused()
+  await expect(quote.getByLabel("Név")).toHaveValue("Teszt Elek")
   await expect(quote.getByLabel("Település")).toHaveValue("Tesztváros")
+  await expect(quote.locator("textarea")).toHaveValue("Folyik a csap.")
   const contact = page.locator("#quote-contact")
-  await expect(contact).toBeFocused()
-  await expect(contact).toBeInViewport()
+  await expect(contact).toHaveValue("+36 00 000 0000")
+  await quote.getByLabel("Szolgáltatás").selectOption("Vízszerelés")
+  await quote.locator("textarea").clear()
   await contact.fill("hibas@")
   await quote.locator("button").click()
   await expect(quote.getByText("Adjon meg egy telefonszámot vagy e-mail-címet.")).toBeVisible()
@@ -217,7 +211,7 @@ test("A sötétkék blokkok mindkét sarkában SVG pontminta van", async ({page}
   for (const url of ["/", "/szolgaltatasok/vizszereles"]) {
     await page.goto(url)
     const panels = page.locator(".dark")
-    await expect(panels).toHaveCount(url === "/" ? 9 : 2)
+    await expect(panels).toHaveCount(url === "/" ? 8 : 2)
     for (const panel of await panels.all()) {
       await expect(panel).toHaveCSS("background-image", /pontok-bal\.svg.*pontok-jobb\.svg/)
     }

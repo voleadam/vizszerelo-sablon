@@ -60,7 +60,7 @@ export function Benefits() {
   </section>
 }
 
-export function Contact({full = false}: {full?: boolean}) {
+export function Contact({full = false, includeName = false}: {full?: boolean; includeName?: boolean}) {
   const contacts = [
     {icon: Phone, label:"Telefon", value:company.phone},
     {icon: Mail, label:"E-mail", value:company.email},
@@ -83,7 +83,7 @@ export function Contact({full = false}: {full?: boolean}) {
       </>}
       <Call light />
     </div>
-    <QuoteForm />
+    <QuoteForm includeName={includeName} />
   </section>
 }
 

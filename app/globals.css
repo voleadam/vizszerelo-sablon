@@ -63,32 +63,24 @@ header .button { font-size: 15px; min-height: 44px; padding: 6px 6px 6px 16px; }
 header .button-icon { width: 32px; height: 32px; }
 .menu { display: none; }
 
-/* Az ég és az autó közös képének felső része a szöveghez igazodik. */
-.sky { background: linear-gradient(180deg, #a8ebff55, #e7fbffac 48%), url(/kepek/hero.webp) center top / 100% 300% no-repeat; }
-.hero { overflow: hidden; }
-.intro { text-align: center; position: relative; z-index: 1; padding-top: clamp(130px, 10.4vw, 160px); }
 .location { display: inline-flex; color: white; align-items: center; gap: 9px; background: var(--color-navy); padding: 4px 13px 4px 4px; font-size: 14px; font-weight: 600; border-radius: 50px; }
 .location span { width: 31px; height: 26px; border-radius: 22px; background: var(--color-blue); }
 .location > svg { transition: transform .18s; }
 .location:hover > svg { transform: translateY(2px); }
-.intro p { margin: 20px auto 0; max-width: 570px; font-size: clamp(17px, 1.4vw, 20px); font-weight: 550; color: #223b52; text-wrap: balance; line-height: 1.45; }
-.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 30px auto 0; max-width: 640px; }
-.landscape { position: relative; margin-top: calc(3.7vw - 24vw); mask-image: linear-gradient(transparent, black 35%); }
-.landscape img { width: 100%; }
 .highlights { padding-block: 36px; border-bottom: 1px solid #e1e6eb; display: flex; gap: 24px; justify-content: space-around; }
 .highlights a,.back { display: flex; align-items: center; gap: 14px; font-weight: 650; }
 .highlights a:hover { color: var(--color-blue); }
 
 /* Szolgáltatások, folyamat és projektválasztó */
 .service-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
-.service,.project { display: block; position: relative; padding: 10px 10px 30px; }
-:is(.service,.project) .circle { position: absolute; top: 23px; right: 23px; }
+.service { display: block; position: relative; padding: 10px 10px 30px; }
+.service .circle { position: absolute; top: 23px; right: 23px; }
 .photo { border-radius: 15px; overflow: hidden; }
 .photo img { width: 100%; aspect-ratio: 1.28; object-fit: cover; transition: transform .45s; }
 .service:hover img { transform: scale(1.045); }
 .service h3 { margin: 24px 14px 0; }
 .service p { margin: 11px 14px 0; }
-:is(.service,.project):is(:hover,:focus-visible) .circle { background: var(--color-blue); color: white; }
+.service:is(:hover,:focus-visible) .circle { background: var(--color-blue); color: white; }
 /* A háttérként használt SVG-k követik a sarkok lekerekítését. */
 .dark, .frame > .dark {
   background:
@@ -117,22 +109,15 @@ header .button-icon { width: 32px; height: 32px; }
 .split li+li { border-top: 1px solid #ffffff24; margin-top: 23px; padding-top: 23px; }
 .split h3 { font-size: 21px; letter-spacing: -.025em; }
 .split p:not(.tag) { margin-top: 9px; }
-.project-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
-.project { padding: clamp(17px, 2vw, 32px); font-size: clamp(17px, 1.5vw, 21px); font-weight: 650; letter-spacing: -.035em; }
-.project > svg { color: var(--color-blue); margin-bottom: 42px; }
-.project .circle { background: var(--color-mist); top: 17px; right: 17px; }
 
 /* Kapcsolat */
-.area h2 { font-size: clamp(28px, 2.7vw, 38px); }
 .quote h3 { font-size: 28px; }
 .contact { grid-template-columns: 2fr 3fr; }
 .contact > div, .quote { padding: clamp(26px, 3.4vw, 52px); }
 .contact .dark p { max-width: 355px; }
 .contact .number { margin-top: 30px; font-size: 21px; color: white; }
 .contact .dark .button { margin-top: 28px; }
-.quick:not([hidden]),.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.quick:not([hidden]) { flex: 0 0 100%; margin-top: 6px; background: white; padding: 20px; text-align: left; border-radius: var(--radius); grid-template-columns: 1fr 1fr auto; box-shadow: 0 10px 30px #153d631a; }
-.quick .button { margin-top: 27px; align-self: start; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .quote { display: grid; gap: 20px; min-width: 0; scroll-margin-top: 6px; }
 .quote .button { justify-self: start; }
 .quote [role=status]:empty { display: none; }
@@ -164,7 +149,7 @@ details p { padding: 0 24px 24px; }
 .final p { color: var(--color-navy); margin-bottom: 24px; }
 
 /* Értékelések */
-.hero-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 21px; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 21px; }
 .rating-link { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 13px; border-radius: 50px; background: #ffffffc4; color: var(--color-navy); font-size: 14px; font-weight: 650; }
 .rating-link:hover { background: white; }
 .rating-link svg:first-child { color: var(--color-blue); }
@@ -188,17 +173,6 @@ details p { padding: 0 24px 24px; }
 .work-card .photo img { aspect-ratio: 1.4; }
 .work-card h3 { font-size: clamp(20px, 1.75vw, 24px); }
 .caption { position: absolute; top: 24px; left: 24px; background: white; border-radius: 24px; padding: 7px 12px; font-size: 13px; font-weight: 650; }
-.area { display: grid; grid-template-columns: auto 1fr 1.25fr; gap: 24px; align-items: center; border-radius: var(--radius); padding: clamp(30px, 4vw, 56px); }
-.area > .tile { align-self: start; }
-.area .tag { margin-bottom: 10px; }
-.town-picker { min-width: 0; }
-.town-picker label { display: block; font-size: 15px; margin-bottom: 9px; }
-.town-list, .town-row { display: flex; gap: 10px; }
-.town-list { flex-wrap: wrap; margin-bottom: 18px; }
-.town-list button { background: #ffffff24; padding: 8px 14px; border-radius: 12px; }
-.town-list [aria-pressed=true] { background: white; color: var(--color-navy); }
-.town-row input { color: var(--color-ink); min-width: 0; }
-.town-picker .error { color: #ffcdca; }
 
 /* Árak és bemutatkozás */
 .pricing .button, .about .button { margin-top: 26px; }
@@ -209,9 +183,6 @@ details p { padding: 0 24px 24px; }
 .about { align-items: center; border-bottom: 1px solid #dfe5ec; }
 .about img { border-radius: var(--radius); width: 100%; }
 .about p + p { margin-top: 15px; }
-@media (max-width: 1140px) {
-  .town-row { flex-direction: column; }
-}
 
 @media (max-width: 990px) {
   html { scroll-padding-top: 84px; }
@@ -227,26 +198,18 @@ details p { padding: 0 24px 24px; }
   .highlights { font-size: 14px; gap: 14px; }
   .highlights a { gap: 8px; }
   .tile { width: 40px; height: 40px; }
-  .project-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .split { gap: 4%; }
-  .area { grid-template-columns: 1fr 1fr; }
-  .area > .tile { display:none; }
   .contact, .faq { grid-template-columns: 1fr 1.4fr; }
   .service h3, .service p { margin-inline: 5px; }
   .pair { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   :root { --radius: 17px; }
-  .intro { padding-top: 114px; }
   h1 { font-size: clamp(36px, 9.8vw, 52px); }
-  .intro p { max-width: 420px; margin-top: 17px; }
-  .actions { margin-top: 24px; }
-  .landscape { margin-top: calc(44px - 24vw); }
   .highlights { flex-direction: column; align-items: flex-start; padding-block: 26px; font-size: 16px; }
   .highlights a { gap: 15px; }
   .frame { padding: 7px; gap: 7px; border-radius: calc(var(--radius) + 7px); }
-  .area, .feedback, .pricing { grid-template-columns: 1fr; gap: 28px; }
-  .area { padding: 26px 20px; }
+  .feedback, .pricing { grid-template-columns: 1fr; gap: 28px; }
   .about img { order: 2; }
   .service-grid,.contact,.faq,.split { grid-template-columns: 1fr; }
   .faq,.split { gap: 32px; }
@@ -257,9 +220,6 @@ details p { padding: 0 24px 24px; }
   .meeting { aspect-ratio: 1.2; }
   .quote,.contact > div { padding: 28px 20px; }
   .contact h2 { font-size: 30px; }
-  .project { padding: 18px 13px; font-size: 16px; overflow-wrap: anywhere; }
-  .project .circle { top: 16px; right: 12px; height: 30px; width: 30px; }
-  .project > svg { margin-bottom: 30px; }
   summary { padding: 16px; font-size: 16px; }
   details p { padding: 0 16px 20px; }
   .final { padding: 48px 20px; }
@@ -267,13 +227,6 @@ details p { padding: 0 24px 24px; }
 @media (max-width: 600px) {
   .location, .rating-link { font-size: 13px; gap: 5px; padding-right: 9px; }
   .rating-link { padding-left: 9px; }
-  .actions { display: grid; grid-template-columns: minmax(0,1fr); max-width: 340px; }
-  .actions > .button { width: 100%; }
-  .quick:not([hidden]) { grid-template-columns: 1fr; }
-  .quick .button { margin-top: 0; }
-  .hero { background-size: auto, 158% 300%; }
-  .intro p { text-wrap: balance; }
-  .landscape { width: 110%; left: -5%; margin-top: calc(42px - 26.4vw); }
   .frame { margin-inline: -7px; }
 }
 @media (max-width: 380px) {
@@ -283,10 +236,6 @@ details p { padding: 0 24px 24px; }
   h2 { font-size: 30px; }
   .hero-links a > svg:last-child { display: none; }
   .review-draft { padding-inline: 14px; }
-  .project-grid { grid-template-columns: 1fr; }
-  .project { display: flex; align-items: center; gap: 14px; }
-  .project > svg { margin-bottom: 0; }
-  .project .circle { position: static; margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

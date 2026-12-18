@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { ArrowDown, MapPin, MessageSquareText, Star } from "lucide-react"
+import { ArrowDown, MessageSquareText, Star } from "lucide-react"
 import { company, prices, pricingFactors, reviews, workExamples } from "@/app/content"
 import { Choice, TownPicker } from "./quote"
 import { ButtonContent, Tag } from "./ui"
@@ -77,16 +77,17 @@ export function WorkGallery({all = false, examples}: {all?: boolean; examples?: 
 }
 
 export function ServiceArea() {
-  return <section id="kiszallas" className="wrap area dark">
-    <span className="tile"><MapPin /></span>
-    <div>
-      <Tag>Kiszállási terület · mintatelepülések</Tag>
-      <h2>Hová kér szerelőt?</h2>
-      <p>{company.towns.length
-        ? "Válasszon települést, vagy írja be a helyszínt."
-        : "Az egyeztetéshez elég a település és a kerület. A pontos címet később is megadhatja."}</p>
+  return <section id="kiszallas" className="coverage section">
+    <div className="wrap">
+      <div className="coverage-intro">
+        <Tag>Kiszállási terület · mintatelepülések</Tag>
+        <h2>Hová kér szerelőt?</h2>
+        <p>Válassza ki a települést, és kitöltjük a helyszínt az ajánlatkérőben. A kiszállás díját és időpontját a munka alapján egyeztetjük.</p>
+        <a className="button" href="#ajanlat"><ButtonContent>Kiszállást egyeztetek</ButtonContent></a>
+        <Image src="/kepek/hero.webp" alt="VízPont szerelő a furgon mellett" width={1536} height={1024} sizes="(max-width: 760px) 90vw, 460px"/>
+      </div>
+      <TownPicker towns={company.towns} />
     </div>
-    <TownPicker towns={company.towns} />
   </section>
 }
 

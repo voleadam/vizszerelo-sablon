@@ -1,3 +1,5 @@
+import { projects } from "./project-options"
+
 // A sablonban minden itt szereplő üzleti adat cserélendő.
 export const company = {
   name: "VízPont",
@@ -26,7 +28,6 @@ export const services = [
   { slug: "futesszereles", title: "Fűtésszerelés" },
 ] as const
 
-export const projects = ["Fürdőszoba-felújítás", "Konyha átalakítása", "Házépítés", "Vízbekötés"]
 export const choices = [...services.map(s => s.title), ...projects, "Egyéb munka"]
 
 export const questions = [
