@@ -24,7 +24,7 @@ A kiszállás egyeztetésére vezető gomb középen, mindkét oszlop alatt tal�
 
 ## Kiszállási terület képe
 
-A furgon melletti szerelőt ábrázoló kép a többi képhez hasonlóan a közös, reszponzív saroklekerekítést használja.
+A furgont ábrázoló kép a többi képhez hasonlóan a közös, reszponzív saroklekerekítést használja.
 
 ## Fejléc logómérete
 
@@ -32,7 +32,7 @@ A fejléc teljes logója a navigációs telefonhívó gomb 44 px-es magasságáh
 
 ## Képgaléria
 
-A Munkáink oldalon 17 kép látható, ebből 11 új Pexels-fotó helyben tárolt WebP formátumban. A galéria a fotókat és a korábbi generált képeket munkatípusok szemléltetésére használja. A [forráslista](docs/galeria-kepek.md) fotónként rögzíti a forrást és a szerzőt, valamint ismerteti a Pexels licencet és a kreditálást.
+A Munkáink oldalon 17 kép látható, ebből 11 új Pexels-fotó helyben tárolt WebP formátumban. A galéria mind a 17 fotót munkatípusok szemléltetésére használja. A [forráslista](docs/galeria-kepek.md) fotónként rögzíti a forrást és a szerzőt, valamint ismerteti a Pexels licencet és a kreditálást.
 
 Asztalon az első kilenc kép három oszlopban, mobilon két oszlopban jelenik meg. A további nyolc kép egy kattintással megnyitható, a rács kilenc képre zárható vissza. A többi oldal legfeljebb három képet mutat. A képre kattintva vagy a nagyítógombot billentyűvel aktiválva teljes képernyős nézet nyílik. Nyilakkal lehet léptetni, Escape-pel vagy az X gombbal bezárni. A képek alatt nincs külön ajánlatkérő gomb. A nagyított nézet fekete, 90%-os hátteret, kék vezérlőket és lekerekített képet kapott; a billentyűs használat változatlan.
 
@@ -120,7 +120,7 @@ A „Rólunk mondták” szakaszból kikerült a leállítógomb. A szakasz ajá
 
 A [CorePlumb mintája](https://plumbers-template.framer.website/) alapján kilenc oldalon két ellentétes irányú, folyamatos véleménysáv fut. Az egérmutató alatti sor megáll. A hivatkozásra lépve mindkét sor megáll. Csökkentett mozgás mellett a sorok kézzel görgethetők. A külön véleményoldal megszűnt.
 
-A nyolc mintavéleményhez tartozó portrék a portrek.webp képen vannak. A portrait mező balról jobbra, soronként, nullától számozva jelöli a képet. Nyolcnál kevesebb bejegyzésnél a közös szakasz is álló rácsra vált. [Asztali kép](docs/elonezet/velemenysav-1270.png) · [Mobilkép](docs/elonezet/velemenysav-390.png)
+A nyolc mintavéleményt monogram jelöli. Nyolcnál kevesebb bejegyzésnél a közös szakasz is álló rácsra vált. [Asztali kép](docs/elonezet/velemenysav-1270.png) · [Mobilkép](docs/elonezet/velemenysav-390.png)
 
 A Kapcsolat oldali értékelés statikus, az illusztrációs képek címkéi lekerültek. A képek továbbra is minták, az eredeti képfájlok változatlanok.
 
@@ -129,7 +129,7 @@ A Kapcsolat oldali értékelés statikus, az illusztrációs képek címkéi lek
 - **[app/content.ts](app/content.ts)** – cégnév, hivatalos név, cím, e-mail, fogadási idő, települések, várható kiszállás, garancia, jogosultságok. A közös `company.phone` mező értéke +36 30 123 4567; a fejléc és a többi saját híváslink is ezt használja.
 - **Szolgáltatások** – az előnézet a három fő kategóriát használja. A vállalt munkák, képesítések, SOS elérhetőség, folyamatok és válaszok szakmai ellenőrzése szükséges. A részleteket az [app/service-details.ts](app/service-details.ts) tartalmazza. A történet és a munkatársak a [Rólunk oldalon](app/rolunk/page.tsx) cserélhetők.
 - **Árak** – az app/content.ts prices és pricingFactors listái, valamint a [közös árblokk](components/home-sections.tsx) kiszállási, minimumdíj- és felármezői várnak tényleges összegekre és az adózás, a munkadíj, az anyagköltség és a garancia pontos feltételeire.
-- **Vélemények és fotók** – az app/content.ts reviews és workExamples tömbjei fiktív minták. Az átlag a mintákból számolódik. Csak engedélyezett ügyfélidézetekkel, valós munkákkal és saját fotókkal élesíthető. A 14 [WebP-illusztráció](public/kepek) a beépített ImageGennel készült, a [képpromptok](docs/kepek.md) elmentve. A furgonon is szerepel a mintanév. Jóváhagyás után az érintett mintajelöléseket és az előnézeti láblécszöveget is frissíteni kell.
+- **Vélemények és fotók** – az app/content.ts reviews és workExamples tömbjei fiktív minták. Az átlag a mintákból számolódik. Csak engedélyezett ügyfélidézetekkel, valós munkákkal és saját fotókkal élesíthető. A 12 helyi [fotó forrása és licence](docs/kepek.md) és a [további 11 galériafotó](docs/galeria-kepek.md) dokumentálva van. A kötelező kreditek a láblécben találhatók. Jóváhagyás után az érintett mintajelöléseket és az előnézeti láblécszöveget is frissíteni kell.
 - **Kapcsolat** – a szolgáltatásoldali rövid űrlap, a munkakártyák és a településválasztó a másolható piszkozatot töltik elő. Beállított levélküldésnél a főoldali gyors hibabejelentő és az ötlépéses űrlap küldhet e-mailt. Nincs csatolmányfeltöltés vagy véleményközzététel.
 
 - **Kapcsolat** – a szolgáltatásoldali rövid űrlap átadja a helyszínt, a megadott elérhetőséget és a leírást a részletes űrlapnak. A főoldali projektválasztó, a munkakártyák és a településválasztó is előtölt. Jelenleg a böngészőben lehet másolni a piszkozatokat. Nincs feltöltés, üzenetküldés vagy véleményközzététel. Szükséges a fogadó rendszer, címzett, szerveroldali ellenőrzés, visszaélés elleni védelem és a kézbesítési próba. Fotómezőt a csatolmánykezelés bekötésekor kell felvenni.

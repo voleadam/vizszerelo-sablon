@@ -1,6 +1,4 @@
-# A galéria képeinek forrása
-
-A galéria 11 új stockfotót és hat meglévő, generált szemléltető képet tartalmaz. A kész galéria felirata közli a látogatóval a képek jellegét. A generált képek háttere a [képdokumentációban](kepek.md) található.
+# A galéria 17 szemléltető fotójából az első hat (furdo, konyha, padlofutes, futes, gaz, viz) a [közös forrásjegyzékben](kepek.md) szerepel. Az alábbi 11 kép változatlan.
 
 A táblázat képeire a [Pexels License](https://www.pexels.com/license/) vonatkozik. Weboldalon kereskedelmi felhasználás és módosítás megengedett. A kreditálás opcionális. A fotókat helyi WebP formátumban, legfeljebb 1440 képpontos hosszabb oldallal tároljuk. A képek az oldal részeként, munkatípusok szemléltetésére jelennek meg.
 

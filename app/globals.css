@@ -166,7 +166,8 @@ summary::-webkit-details-marker { display:none; }
 summary .circle { background: var(--color-mist); width: 32px; height: 32px; }
 details[open] .circle { transform: rotate(45deg); background: var(--color-navy); color: white; }
 details p { padding: 0 24px 24px; }
-.final { padding: 70px 20px; text-align: center; border-radius: 30px; background: linear-gradient(180deg, #a8ebff55, #e7fbffac 48%), url(/kepek/hero.webp) center top / 100% 300% no-repeat; }
+.final { padding: 70px 20px; text-align: center; border-radius: 30px; position: relative; isolation: isolate; overflow: hidden; background: #e7fbff; }
+.final > img { z-index: -1; object-fit: cover; opacity: .1; }
 .final p { color: var(--color-navy); margin-bottom: 24px; }
 
 /* Értékelések */
@@ -282,7 +283,7 @@ details p { padding: 0 24px 24px; }
 .review-card blockquote { color: #596570; font-size: 15px; font-weight: 600; line-height: 1.45; letter-spacing: -.01em; }
 .review-card figcaption { display: flex; align-items: center; gap: 12px; align-self: end; }
 .review-card small { display: block; color: #68717b; font-size: 12px; }
-.review-photo { flex: none; width: 44px; height: 44px; border-radius: 50%; background: url(/kepek/portrek.webp) 0 0 / 300% 300%; }
+.review-photo { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #dff4ff; color: var(--color-navy); font-weight: 700; }
 .ticker { overflow: clip; mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); }
 .ticker + .ticker { margin-top: 24px; }
 .ticker-track { display: flex; width: max-content; animation: reviews-scroll linear -11s infinite; }

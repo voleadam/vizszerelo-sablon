@@ -7,7 +7,7 @@ export const metadata = { alternates: canonical("/munkaink"), title:"Munkáink",
 export default function WorkPage() {
   return <InnerPage extraTop>
     <Intro tag="Munkáink" title="Szerelési munkák képekben"
-      text="Kattintson a képre a nagyításhoz, majd lapozzon a munkák között." />
+      text="A fotók munkatípusokat szemléltetnek, nem saját referenciák. Kattintson a nagyításhoz." />
     <WorkGallery all />
     <Benefits />
     <Testimonials />

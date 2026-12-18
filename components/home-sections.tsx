@@ -24,14 +24,14 @@ export function RatingLink({ staticRating = false }: { staticRating?: boolean })
 }
 
 export function ReviewCard({review}: {review: typeof reviews[number]}) {
-  const position = (review.portrait % 3) * 50 + "% " + Math.floor(review.portrait / 3) * 50 + "%"
+  const initials = review.author.split(" ").map(part => part[0]).join("")
   return <figure className="review-card">
     <div role="img" aria-label={review.stars + " csillag az 5-ből"} className="review-stars">
       {[1,2,3,4,5].map(i => <Star key={i} size={14} fill={i <= review.stars ? "currentColor" : "none"} />)}
     </div>
     <blockquote>{review.text}</blockquote>
     <figcaption>
-      <span className="review-photo" style={{backgroundPosition:position}} />
+      <span className="review-photo" aria-hidden="true">{initials}</span>
       <div><strong>{review.author}</strong><small>Mintavélemény · {review.job}</small></div>
     </figcaption>
   </figure>
@@ -64,7 +64,7 @@ export function WorkGallery({all = false, examples}: {all?: boolean; examples?: 
     <div className="gallery-head">
       <div>
         <h2>{examples ? "Kapcsolódó munkatípusok" : "Szerelési és felújítási példák"}</h2>
-        <p>Válogatott stockfotók és szemléltető képek a munkatípusokról.</p>
+        <p>A fotók munkatípusokat szemléltetnek, nem saját referenciák.</p>
       </div>
       {!all && <a className="text-link" href="/munkaink">Teljes képgaléria →</a>}
     </div></>}
@@ -82,7 +82,7 @@ export function ServiceArea() {
           <h2>Hová kér szerelőt?</h2>
           <p>Válassza ki a települést, és kitöltjük a helyszínt az ajánlatkérőben. A kiszállás díját és időpontját a munka alapján egyeztetjük.</p>
         </div>
-        <Image src="/kepek/hero.webp" alt="VízPont szerelő a furgon mellett" width={1536} height={1024} sizes="(max-width: 760px) 90vw, 460px"/>
+        <Image src="/kepek/hero.webp" alt="Világosszürke furgon egy épület előtt" width={1152} height={768} sizes="(max-width: 760px) 90vw, 460px"/>
       </div>
       <div className="coverage-choices">
         <TownPicker towns={company.towns} />
@@ -119,8 +119,8 @@ export function Pricing({service, all = false, hideTag = false}: {service?: stri
 
 export function About() {
   return <section id="rolunk" className="wrap section split about">
-    <Image src="/kepek/szerszamok.webp" alt="Szerszámtáska és rézidomok egy fürdőszobában"
-      width={1448} height={1086} sizes="(max-width: 760px) 96vw, 600px"/>
+    <Image src="/kepek/szerszamok.webp" alt="Kéz villáskulcsot tart egy nyitott szerszámosláda fölött"
+      width={1280} height={960} sizes="(max-width: 760px) 96vw, 600px"/>
     <div>
       <Tag icon={Users}>Rólunk</Tag>
       <h2>{company.name} a lakásban és a ház körül</h2>

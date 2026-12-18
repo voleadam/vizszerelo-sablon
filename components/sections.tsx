@@ -46,7 +46,7 @@ export function Intro({tag, title, text, image, rating, staticRating, action, hr
     </div>
     {rating && <RatingLink staticRating={staticRating} />}
     {image && <div className="intro-img">
-      <Image src={"/kepek/" + image + ".webp"} alt="" width={1448} height={1086} preload sizes="(max-width:760px) 94vw, 600px"/>
+      <Image src={"/kepek/" + image + ".webp"} alt="" width={1280} height={960} preload sizes="(max-width:760px) 94vw, 600px"/>
     </div>}
   </section>
 }
@@ -106,6 +106,7 @@ export function Questions({items = questions, title = "Hibabejelentés és aján
 
 export function FinalCTA({home = false}: {home?: boolean}) {
   return <section className="wrap final" id="felujitas">
+    <Image src="/kepek/hero.webp" alt="" fill sizes="(max-width: 1200px) 96vw, 1200px" />
     <h2>{home ? "Fürdőszobát újít fel?" : "Egyeztessünk a szerelésről"}</h2>
     <p>{home ? "Írja meg, mi kerül új helyre, és mikorra tervezi a bontást." : "Írja meg, melyik településen és milyen munkához kér szerelőt."}</p>
     <a className="button navy" href={home ? "#tervezes" : "#ajanlat"}>
@@ -140,5 +141,15 @@ export function Footer() {
     <div className="footer-line">
       <p>Bemutatóoldal · A cégadatok, árak és vélemények minták, a képek illusztrációk.</p>
     </div>
+    <details className="photo-credits">
+      <summary>Fotók és licencek</summary>
+      <p>A Wikimedia Commons fotóit megvágtuk, átméreteztük és WebP-re alakítottuk. A változatokra az eredeti licencek vonatkoznak.</p>
+      <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Kitchen_Faucet_in_Sunlight.jpg">Kitchen Faucet in Sunlight.jpg</a> · Adam S. Keck · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Underfloor_heating_pipes.jpg">Underfloor heating pipes.jpg</a> · H. Raab (Vesta) · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Wall_mounted_boiler_in_kitchen.jpg">Wall mounted boiler in kitchen.jpg</a> · Turbojet · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Kitchen_water_tap_20190408.jpg">Kitchen water tap 20190408.jpg</a> · Santeri Viinamäki · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      </ul>
+    </details>
   </footer>
 }

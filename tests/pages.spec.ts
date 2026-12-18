@@ -78,8 +78,8 @@ for(const [index, title] of ["Vízszerelés","Gázszerelés","Fűtésszerelés"]
     await card.getByRole("link", {name: title + " részletei"}).click()
     await expect(page.locator("h1")).toHaveText(title)
     await expect(page.locator("#quote-service")).toHaveValue(title)
-    await expect(page.locator("details")).toHaveCount(5)
-    for(const item of await page.locator("details").all()){
+    await expect(page.locator("#gyik details")).toHaveCount(5)
+    for(const item of await page.locator("#gyik details").all()){
       await item.locator("summary").click()
       await expect(item.locator("p")).toBeVisible()
     }

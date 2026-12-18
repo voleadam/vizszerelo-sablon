@@ -17,7 +17,7 @@ export default function AboutPage() {
   return <InnerPage>
     <Intro tag="Rólunk" title="A VízPont szerelői"
       text="Van, hogy egy szivárgó csaphoz hívnak, máskor már az alaprajzon megmutatják, hol lesz a fürdőszoba. Mindkét esetben azzal kezdjük, hogy átbeszéljük, mi maradhat a helyén."
-      image="csapat" action="Kapcsolatfelvétel" href="#kapcsolat" />
+      image="szerszamok" action="Kapcsolatfelvétel" href="#kapcsolat" />
     <section className="story" id="tortenet">
       <div className="wrap breakdown">
         <div><Tag icon={History}>Történetünk · mintaszöveg</Tag><h2>Az első csapcserétől a közös munkákig</h2></div>

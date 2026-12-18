@@ -40,15 +40,15 @@ test("Navigáció, mobilmenü és a hat kérdés billentyűzettel", async ({page
   await page.locator("footer").getByText("Gyakori kérdések").click()
   await expect(page.locator("#gyik h2")).toBeInViewport()
   if (isMobile) await expect(page.locator("#nav")).toBeHidden()
-  const items = page.locator("details")
+  const items = page.locator("#gyik details")
   await expect(items).toHaveCount(6)
   for(const item of await items.all()) {
     await item.locator("summary").press("Enter")
     await expect(item.locator("p")).toBeVisible()
-    await expect(page.locator("details[open]")).toHaveCount(1)
+    await expect(page.locator("#gyik details[open]")).toHaveCount(1)
   }
   await items.last().locator("summary").click()
-  await expect(page.locator("details[open]")).toHaveCount(0)
+  await expect(page.locator("#gyik details[open]")).toHaveCount(0)
   for (const link of await page.locator('a[href^="#"]').all()) {
     const id = await link.getAttribute("href")
     await expect(page.locator(id!)).toHaveCount(1)
@@ -170,4 +170,13 @@ test("A sötétkék blokkok mindkét sarkában SVG pontminta van", async ({page}
       await expect(panel).toHaveCSS("background-image", /pontok-bal\.svg.*pontok-jobb\.svg/)
     }
   }
+})
+
+test("A fotók forrásai billentyűzettel elérhetők", async ({page}) => {
+  await page.goto("/")
+  const credits = page.locator("footer details")
+  await credits.locator("summary").press("Enter")
+  await expect(credits.getByText("Kitchen Faucet in Sunlight.jpg")).toBeVisible()
+  await expect(credits.locator('a[href^="https://commons.wikimedia.org/wiki/File:"]')).toHaveCount(4)
+  await expect(credits.locator('a[href^="https://creativecommons.org/licenses/"]')).toHaveCount(4)
 })
