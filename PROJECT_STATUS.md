@@ -2,6 +2,10 @@
 
 Elkészült a 10 oldalas, magyar nyelvű sablon. A sitemap feltételes részei is láthatók. A hiányzó adatokat a kérésnek megfelelően cserélhető minták helyettesítik. Az előnézet helyben fut, a keresőindexelés letiltva. Éles adatfogadás és közzététel nem történt.
 
+## Kiszállási terület képe
+
+A furgon melletti szerelőt ábrázoló kép a többi képhez hasonlóan a közös, reszponzív saroklekerekítést használja.
+
 ## Fejléc logómérete
 
 A fejléc teljes logója a navigációs telefonhívó gomb 44 px-es magasságához igazodik; a lábléc logója változatlan.
