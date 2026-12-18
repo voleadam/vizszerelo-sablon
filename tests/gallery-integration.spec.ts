@@ -1,20 +1,23 @@
 import {test, expect} from "@playwright/test"
 import {workExamples} from "../app/content"
 
-test("Kilenc kép, az utolsó részadag és a rács visszazárása", async ({page, isMobile}) => {
+test("Nyolcas mobil és kilences asztali adagok, részadag és visszazárás", async ({page, isMobile}) => {
   await page.goto("/munkaink")
   const gallery = page.locator("#munkaink")
   const images = gallery.getByRole("button", {name:/^Nagyítás:/})
-  await expect(images).toHaveCount(9)
+  const batchSize = isMobile ? 8 : 9
+  await expect(images).toHaveCount(batchSize)
   const columns = isMobile ? 2 : 3
   const positions = await images.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top))
   expect(positions[0]).toBe(positions[columns - 1])
   expect(positions[columns]).toBeGreaterThan(positions[0])
-  await gallery.getByRole("button", {name:"További mutatása"}).click()
-  expect(workExamples.length - 9).toBeLessThan(9)
-  await expect(images).toHaveCount(workExamples.length)
+  const more = gallery.getByRole("button", {name:"További mutatása"})
+  for (let loaded = batchSize; loaded < workExamples.length; loaded += batchSize) {
+    await more.click()
+    await expect(images).toHaveCount(Math.min(loaded + batchSize, workExamples.length))
+  }
   await gallery.getByRole("button", {name:"Kevesebb mutatása"}).click()
-  await expect(images).toHaveCount(9)
+  await expect(images).toHaveCount(batchSize)
   await expect(gallery.getByRole("button", {name:"További mutatása"})).toBeFocused()
 })
 

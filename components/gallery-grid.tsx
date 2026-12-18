@@ -2,15 +2,25 @@
 
 import Image from "next/image"
 import { ChevronLeft, ChevronRight, Maximize, X } from "lucide-react"
-import { useRef, useState, type KeyboardEvent } from "react"
+import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react"
 import { ClientButton } from "./client-button"
 import styles from "./gallery-grid.module.css"
 
 export type GalleryImage = {image: string; alt: string; service: string}
-const batchSize = 9
+// Match the gallery grid’s two-column breakpoint.
+const mobileQuery = "(max-width: 760px)"
+function subscribeToGalleryWidth(onChange: () => void) {
+  const media = window.matchMedia(mobileQuery)
+  media.addEventListener("change", onChange)
+  return () => media.removeEventListener("change", onChange)
+}
+const getBatchSize = () => window.matchMedia(mobileQuery).matches ? 8 : 9
+const getServerBatchSize = () => 9
 
 export function GalleryGrid({items, full}: {items: GalleryImage[]; full: boolean}) {
-  const [limit, setLimit] = useState(batchSize)
+  const batchSize = useSyncExternalStore(subscribeToGalleryWidth, getBatchSize, getServerBatchSize)
+  const [batches, setBatches] = useState(1)
+  const limit = batches * batchSize
   const [index, setIndex] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLButtonElement>(null)
@@ -45,9 +55,9 @@ export function GalleryGrid({items, full}: {items: GalleryImage[]; full: boolean
     {full && items.length > batchSize && <div className={styles.more}>
       <ClientButton ref={more} type="button" className="button navy" onClick={() => {
         if (expanded) {
-          setLimit(batchSize)
+          setBatches(1)
           requestAnimationFrame(() => more.current?.scrollIntoView({block:"nearest"}))
-        } else setLimit(limit + batchSize)
+        } else setBatches(count => count + 1)
       }}>{expanded ? "Kevesebb mutatása" : "További mutatása"}</ClientButton>
     </div>}
     {current && <dialog ref={dialog} data-gallery className={styles.dialog} aria-label="Nagyított munkakép"
