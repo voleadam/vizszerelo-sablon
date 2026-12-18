@@ -1,8 +1,8 @@
 import Image from "next/image"
-import { ArrowDown, MapPin, MessageCircle, Ruler, Wrench } from "lucide-react"
+import { MessageCircle, Ruler, Wrench } from "lucide-react"
 import { Contact, FinalCTA, Questions, ServiceCards } from "@/components/sections"
 import { BenefitsTicker } from "@/components/benefits-ticker"
-import { About, Pricing, RatingLink, ServiceArea, Testimonials, WorkGallery } from "@/components/home-sections"
+import { About, Pricing, ServiceArea, Testimonials, WorkGallery } from "@/components/home-sections"
 import { Call } from "@/components/call"
 import { ButtonContent, Tag } from "@/components/ui"
 import { ProjectPicker, QuickQuote, QuoteProvider } from "@/components/quote"
@@ -16,14 +16,7 @@ export const metadata = {
 function Hero() {
   return <section className="hero sky" id="nyito" aria-labelledby="headline">
     <div className="intro wrap">
-      <div className="hero-links">
-        <a className="location" href="#kiszallas">
-          <span><MapPin size={16}/></span>
-          Kiszállási terület
-          <ArrowDown size={15}/>
-        </a>
-        <RatingLink />
-      </div>
+      <div className="hero-label"><span>24/7</span>24 órás szerviz</div>
       <h1 id="headline">Víz-, gáz- és fűtésszerelés</h1>
       <p>Ha szivárog a víz vagy hideg marad a radiátor, hívjon minket. Felújításhoz töltse ki az ajánlatkérőt.</p>
       <div className="actions"><Call /><QuickQuote /></div>

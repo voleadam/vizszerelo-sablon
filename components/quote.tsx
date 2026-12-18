@@ -3,7 +3,7 @@
 import {ClientButton} from "./client-button"
 
 import { createContext, useContext, useState, type FormEvent, type ReactNode } from "react"
-import { ArrowDown, ArrowUpRight, Bath, CookingPot, House, Pipette, ChevronDown, Copy } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Bath, CookingPot, House, Pipette, ChevronDown, Copy } from "lucide-react"
 import { choices, projects } from "@/app/content"
 import { ButtonContent } from "./ui"
 
@@ -108,7 +108,7 @@ export function QuickQuote() {
   }
   return <>
     <ClientButton className="button navy" aria-expanded={open} aria-controls="rovid-ajanlat" onClick={() => setOpen(!open)}>
-      <ButtonContent icon={<ArrowDown />}>Ajánlatot kérek</ButtonContent>
+      <ButtonContent icon={<ArrowRight />}>Ajánlatot kérek</ButtonContent>
     </ClientButton>
     <form id="rovid-ajanlat" hidden={!open} className="quick" aria-label="Rövid ajánlatkérő" noValidate onSubmit={proceed}>
       <JobFields short />

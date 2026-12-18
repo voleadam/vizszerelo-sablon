@@ -2,7 +2,7 @@
 export const company = {
   name: "VízPont",
   legalName: "[Vállalkozás hivatalos neve]",
-  phone: process.env.NEXT_PUBLIC_PHONE?.trim() || "+36 XX XXX XXXX",
+  phone: "+36 30 123 4567",
   email: "info@vizpont.example",
   address: "[Irányítószám, település, utca és házszám]",
   hours: "Hétfő–péntek 8–17 óráig",

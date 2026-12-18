@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import Image from "next/image"
-import { ArrowRight, ArrowUp, BadgeCheck, CalendarDays, ClipboardList, Clock, Mail, MapPin, Phone, Plus } from "lucide-react"
+import { ArrowRight, BadgeCheck, CalendarDays, ClipboardList, Clock, Mail, MapPin, Phone, Plus } from "lucide-react"
 import { company, links, questions, services } from "@/app/content"
 import { ButtonContent, Logo, Tag } from "./ui"
 import { Call } from "./call"
@@ -134,7 +134,6 @@ export function Footer() {
     </nav>
     <div className="footer-line">
       <p>Bemutatóoldal · A cégadatok, árak és vélemények minták, a képek illusztrációk.</p>
-      <a className="back" href="#kezdolap">Az oldal tetejére <ArrowUp size={16}/></a>
     </div>
   </footer>
 }

@@ -181,7 +181,7 @@ test("Az értékelési piszkozat másolható és nem lesz belőle közzétett v�
   })
   await page.goto("/")
   await page.emulateMedia({reducedMotion:"reduce"})
-  await page.locator(".rating-link").click()
+  await page.goto("/#velemenyek")
   await expect(page.locator("#velemenyek")).toBeInViewport()
   await expect(page.locator(".ticker-track").first()).toHaveCSS("animation-name","none")
   await expect(page.locator(".ticker-group:visible blockquote")).toHaveCount(8)

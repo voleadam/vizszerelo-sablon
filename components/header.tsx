@@ -4,8 +4,8 @@ import {ClientButton} from "./client-button"
 
 import { useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
-import { Menu, X } from "lucide-react"
-import { links } from "@/app/content"
+import { Menu, Phone, X } from "lucide-react"
+import { company, links } from "@/app/content"
 import { ButtonContent, Logo } from "./ui"
 
 export function Header() {
@@ -40,7 +40,7 @@ export function Header() {
       </ClientButton>
       <nav id="nav" aria-label="Főmenü">
         <div>{links.map(([label, href]) => <a key={href} href={href} aria-current={path === href ? "page" : undefined}>{label}</a>)}</div>
-        <a className="button" href={path === "/adatkezeles" ? "/kapcsolat#ajanlat" : "#ajanlat"}><ButtonContent>Ajánlatkérés</ButtonContent></a>
+        <a className="button" href={"tel:" + company.phone.replace(/\s/g, "")}><ButtonContent icon={<Phone />}>{company.phone}</ButtonContent></a>
       </nav>
     </div>
   </header>
