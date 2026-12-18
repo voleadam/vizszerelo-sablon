@@ -37,23 +37,13 @@
 .symbol {
   display: grid;
   place-items: center;
-  width: 100px;
+  width: 72px;
   height: 72px;
-  margin: 0 0 24px -8px;
-  color: white;
-  background: radial-gradient(#1069dc40 1px, transparent 1.2px) center / 8px 8px;
+  margin-bottom: 24px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 6px 24px #1455a50e;
 }
-.symbol::before, .symbol svg { grid-area: 1 / 1; }
-.symbol::before {
-  content: "";
-  width: 52px;
-  height: 52px;
-  background: var(--color-blue);
-  border-radius: 14px;
-  box-shadow: 4px 4px #b5d8ff;
-  transform: rotate(45deg);
-}
-.symbol svg { position: relative; }
 
 .action {
   display: inline-flex;

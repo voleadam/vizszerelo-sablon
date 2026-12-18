@@ -1,6 +1,6 @@
 import {test, expect} from "@playwright/test"
 
-const serviceLayout = "nyito sos leiras elonyok arak gyik velemenyek kapcsolat munkaink felujitas"
+const serviceLayout = "nyito leiras elonyok arak gyik velemenyek kapcsolat munkaink felujitas"
 const layouts: Record<string,string> = {
   "/szolgaltatasok":"nyito szolgaltatasok elonyok arak velemenyek kapcsolat munkaink felujitas",
   "/szolgaltatasok/vizszereles":serviceLayout,
@@ -69,11 +69,25 @@ for(const [index, title] of ["Vízszerelés","Gázszerelés","Fűtésszerelés"]
       await item.locator("summary").click()
       await expect(item.locator("p")).toBeVisible()
     }
-    const form=page.locator("#sos form")
-    if(index===1) await expect(page.locator("#sos .light")).toHaveAttribute("href",/mvmnext\.hu/)
+    const form=page.locator("#leiras form")
+    await expect(page.locator("#sos form")).toHaveCount(0)
+    if (index === 1) {
+      await expect(page.locator("#sos .light")).toHaveAttribute("href",/mvmnext\.hu/)
+      await expect(page.locator("#sos")).toContainText("Gázszivárgás bejelentésére az ajánlatkérő nem használható.")
+      await expect(form).toContainText("Tervezett gázszerelés")
+    }
     await form.getByRole("button").click()
     await expect(form.locator(".error")).toHaveCount(2)
-    await form.locator("input").fill("Tesztváros")
+    await expect(form.getByLabel("Település")).toBeFocused()
+    if (index === 0) {
+      const contact = form.getByLabel("Telefonszám vagy e-mail-cím")
+      await contact.fill("hibás")
+      await form.getByRole("button").click()
+      await expect(form).toContainText("Adjon meg egy telefonszámot vagy e-mail-címet.")
+      await contact.fill("teszt@example.com")
+      await expect(page.locator("#quote-contact")).toHaveValue("teszt@example.com")
+    }
+    await form.getByLabel("Település").fill("Tesztváros")
     await form.locator("textarea").fill("A munka leírása")
     await form.getByRole("button").click()
     await expect(page.locator("#quote-town")).toHaveValue("Tesztváros")

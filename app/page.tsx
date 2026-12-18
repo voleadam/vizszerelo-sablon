@@ -1,6 +1,6 @@
 import "./home.css"
 import Image from "next/image"
-import { ArrowDown, MapPin, MessageCircle, Ruler, Wrench } from "lucide-react"
+import { ArrowDown, ClipboardList, MapPin, MessageCircle, Ruler, Wrench } from "lucide-react"
 import { Contact, FinalCTA, Questions, ServiceCards } from "@/components/sections"
 import { BenefitsTicker } from "@/components/benefits-ticker"
 import { About, Pricing, RatingLink, ServiceArea, Testimonials, WorkGallery } from "@/components/home-sections"
@@ -57,7 +57,7 @@ function Planning() {
     <section className="dark" id="egyeztetes">
       <div className="wrap split section">
         <div>
-          <Tag>Egyeztetés</Tag>
+          <Tag icon={MessageCircle}>Egyeztetés</Tag>
           <h2>Mit érdemes tisztázni szerelés előtt?</h2>
           <ol>{steps.map(({icon: Icon, label, body}) =>
             <li key={label} className="flex items-start gap-5">
@@ -73,7 +73,7 @@ function Planning() {
     </section>
     <section className="wrap section" id="tervezes">
       <div className="plan-intro">
-        <Tag>Ajánlatkérés</Tag>
+        <Tag icon={ClipboardList}>Ajánlatkérés</Tag>
         <h2>Milyen munkát tervez?</h2>
         <p>Válassza ki a munkát, és kérjen ajánlatot néhány rövid kérdés megválaszolásával.</p>
         <p>Elég, ha tudja, melyik helyiséget alakítaná át. Ha még bizonytalan a részletekben, válassza az egyeztetést. A pontos címre most nincs szükség.</p>

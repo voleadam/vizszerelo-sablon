@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { ArrowDown, MessageSquareText, Star } from "lucide-react"
+import { ArrowDown, Images, MapPin, MessageSquareText, ReceiptText, Star, Users } from "lucide-react"
 import { company, prices, pricingFactors, reviews, workExamples } from "@/app/content"
 import { Choice, TownPicker } from "./quote"
 import { ButtonContent, Tag } from "./ui"
@@ -39,7 +39,7 @@ export function Testimonials({service}: {service?: string}) {
   const animated = ordered.length >= 8
   const rows = animated ? [ordered.slice(0,split), ordered.slice(split)] : [ordered]
   return <section id="velemenyek" className="wrap testimonials" aria-labelledby="review-title">
-    <p className="review-label">Ügyfélvélemények</p>
+    <Tag icon={MessageSquareText}>Ügyfélvélemények</Tag>
     <h2 id="review-title">Rólunk mondták</h2>
     <p>{ordered.length ? "Tapasztalatok a kisebb javításoktól a teljes fürdőszoba felújításáig." : "Még nincs közzétett vélemény."}</p>
     {rows.map((items,index) => <div key={index} className={animated ? "ticker" : "review-grid"}>
@@ -56,7 +56,7 @@ export function Testimonials({service}: {service?: string}) {
 export function WorkGallery({all = false, examples}: {all?: boolean; examples?: string[]}) {
   const work = examples ? workExamples.filter(item => examples.includes(item.service)) : all ? workExamples : workExamples.slice(0,3)
   return <section id="munkaink" className="wrap gallery">
-    <Tag>Munkáink</Tag>
+    <Tag icon={Images}>Munkáink</Tag>
     <div className="gallery-head">
       <h2>{examples ? "Kapcsolódó munkák" : "Példák javításra és felújításra"}</h2>
       {!all && <a className="text-link" href="/munkaink">Minden munka →</a>}
@@ -80,7 +80,7 @@ export function ServiceArea() {
   return <section id="kiszallas" className="coverage section">
     <div className="wrap">
       <div className="coverage-intro">
-        <Tag>Kiszállási terület · mintatelepülések</Tag>
+        <Tag icon={MapPin}>Kiszállási terület · mintatelepülések</Tag>
         <h2>Hová kér szerelőt?</h2>
         <p>Válassza ki a települést, és kitöltjük a helyszínt az ajánlatkérőben. A kiszállás díját és időpontját a munka alapján egyeztetjük.</p>
         <a className="button" href="#ajanlat"><ButtonContent>Kiszállást egyeztetek</ButtonContent></a>
@@ -94,20 +94,22 @@ export function ServiceArea() {
 export function Pricing({service, all = false}: {service?: string; all?: boolean}) {
   const rows = service ? prices.filter(row => row.service === service) : all ? prices : prices.slice(0,3)
   return <section className="wrap section pricing" id="arak">
-    <div>
-      <Tag>Árak · minta</Tag>
-      <h2>Szerelési díjak</h2>
-      <p>Bruttó munkadíjak. A kiszállás díja külön fizetendő, az alkatrészek árát az ajánlatban tüntetjük fel.</p>
-      <p className="note">Kiszállás · X XXX Ft<br/>Minimumdíj · XX XXX Ft<br/>Sürgősségi felár · XX%</p>
-      <a href="#ajanlat" className="button"><ButtonContent>Ajánlatot kérek</ButtonContent></a>
-      {!all && <a className="text-link" href="/arak">Teljes árlista →</a>}
-    </div>
-    <dl>{rows.map(row =>
-      <div key={row.title}>
-        <dt>{row.title}<strong>{row.amount}</strong></dt>
-        <dd>{row.terms}</dd>
+    <div className="price-columns">
+      <div>
+        <Tag icon={ReceiptText}>Árak · minta</Tag>
+        <h2>Szerelési díjak</h2>
+        <p>Bruttó munkadíjak. A kiszállás díja külön fizetendő, az alkatrészek árát az ajánlatban tüntetjük fel.</p>
+        <p className="note">Kiszállás · X XXX Ft<br/>Minimumdíj · XX XXX Ft<br/>Sürgősségi felár · XX%</p>
+        <a href="#ajanlat" className="button"><ButtonContent>Ajánlatot kérek</ButtonContent></a>
+        {!all && <a className="text-link" href="/arak">Teljes árlista →</a>}
       </div>
-    )}</dl>
+      <dl>{rows.map(row =>
+        <div key={row.title}>
+          <dt>{row.title}<strong>{row.amount}</strong></dt>
+          <dd>{row.terms}</dd>
+        </div>
+      )}</dl>
+    </div>
     {all && <div className="frame price-notes">{pricingFactors.map(factor =>
       <div key={factor.title}><h3>{factor.title}</h3><p>{factor.terms}</p></div>
     )}</div>}
@@ -119,7 +121,7 @@ export function About() {
     <Image src="/kepek/szerszamok.webp" alt="Szerszámtáska és rézidomok egy fürdőszobában"
       width={1448} height={1086} sizes="(max-width: 760px) 96vw, 600px"/>
     <div>
-      <Tag>Rólunk</Tag>
+      <Tag icon={Users}>Rólunk</Tag>
       <h2>{company.name} a lakásban és a ház körül</h2>
       <p>Víz-, gáz- és fűtésszereléssel foglalkozunk. Egy csöpögő csap miatt is kereshet minket, és akkor is, ha a felújításkor az egész fürdőszobát átrendezné.</p>
       <p>Az első beszélgetésnél abból indulunk ki, amit Ön lát. Ha például nedves a mosogató alatti szekrény, az is sokat segít, ha tudjuk, hogy csak mosogatás után jelenik-e meg a víz.</p>

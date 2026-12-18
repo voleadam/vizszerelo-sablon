@@ -1,4 +1,5 @@
 import { company } from "@/app/content"
+import { ShieldCheck } from "lucide-react"
 import { Tag } from "@/components/ui"
 
 export const metadata = {title:"Adatkezelési tájékoztató", description:"Az ajánlatkérő és a véleménymező működése az előnézetben. A tájékoztató tervezete."}
@@ -16,7 +17,7 @@ const topics = [
 export default function PrivacyPage() {
   return <main className="inner" id="tartalom">
     <article className="wrap privacy">
-      <Tag>Tervezet · [hatálybalépés dátuma]</Tag>
+      <Tag icon={ShieldCheck}>Tervezet · [hatálybalépés dátuma]</Tag>
       <h1>Adatkezelési tájékoztató</h1>
       <p>Ez a sablon előnézete. A szögletes zárójelben szereplő részeket a vállalkozás végleges adatkezelési tájékoztatójával kell kitölteni.</p>
       {topics.map(([title, body]) => <section key={title}><h2>{title}</h2><p>{body}</p></section>)}
