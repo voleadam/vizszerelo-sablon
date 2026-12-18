@@ -26,6 +26,12 @@ test("A képkattintás nagyít, a nyilak léptetnek és az Escape visszaadja a f
   await expect(modal).toBeVisible()
   await expect(modal.getByRole("status")).toHaveText("3/" + workExamples.length)
   await expect(modal.getByRole("img")).toHaveAttribute("alt", workExamples[2].alt)
+  const enlarged = modal.getByRole("img")
+  const thumbnailWidth = (await open.boundingBox())!.width
+  await expect.poll(() => enlarged.evaluate((img: HTMLImageElement) => {
+    const {width, height} = img.getBoundingClientRect()
+    return img.naturalHeight ? Math.min(width, height * img.naturalWidth / img.naturalHeight) : 0
+  })).toBeGreaterThan(thumbnailWidth * 1.5)
   await expect(modal.getByRole("button", {name:"Bezárás"})).toBeFocused()
   await page.keyboard.press("ArrowRight")
   await expect(modal.getByRole("status")).toHaveText("4/" + workExamples.length)
