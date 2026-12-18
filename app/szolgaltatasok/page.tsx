@@ -9,7 +9,7 @@ export default function Services() {
       text="A csaptelep cseréjétől a padlófűtés kialakításáig itt találja a munkák leírását és a várható költségek tételeit."/>
     <ServiceCards />
     <Benefits />
-    <Pricing />
+    <Pricing hideTag />
     <Testimonials />
     <Contact />
     <WorkGallery />

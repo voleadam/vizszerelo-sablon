@@ -2,6 +2,10 @@
 
 Elkészült a 10 oldalas, magyar nyelvű sablon. A sitemap feltételes részei is láthatók. A hiányzó adatokat a kérésnek megfelelően cserélhető minták helyettesítik. Az előnézet helyben fut, a keresőindexelés letiltva. Éles adatfogadás és közzététel nem történt.
 
+## Szerelési díjak
+
+A szolgáltatások és az egyes szerelési szolgáltatások oldalain a Szerelési díjak feletti „Árak · minta” címke nem jelenik meg.
+
 ## Kiszállási terület elrendezése
 
 A kiszállás egyeztetésére vezető gomb középen, mindkét oszlop alatt található. Asztalon a kép alsó éle a településkártyák aljához igazodik; mobilon a tartalom egymás alatt marad.

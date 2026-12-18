@@ -56,7 +56,7 @@ export default async function ServicePage({params}: Props) {
       <ServiceForm gas={gas} />
     </section>
     <Benefits />
-    <Pricing service={service.title} />
+    <Pricing service={service.title} hideTag />
     <Questions items={service.faq} title={service.title + " előtt"} />
     <Testimonials service={service.title} />
     <Contact />

@@ -92,12 +92,12 @@ export function ServiceArea() {
   </section>
 }
 
-export function Pricing({service, all = false}: {service?: string; all?: boolean}) {
+export function Pricing({service, all = false, hideTag = false}: {service?: string; all?: boolean; hideTag?: boolean}) {
   const rows = service ? prices.filter(row => row.service === service) : all ? prices : prices.slice(0,3)
   return <section className="wrap section pricing" id="arak">
     <div className="price-columns">
       <div>
-        <Tag icon={ReceiptText}>Árak · minta</Tag>
+        {!hideTag && <Tag icon={ReceiptText}>Árak · minta</Tag>}
         <h2>Szerelési díjak</h2>
         <p>Bruttó munkadíjak. A kiszállás díja külön fizetendő, az alkatrészek árát az ajánlatban tüntetjük fel.</p>
         <p className="note">Kiszállás · X XXX Ft<br/>Minimumdíj · XX XXX Ft<br/>Sürgősségi felár · XX%</p>
